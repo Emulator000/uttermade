@@ -5,9 +5,9 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
 ## 0.2.0 — unreleased
 
-Trellis gets a name of its own, **Uttermade**: made by saying it. It becomes a
-skill you can install, and learns to make games as well as apps. `upgrade`
-brings a project made with Trellis along.
+The first public version. Uttermade is now a skill you can install, and it
+makes games as well as apps. Until 0.1.0 it was called Trellis: `upgrade` brings
+a project from that time along.
 
 ### An installable skill
 
