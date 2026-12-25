@@ -3,7 +3,7 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
-## 0.3.0 — unreleased
+## 0.3.0 — 2026-12-25
 
 ### Games
 
@@ -21,6 +21,10 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 - The skill's folder is now also the plugin, with its own README and licence.
   Nothing changes in how you install it. With `npx skills add`, Claude Code now
   finds the two helper agents as well.
+
+### Starting a project
+
+- One question about what you want to make, and then straight to your idea.
 
 ### The website
 
