@@ -3,7 +3,7 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
-## 0.2.0 — unreleased
+## 0.2.0 — 2026-12-25
 
 The first public version. Uttermade is now a skill you can install, and it
 makes games as well as apps. Until 0.1.0 it was called Trellis: `upgrade` brings
