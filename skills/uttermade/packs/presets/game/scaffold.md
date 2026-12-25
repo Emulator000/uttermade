@@ -10,8 +10,9 @@ Read `docs/engineering/stack.md` first: the foundation must match it. When
 this procedure and `stack.md` disagree, `stack.md` wins, because the project
 may have adapted it in its decision record.
 
-The code below was tried with DriftEngine 4.28. If the installed version
-behaves differently, its own manual wins.
+The code below was last tried with DriftEngine 4.29.0. That is a record, not a
+limit: install the latest release, and when it behaves differently, its own
+manual wins.
 
 ## Before starting
 
@@ -23,6 +24,8 @@ behaves differently, its own manual wins.
 4. Look up the current Node.js Active LTS line and the latest DriftEngine
    release (`npm view @driftengine/core version`). Compare with the notes in
    the preset's version policy, and write what you find in the pull request.
+   When this computer has an older Node.js than the Active LTS, install that
+   first: the doctor refuses it as soon as `.nvmrc` exists.
 
 ## Steps
 
@@ -55,9 +58,10 @@ it.
 ### 3. The engine's help for agents
 
 Run `npm create @driftengine@latest . -- --skill --mcp`. It adds the engine's
-guide to `.claude/skills/` and `.agents/skills/`, and its tools to `.mcp.json`,
+skills to `.claude/skills/` and `.agents/skills/`, and its tools to `.mcp.json`,
 `.cursor/` and `.codex/`. It changes none of the project's documents. Commit
-these files.
+these files. One of the skills, `make-a-game`, has a process of its own: this
+procedure and the playbooks take its place.
 
 Agent tools load them when they start. Until the next session, read the manual
 in `node_modules/@driftengine/mcp/content/manual/`. The engine's `check_game`
@@ -185,7 +189,7 @@ const canvas = document.querySelector('canvas');
 if (canvas === null) throw new Error('The page has no canvas.');
 const { project, problems } = loadProject();
 for (const problem of problems) console.error(problem);
-await GamePlayer.create({
+const player = await GamePlayer.create({
   canvas,
   project,
   code,
@@ -200,6 +204,8 @@ await GamePlayer.create({
     console[line.level === 'error' ? 'error' : 'log'](line.text);
   },
 });
+// While the game is developed, a script that plays it can see what a player sees.
+if (import.meta.env.DEV) Object.assign(globalThis, { game: player });
 ```
 
 `game/code/main.ts` is where the game's own code begins. This one adds a
@@ -269,6 +275,10 @@ it('can be won by taking every coin', async () => {
 it('is not won by standing still', async () => {
   expect((await play([], 10)).won).not.toBe(true);
 });
+it('ends the same way with the same moves', async () => {
+  const moves = [{ at: 0, for: 4, go_to: 'coin-1' }];
+  expect((await play(moves, 6)).text).toBe((await play(moves, 6)).text);
+});
 ```
 
 The text that `tryOut` returns tells the story of the run in words. Read it
@@ -280,7 +290,9 @@ when a playthrough fails.
   advances it by one step, with a phase that becomes "won" or "lost".
 - `src/main.ts` creates the renderer, starts the engine's loop with
   `startLoop`, calls the step from `simulate` and draws from `render`. The
-  engine's `ActionMap` turns keys, touches and gamepads into intentions.
+  engine's `ActionMap` turns keys, mouse buttons and gamepads into intentions.
+  Fingers come through `TouchControls`: read both, and use whichever is pushed
+  furthest.
 - For flat pictures, `@driftengine/ui2d` draws sprites, tiles and interfaces.
   Its working example is `content/examples/sprites/` in `@driftengine/mcp`.
 - `tests/playthroughs/` calls the same step function in a loop, with a small
@@ -320,8 +332,15 @@ plays badly on purpose can lose.
 stops the server:
 
 ```js
+import { existsSync } from 'node:fs';
 import { formatLook, look } from '@driftengine/core/scripts/look.mjs';
 import { createServer } from 'vite';
+
+const browser = process.env.CHROME_PATH;
+if (browser && !existsSync(browser)) {
+  console.error(`CHROME_PATH names a browser that does not exist: ${browser}`);
+  process.exit(2);
+}
 
 const server = await createServer({
   logLevel: 'error',
@@ -510,8 +529,8 @@ mistake, watch the right command fail for the right reason, then undo it.
    or a component that does not exist (for a game in files); a change that
    makes the game impossible to finish.
 6. **Must fail** in `npm run look`: an error thrown while the game starts, and
-   a page where the game is never drawn. The first one takes about a minute,
-   because the check waits for each backend.
+   a page where the game is never drawn. Each takes about a minute, because
+   the check waits for each backend.
 7. **Must be rejected by the hooks**: a commit whose message credits an agent,
    while the setting `AI credit in commits` is `off`. A `git push` of code
    runs the pre-push check; without a code host, push to an empty repository

@@ -16,8 +16,14 @@
   `docs/engineering/stack.md`, there from Phase 2). Never trim or bend the idea because a tool
   lacks it, and never say that something is impossible before trying the
   deepest level.
-- **The engine is DriftEngine**, at every level. Libraries may be added next
-  to it.
+- **The engine is DriftEngine**, at every level, and its newest release is
+  always welcome. Libraries may be added next to it.
+- **The engine's skills teach, this project decides.** The engine brings its
+  own skills for agents, and one of them makes a whole game from a single
+  request. Use what they know about the engine and about good games. What to
+  ask, what to show, who approves, and where files live come from this file
+  and the playbooks, which win when the two disagree. Never start the
+  engine's own project template here.
 - **Editors are optional.** The DriftEngine editor and Studio can be offered
   to a game owner who would enjoy moving things by hand. Nothing in the
   project may depend on them.

@@ -18,11 +18,45 @@ any part of it:
 - without those tools, read the same manual in
   `node_modules/@driftengine/mcp/content/manual/`, the working examples in
   `content/examples/` next to it, and the type declarations of each package;
-- the skill in `.claude/skills/driftengine/` and `.agents/skills/driftengine/`
-  is the engine's own short guide for agents.
+- the engine's skills, in `.claude/skills/` and `.agents/skills/`, are its own
+  guides for agents: `driftengine` is the short guide to the engine, and
+  `make-a-game` knows the order that works and what separates a game from a
+  demo. They teach; the process of this project stays in `AGENTS.md` and the
+  playbooks.
 
 Import only from the entry points of a package, never from the files inside
 it.
+
+## Moving to a newer engine
+
+This project is not tied to a version of the engine. The lockfile records the
+one in use, so that everybody has the same; it is not a reason to stay there.
+Look for a newer one (`npm outdated`) before starting a large piece of work,
+before a release, and whenever the engine lacks something or gets in the way.
+
+1. On a branch of its own, run `npm run check` and keep a copy of the two
+   pictures in `.driftengine/look/`, to compare later.
+2. Install the latest release of **every** `@driftengine/` package in
+   `package.json` with one `npm install` command. They do not all share one
+   version number, and that is normal.
+3. Run `npm create @driftengine@latest . -- --skill --mcp` again: the engine's
+   skills and tools then describe the version installed. Agent tools load them
+   at their next start.
+4. Read what is new since the version you left: `release_notes` with `since` set
+   to that version or, without the tools,
+   `node_modules/@driftengine/core/CHANGELOG.json`, where `short` is each entry
+   in one sentence. Correct what changed its name or its behaviour.
+5. Run `npm run check`, and open the new pictures next to the old ones. A
+   difference that nobody wanted is a problem to solve, even when every check
+   passes.
+6. When something new would make this game better, propose it to the game owner
+   in terms of what the player would notice. Do not rebuild what works only
+   because there is a newer way.
+
+If the new release breaks something that you cannot put right, go back to the
+branch you left and run `npm ci`: `package.json`, the lockfile and the skills
+belong together. Write down what broke and in which version, and try again with
+the next one. A major version is delicate work.
 
 ## The ladder: how each part of the game is made
 
@@ -133,8 +167,9 @@ quality gate.
 
 - The state changes only in fixed steps of 1/60 of a second. Drawing happens
   as often as the screen allows, between two states.
-- Randomness comes from one seeded generator (`mulberry32` in the engine),
-  whose seed is part of the state. Time is counted in steps.
+- Randomness comes from one seeded generator (`savableMulberry32` in the
+  engine), whose position, `save()`, is part of the state. Time is counted in
+  steps.
 - Nothing is created or thrown away in every frame: lists, vectors and pools
   are made once and reused. Otherwise the game stutters.
 - Numbers that shape the feeling (speed, gravity, waiting times, distances)
@@ -169,8 +204,11 @@ quality gate.
 
 ## Seeing and measuring
 
-- After every visible change, run `npm run look` and open both pictures. The
-  engine's `play` tool can press keys and take pictures along the way.
+- After every visible change, run `npm run look` and open both pictures. They
+  show the start of the game and nothing after it. To see further, the
+  engine's `play` tool presses keys and takes pictures along the way, and
+  `@driftengine/core/scripts/play.mjs` does the same from a script, with keys
+  and with fingers on the screen of a phone.
 - The engine's `measure` tool tells how long a frame takes and where the time
   goes. Measure before making anything faster.
 - Target 60 frames a second on the devices named in the concept. On phones,
@@ -219,7 +257,9 @@ quality gate.
     `sh scripts/check-docs.sh` when Markdown files are staged.
   - **commit-msg**: `sh scripts/check-commit-message.sh`.
   - **pre-push**: `npm run check` when the pushed commits change the game;
-    only `sh scripts/check-docs.sh` when they change documents alone.
+    only `sh scripts/check-docs.sh` when they change documents alone. In a
+    repository that was not cloned, the first push of a new branch runs
+    everything; `git remote set-head origin main`, once, avoids it.
 - Prettier, Oxlint, Vitest and Knip ignore `uttermade/`, `.worktrees/`,
   `.claude/`, `.agents/` and every Markdown file.
 - Continuous integration runs `sh scripts/check-docs.sh` and

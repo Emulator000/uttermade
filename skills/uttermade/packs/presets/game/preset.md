@@ -44,7 +44,7 @@ smallest version that is already fun, and the rest grows from there.
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Engine | DriftEngine, current release | One engine for 2D and 3D, made of plain packages an agent can read, test without a screen and photograph. Open source under Apache-2.0. |
+| Engine | DriftEngine, always the newest release | One engine for 2D and 3D, made of plain packages an agent can read, test without a screen and photograph. Open source under Apache-2.0. |
 | Freedom | The agent chooses how each part is made, from a value in a file to a program written directly on the engine | The idea decides the tool. Nothing is cut because an editor or a file format lacks it. |
 | Language | TypeScript, strictest settings; DriftScript where numbers and decisions are tuned while the game runs | The type checker catches mistakes before anyone sees them. |
 | Runtime | Node.js, Active LTS line, only to develop | The finished game is static files. |
@@ -89,20 +89,27 @@ smallest version that is already fun, and the rest grows from there.
 
 ## Version policy
 
-- At scaffold time the engine and every other dependency are installed at
-  their latest stable release, and the lockfile records the exact versions.
+- **No version of the engine is fixed here.** At scaffold time the engine and
+  every other dependency are installed at their latest stable release, and the
+  lockfile records the exact versions. A version named in this preset says
+  what it was last tried with: it is never a reason to install an older one,
+  or to stay on it.
 - **Engine facts come from the installed version.** The manual, the API and
   the examples of that release are available locally through the engine's
   tools (see `engineering.md`). Never rely on memory, on an older project, or
   on another version's documentation.
-- Engine packages are upgraded together, on their own branch, with every
-  playthrough and the picture check. A major upgrade is delicate work.
+- The engine moves fast, and its newer releases are welcome during the whole
+  life of a game. Its packages are upgraded together, on their own branch,
+  with every playthrough and the picture check, as described in "Moving to a
+  newer engine" in `engineering.md`. A major upgrade is delicate work.
 - Installing with `--force` or `--legacy-peer-deps` is never allowed.
 
 Notes as of December 2026, to be checked again at scaffold time:
 
-- DriftEngine is at 4.28. Its packages do not all share one version number,
-  and it needs Node.js 22.12 or later.
+- The preset was last tried with DriftEngine 4.29.0. Its packages do not all
+  share one version number, and it needs Node.js 22.12 or later.
+- Since 4.29 the engine brings a second skill, `make-a-game`. It has its own
+  process, made for a single request: `rules.md` says which one wins.
 - Its starter uses TypeScript 7, which typescript-eslint does not support
   yet. This is why the preset uses Oxlint.
 - The engine describes its iOS packaging as not yet tried on a Mac.

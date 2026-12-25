@@ -25,8 +25,11 @@ needed). It draws with WebGPU and falls back to WebGL 2.
   a development dependency, read its manual in
   `node_modules/@driftengine/mcp/content/manual/`, and look names up before
   using them. Do not rely on memory.
-- `npm create @driftengine@latest . -- --skill --mcp` adds the engine's guide
-  and tools for agents, and changes none of the project's documents.
+- `npm create @driftengine@latest . -- --skill --mcp` adds the engine's skills
+  and tools for agents, and changes none of the project's documents. Its skill
+  for making whole games is not meant for a scene in an application.
+- The newest release of the engine is always welcome: upgrade its packages
+  together, run that command again, and look at the scene before and after.
 - Anything can be built directly on the engine's packages. A visual editor is
   never required.
 
