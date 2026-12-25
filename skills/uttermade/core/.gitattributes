@@ -1,0 +1,21 @@
+# Normalise line endings to LF everywhere, so scripts keep working on
+# Windows checkouts (Git Bash) as well as on macOS and Linux.
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files are never touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.sqlite binary
+*.db binary

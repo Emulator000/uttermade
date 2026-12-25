@@ -1,0 +1,14 @@
+# Normalise line endings to LF everywhere, so shell scripts keep working on
+# Windows checkouts (Git Bash) as well as on macOS and Linux.
+* text=auto eol=lf
+*.sh text eol=lf
+
+# Binary files are never touched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

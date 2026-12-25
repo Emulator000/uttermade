@@ -1,0 +1,30 @@
+# Operating systems
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+*~
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Local secrets: describe them in a committed .env.example instead
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local agent state
+.claude/settings.local.json
+.superpowers/
+
+# Parallel work in git worktrees
+.worktrees/
+
+# The Uttermade skill, when it is installed in this folder. The project works
+# without it, and has its own copy of the library in uttermade/.
+.*/skills/uttermade

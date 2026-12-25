@@ -1,0 +1,34 @@
+name: release
+
+# Publishes a GitHub release when a version tag is pushed.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Configure a git identity for the tests
+        run: |
+          git config --global user.name "Uttermade CI"
+          git config --global user.email "ci@example.invalid"
+          git config --global init.defaultBranch main
+      - name: Check that this is ready to publish
+        run: |
+          version=$(cat skills/uttermade/VERSION)
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "The tag is $GITHUB_REF_NAME, but VERSION says $version."; exit 1; }
+          ! grep -rnE 'OWNER/REPO|example\.invalid' README.md CONTRIBUTING.md SECURITY.md site
+          sh scripts/check.sh
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat skills/uttermade/VERSION)
+          sh scripts/release-notes.sh "$version" > notes.md
+          (cd skills && zip -qr "../uttermade-$version.zip" uttermade)
+          gh release create "$GITHUB_REF_NAME" "uttermade-$version.zip" --title "$version" --notes-file notes.md

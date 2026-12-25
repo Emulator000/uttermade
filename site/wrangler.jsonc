@@ -1,0 +1,12 @@
+// The website, served as static files by Cloudflare Workers (free plan).
+// Try it:  npx wrangler dev      Publish it:  npx wrangler deploy
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "uttermade-site",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

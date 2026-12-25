@@ -1,0 +1,12 @@
+{
+  "name": "uttermade",
+  "description": "Uttermade: make real products by talking to your AI agent.",
+  "owner": { "name": "The Uttermade authors" },
+  "plugins": [
+    {
+      "name": "uttermade",
+      "source": "./",
+      "description": "Make real products by talking to your AI agent, with the discipline of a professional team behind it: apps and work tools, and games too."
+    }
+  ]
+}

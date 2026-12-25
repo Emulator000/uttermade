@@ -1,0 +1,111 @@
+# Changelog
+
+All notable changes to Uttermade are recorded here. Uttermade follows semantic
+versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
+
+## 0.2.0 — unreleased
+
+Trellis gets a name of its own, **Uttermade**: made by saying it. It becomes a
+skill you can install, and learns to make games as well as apps. `upgrade`
+brings a project made with Trellis along.
+
+### An installable skill
+
+- Everything a user needs is now in `skills/uttermade/`, and is installed as a
+  Claude Code plugin or with `npx skills add`. Before, people had to clone the
+  repository.
+- Ten optional commands, from `start` to `upgrade`. Plain words work too.
+- Two helpers for every project: an independent reviewer, and a newcomer who
+  tries the product without knowing anything about it.
+- At most three questions before you talk about your idea. The one about a
+  copy online waits until there is something worth protecting.
+- A project can be created in the folder where the skill was just installed,
+  and agent settings that already exist there are kept.
+
+### Games
+
+- The `game` preset: complete games in 2D and 3D, of any genre, made with
+  DriftEngine. It is written for people who have never made a game, and may
+  never have played one.
+- It has its own playbooks. The conversation starts from a moment you imagine,
+  something playable in plain shapes comes before any decoration, and every
+  new piece keeps the game playable from start to finish.
+- The agent is never limited by an editor or a file format: each part of the
+  game is made at the level it needs, down to a program written on the engine.
+- Playthroughs, which prove without a screen that the game can be finished,
+  and a picture check on the real graphics card.
+- A guide for adding 3D and 2D scenes to an application made with the
+  `web-app` preset.
+
+### A website
+
+- `site/` holds the website: three static pages with two small examples to
+  try, no build step, no trackers and no external requests. Its pictures come
+  from one 3D scene, kept in `site/room/`.
+
+### You and the agent are enough
+
+- The work never stops to wait for a developer. The list of escalations is
+  gone, with its setting and its section in the status file.
+- In its place, delicate work: servers, sign-in, real data and the like are
+  done by the agent with more care. It uses proven solutions, prepares a way
+  back, and has a second fresh reviewer try to break the result.
+- A written way out when the agent is stuck, and for the git problems that
+  used to need an expert.
+- One check by a professional is recommended in a few written cases, at the
+  very end, and the Product Owner decides.
+- `upgrade` puts older projects that were waiting back in motion.
+
+### The core
+
+- A preset can bring its own playbooks, templates, rules and guides. All are
+  optional, so existing presets keep working.
+- `AI credit in commits` is a setting. It stays off unless you turn it on.
+- Neutral words about who the Product Owner is: they no longer need to be an
+  expert in a profession.
+- `scripts/check-docs.sh` is about twenty times faster.
+
+### The repository
+
+- Apache-2.0 licence. The files copied into your projects carry no obligation.
+- Contributing and security guides, and automatic releases.
+- The tests run in parallel and never use the network.
+
+## 0.1.0 — 2026-11-25
+
+The first release.
+
+### Core
+
+- `AGENTS.md` rulebook, loaded at every session through `CLAUDE.md`, with a
+  settings table, product and developer modes, the boundary, the developer
+  escalation list, the lifecycle and the git workflow.
+- Process documents: sessions, modes, Definition of Ready and Definition of
+  Done with work sizing, writing a spec with the eight-family challenge,
+  tracking, and a plain-language glossary.
+- Six phase playbooks: bootstrap, discovery, architecture, design system,
+  feature delivery and first release.
+- Product, design, engineering and decision sections, with seven templates.
+- Working with git: the agent's playbook for every git operation, so the
+  Product Owner never touches git: syncing, pushing after every commit,
+  branches and worktrees, rebases, conflicts, and pull requests it opens,
+  reviews, merges and cleans up itself.
+- No AI attribution, enforced: Claude Code settings that switch it off, and
+  `scripts/check-commit-message.sh`, installed as the commit-msg hook.
+- `scripts/check-docs.sh` (git-aware, so ignored files such as `.DS_Store`
+  are skipped) and `scripts/doctor.sh` (operating system, git identity and
+  remote reachability, code host access, commit hook, preset checks),
+  cross-platform.
+
+### Packs
+
+- The `web-app` preset: TypeScript, React Router, SQLite with Drizzle, React
+  Aria, Tailwind CSS restricted to design tokens, Vitest and Playwright.
+- Tracker adapters: none, GitHub, Linear, Jira, Notion and other.
+
+### Tooling
+
+- `new-project.sh` to create a project, usable directly or by an agent
+  started in the Uttermade folder.
+- `scripts/check.sh` and `tests/run.sh`, run in continuous integration on
+  Linux, macOS and Windows.
