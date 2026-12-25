@@ -1,5 +1,6 @@
 // The website, served as static files by Cloudflare Workers (free plan).
-// Try it:  npx wrangler dev      Publish it:  npx wrangler deploy
+// Try it:  npx wrangler dev
+// .github/workflows/site.yml publishes it when it changes on main.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "uttermade-site",
@@ -8,5 +9,9 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    { "pattern": "uttermade.design", "custom_domain": true },
+    { "pattern": "www.uttermade.design", "custom_domain": true }
+  ]
 }
