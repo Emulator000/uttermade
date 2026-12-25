@@ -424,7 +424,9 @@ main:has(.guide) + .foot { margin-top: clamp(4rem, 8vw, 7rem); }
 /* ---- Languages ----
    Site Sans has Latin letters. The others are written in the letters of the
    visitor's own system, without the tight spacing that suits a Latin headline. */
-:lang(de) { quotes: '»' '«'; }
+:lang(de) { quotes: '»' '«'; } /* "Kopieren" is a wide button. */
+:lang(de).install .go { padding-inline: .85rem; }
+@media (max-width: 23rem) { :lang(de).line { grid-template-columns: minmax(0, 1fr); } :lang(de).line .go { padding-block: .95rem; } }
 :lang(fr) { quotes: '«\00a0' '\00a0»'; }
 :lang(it), :lang(es), :lang(pt), :lang(en) { quotes: '\201c' '\201d'; }
 :lang(zh) { quotes: '\201c' '\201d'; }

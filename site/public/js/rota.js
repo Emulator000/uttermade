@@ -49,13 +49,16 @@ export function startRota() {
   days.setAttribute('role', 'group');
   days.setAttribute('aria-label', say('Saturdays in April'));
   // Where the month stands depends on the language: "18 April", but "4月18日".
-  const [before, after] = say('{day} April', { day: '|' }).split('|').map((part) => part.trim());
+  // A full stop belongs to the number: "18. April".
+  const [before, rest] = say('{day} April', { day: '|' }).split('|').map((part) => part.trim());
+  const stop = rest.startsWith('.') ? '.' : '';
+  const after = rest.slice(stop.length).trim();
   const tabs = all.map(({ day }, index) => {
     const tab = make('button');
     const state = make('small');
     tab.type = 'button';
     const date = make('span', 'date');
-    date.append(...(before ? [make('span', '', before)] : []), make('b', '', day), ...(after ? [make('span', '', after)] : []));
+    date.append(...(before ? [make('span', '', before)] : []), make('b', '', `${day}${stop}`), ...(after ? [make('span', '', after)] : []));
     tab.append(date, state);
     tab.addEventListener('click', () => { open = index; draw(); });
     days.append(tab);
