@@ -77,7 +77,7 @@ tell the truth and stay quick to read.
   removed: git remembers them.
 - **Open questions for the Product Owner** are phrased so that the Product
   Owner can answer them without technical knowledge, each with the date it
-  was asked.
+  was asked or written down.
 - **Work board** is used only when the tracker is `none`.
 - The whole file stays under about one hundred lines. When it grows, move
   the detail to the document it belongs to and leave a link.

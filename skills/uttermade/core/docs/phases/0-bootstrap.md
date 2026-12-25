@@ -34,10 +34,10 @@ The person came to talk about an idea, so the road to it is short: **at most
 three questions**, one at a time, in the language they write in, skipping
 whatever they already answered.
 
-1. **The product**: what it is, who it is for, and what they will do with
-   it. If their first message already says it, play it back in one sentence
-   and ask only what is missing. This becomes the project summary; do not
-   ask for features.
+1. **The product**, with one question: what they would like to make. If their
+   first message already says it, play it back in one sentence and ask nothing
+   more. This becomes the project summary. Who it is for, how it will be used
+   and what it must do are for discovery, which comes right after.
 2. **Who owns it**, only when something suggests that they are preparing the
    project for someone else. In that case the rest is about the Product
    Owner, and names are never written into files.
@@ -100,7 +100,8 @@ private copy online."
    one was pre-selected (its folder name as the value, "pre-selected at
    bootstrap, confirmed in Phase 2" as the note). When the pre-selected preset has a
    `rules.md`, copy the rules in it under "Project-specific rules" in
-   `AGENTS.md`, so that every session loads them.
+   `AGENTS.md`, in place of the paragraph that says there are none, so that
+   every session loads them.
 3. When a code host was chosen, connect it. When the repository already
    exists, add it as `origin`. When it does not, and the person has said
    yes, create it as private, for example with
@@ -127,6 +128,8 @@ private copy online."
 7. Commit with the message `chore: bootstrap project from Uttermade` (the
    commit-msg hook installed by `new-project.sh` keeps agent credits out),
    then push with `git push -u origin main` when a code host is configured.
+   `.gitignore` leaves out the Uttermade skill when it is installed in this
+   folder. Other skills that were already there are committed with the rest.
 
 ### 4. Handing over
 
