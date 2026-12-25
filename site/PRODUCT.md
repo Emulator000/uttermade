@@ -11,9 +11,26 @@ web
 
 ## Stack
 
-delegated: static HTML, CSS and a little JavaScript with no build step, served
-by Cloudflare's free static hosting. It has nothing to update and nothing to
-break.
+delegated: static HTML, CSS and a little JavaScript, served by Cloudflare's
+free static hosting. The pages are HTML in `pages/`; one Node script without
+dependencies, `build.mjs`, writes them in every language into `dist/`. It has
+nothing to update and little to break.
+
+## Languages
+
+English, Italian, Spanish, Brazilian Portuguese, French, German, Simplified
+Chinese, Japanese and Arabic. English stays at `/`; the others have their own
+folder. Nobody is sent to a language: a page offers the one the browser asks
+for, once. `words/README.md` says how the texts should sound and how to add a
+language.
+
+## Being found
+
+Every page names its versions in the other languages, and carries as data what
+it says in words: what Uttermade is, the questions and answers, the steps.
+`build.mjs` also writes `sitemap.xml`, `robots.txt`, each page as Markdown, and
+`llms.txt` and `llms-full.txt` for assistants. Never write there something that
+the pages do not say.
 
 ## Users
 

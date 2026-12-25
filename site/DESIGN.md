@@ -144,7 +144,7 @@ Measured contrast: ink on ground 15.6:1; soft on ground 6.3:1; white on tomato 4
 **Display and Body Font:** Site Sans (with Segoe UI, system-ui)
 **Code Font:** Site Mono (with ui-monospace, Cascadia Mono, Menlo)
 
-One modern sans, a little wide in headlines. The two files in `public/fonts/` are reduced copies of Mona Sans and Mona Sans Mono, Latin only: `site-sans.woff2` has weights 400 to 700 and widths 100% to 115%; `site-mono.woff2` has weights 400 to 600. There is no italic. Keep the changed names and `OFL.txt`, as the licence asks.
+One modern sans, a little wide in headlines. Chinese, Japanese and Arabic are set in the visitor's own system fonts, without tight spacing (end of `styles.css`). The two files in `public/fonts/` are reduced copies of Mona Sans and Mona Sans Mono, Latin only: `site-sans.woff2` has weights 400 to 700 and widths 100% to 115%; `site-mono.woff2` has weights 400 to 600. There is no italic. Keep the changed names and `OFL.txt`, as the licence asks.
 
 ### Hierarchy
 
@@ -209,6 +209,10 @@ Depth comes from the light in the pictures. Outside them the page is flat, excep
 
 **The Real Light Rule.** A gradient is allowed only as light, shade, or a picture fading into the page.
 
+### Reading from the right
+
+Arabic turns the page around: write spacing and sides with logical properties (`margin-inline-start`, `inset-inline-end`). The room is a picture of a place and does not turn: `.scene`, `.said` and `.screen` keep their physical positions, and only the words in them turn. Code and file excerpts always read from the left.
+
 ## Shapes
 
 Radii grow with the object: 9px for buttons, 10px for options, 12px for controls and copy lines, 16px for pictures and panels (12px for pictures on phones). The live screen has the radius of the pictured one: 8 units wide, 14 tall. Rules are 1px. Chosen states use a 2px line or a filled shape. Icons are few, drawn as simple SVG lines: a check, an arrow, a plus.
@@ -233,7 +237,7 @@ Thin rules, no cards. The list of what needs a yes uses ink rules and weight 560
 
 ### Navigation
 
-The logo and plain text links; the underline appears on hover and on the current page. The top menu lies over the picture. Phones keep only the last two links.
+The logo and plain text links; the underline appears on hover and on the current page. The top menu lies over the picture. Phones and small tablets keep only "First time here?" and the languages. The menu of languages is a native `details` with a small globe; it opens a white panel, also at night. The offer to read the page in another language is one white sheet in the lower corner, shown once.
 
 ### The room
 

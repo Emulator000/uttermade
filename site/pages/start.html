@@ -1,0 +1,31 @@
+  <section class="opening">
+    <h1>[[First time here?]]</h1>
+    <p class="intro">[[You need a computer, an idea, and a quiet half hour. You do not need to understand how any of this works inside.]]</p>
+  </section>
+  <ol class="guide">
+    <li><h2>[[Get an AI coding agent]]</h2><div>
+      <p>[[It is a program that can do more than chat: it reads and writes files in a folder on your computer, and that is how things get made. If you already have one, go on to the next step.]]</p>
+      <p>[[These work with Uttermade. Each has its own guide for installing it, and its own price, so look at that first: <a href="https://claude.com/product/claude-code">Claude Code</a>, <a href="https://openai.com/codex/">Codex</a> or <a href="https://cursor.com">Cursor</a>. Many others work too.]]</p></div></li>
+    <li><h2>[[Make an empty folder]]</h2><div>
+      <p>[[Call it whatever you like, for example “Food bank”. Everything you make will live there. Then open that folder with your agent: look for “Open folder” in its window. If it is one that runs in a terminal, open the terminal in that folder and write the agent’s name, for example <code>claude</code>.]]</p></div></li>
+    <li><h2>[[Ask it to add Uttermade]]</h2><div>
+      <p>[[A skill is a folder of instructions that your agent follows. Copy this message, paste it into the chat with your agent, and send it. When it asks to download Uttermade, say yes.]]</p>
+      <div class="line"><code>[[Please install the Uttermade skill for me. It is in the folder skills/uttermade of https://github.com/Emulator000/uttermade: copy that whole folder to the place where you keep your skills, then read its SKILL.md and help me start.]]</code><button type="button" class="go" data-copy aria-label="[[Copy the message for any agent]]">[[Copy]]</button></div>
+      <p>[[There is a shorter way for Claude Code, when it runs in a terminal:]]</p>
+      <div class="line"><code>/plugin install uttermade --marketplace Emulator000/uttermade</code><button type="button" class="go" data-copy aria-label="[[Copy the line for Claude Code]]">[[Copy]]</button></div>
+      <p>[[And one for the terminal, with Codex, Cursor, Gemini CLI and many others:]]</p>
+      <div class="line"><code>npx skills add Emulator000/uttermade</code><button type="button" class="go" data-copy aria-label="[[Copy the line for the terminal]]">[[Copy]]</button></div></div></li>
+    <li><h2>[[Say what you wish existed]]</h2><div>
+      <p>[[In your own language, as you would tell a friend. “I’d like an app for our food bank” is enough. So is “I have an idea for a game, but I don’t know where to start”.]]</p>
+      <p>[[The agent asks a question or two to get ready, and then you talk about your idea.]]</p></div></li>
+  </ol>
+  <section class="block" id="good">
+    <h2>[[Good to know]]</h2>
+    <ul class="tips">
+      <li>[[<b>It asks before the big steps,</b> such as spending money or putting something online. When you are not sure, say no and ask: “What does this do, in simple words?”]]</li>
+      <li>[[<b>It may need a program or two.</b> Git and Node are free. It explains why it needs them, and waits for your yes.]]</li>
+      <li>[[<b>You can stop whenever you like.</b> Next time, open the same folder and say hello. It knows where you were.]]</li>
+      <li>[[<b>You can go back to an earlier version.</b> When something breaks, tell the agent what you see, even if it is only “the screen is white”.]]</li>
+      <li>[[<b>If the agent gets stuck,</b> <a href="https://github.com/Emulator000/uttermade/issues">tell us what happened</a>. Everybody can read it there, so leave out anything private.]]</li>
+    </ul>
+  </section>

@@ -1,7 +1,8 @@
 name: site
 
-# Publishes site/public to https://uttermade.design (site/wrangler.jsonc) when
-# the website changes on main, and by hand with: gh workflow run site.yml
+# Checks the website, builds it (site/build.mjs) and publishes it to
+# https://uttermade.design (site/wrangler.jsonc) when it changes on main, and by
+# hand with: gh workflow run site.yml. A pull request is only checked.
 #
 # It needs two repository secrets: CLOUDFLARE_ACCOUNT_ID, and
 # CLOUDFLARE_API_TOKEN, an account API token with:
@@ -12,8 +13,13 @@ on:
   push:
     branches: [main]
     paths:
-      - site/public/**
-      - site/wrangler.jsonc
+      - site/**
+      - docs/rationale.md # also in llms-full.txt
+      - .github/workflows/site.yml
+  pull_request:
+    paths:
+      - site/**
+      - docs/rationale.md
       - .github/workflows/site.yml
   workflow_dispatch:
 
@@ -22,28 +28,38 @@ permissions:
 
 # One at a time: a newer change waits for the one being published.
 concurrency:
-  group: site
+  group: site-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  publish:
-    # A copy of the repository has no secrets, and nothing to publish.
-    if: github.repository == 'Emulator000/uttermade'
+  site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # A copy of the repository has no secrets, and nothing to publish.
+      PUBLISH: ${{ github.repository == 'Emulator000/uttermade' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check
+        run: node --test site/check.mjs
+      - name: Build
+        run: node site/build.mjs
       - name: Publish
+        if: env.PUBLISH == 'true'
         working-directory: site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy
       - name: Check that the new pages are online
+        if: env.PUBLISH == 'true'
         run: |
+          same() { curl -fsS -m 10 "https://uttermade.design$1" | cmp -s - "site/dist/$2"; }
           for try in 1 2 3 4 5 6; do
-            curl -fsS -m 10 https://uttermade.design/ | cmp -s - site/public/index.html &&
-              curl -fsS -m 10 https://uttermade.design/start | cmp -s - site/public/start.html &&
+            same / index.html && same /start start.html && same /ja/ ja/index.html && same /llms.txt llms.txt &&
               echo "Online." && exit 0
             sleep 5
           done

@@ -16,3 +16,6 @@ desktop.ini
 
 # The local server of the website
 .wrangler/
+
+# The built website
+site/dist/

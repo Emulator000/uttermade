@@ -19,8 +19,8 @@ are pictures of the page itself.
 | `keys.webp` | `morning close` | 1.0, 64 |
 | `on-a-phone.webp`, `at-night.webp` | `morning pair`, `night pair` | 1.2, 64 |
 | `wall.webp` | the top 600 pixels of `morning wide` | |
-| `share.jpg` | no scene: the first screen of the page, shown when somebody shares the link | |
-| `icon.png` | no scene: `favicon.svg` on the ground colour, also in `.claude-plugin/` | |
+| `share.jpg`, `share-*.jpg` | no scene: the first screen of the page in each language, shown when somebody shares the link; made by `node site/share.mjs` | |
+| `icon.png` | no scene: `favicon.svg` on the ground colour, also in `skills/uttermade/.claude-plugin/` | |
 | `rota.webp`, `keeper.webp` | no scene: the examples, seen when a browser runs no JavaScript | |
 
 The wide pictures exist at 1260, 1800, 2520 and 3600 pixels, so that a browser

@@ -1,5 +1,7 @@
 // The lighthouse example: one small game, shown at three moments of its making.
 // The rules are the same in all three. The last one adds fog and a ferry.
+import { say } from './words.js';
+
 const HOME = 8;
 const LOST = 3;
 const TAU = Math.PI * 2;
@@ -396,7 +398,7 @@ export function startKeeper() {
     });
   }
 
-  const count = () => `Safe: ${night.home} of ${HOME}. Lost: ${night.lost} of ${LOST}.`;
+  const count = () => say('Safe: {safe} of {home}. Lost: {lost} of {most}.', { safe: night.home, home: HOME, lost: night.lost, most: LOST });
 
   function frame(now) {
     running = 0;
@@ -409,11 +411,11 @@ export function startKeeper() {
       if (!playing) continue;
       if (event === 'over') {
         playing = false;
-        play.textContent = 'Play again';
+        play.textContent = say('Play again');
         says.setAttribute('role', 'status');
         says.textContent = night.over === 'won'
-          ? 'It is morning, and eight ships are safe. You did it.'
-          : 'Three ships on the rocks. The sea was faster this time.';
+          ? say('It is morning, and eight ships are safe. You did it.')
+          : say('Three ships on the rocks. The sea was faster this time.');
       } else {
         note(event);
         says.textContent = count();
@@ -442,9 +444,9 @@ export function startKeeper() {
     night.home = 0;
     night.lost = 0;
     playing = false;
-    play.textContent = 'Play';
+    play.textContent = say('Play');
     says.setAttribute('role', 'status');
-    says.textContent = 'Turn the light with your finger, the mouse or the arrow keys. Keep it on a ship until it turns back.';
+    says.textContent = say('Turn the light with your finger, the mouse, or the left and right arrow keys. Keep it on a ship until it turns back.');
     draw();
     run();
   }
@@ -454,7 +456,7 @@ export function startKeeper() {
     playing = true;
     wipe = 1;
     last = performance.now();
-    play.textContent = 'Start again';
+    play.textContent = say('Start again');
     // The count changes often: a screen reader hears the end, not every ship.
     says.removeAttribute('role');
     says.textContent = count();
@@ -463,7 +465,7 @@ export function startKeeper() {
   });
   sound.addEventListener('click', () => {
     if (audio) { void audio.close(); audio = null; } else { audio = new AudioContext(); }
-    sound.textContent = audio ? 'Sound off' : 'Sound on';
+    sound.textContent = audio ? say('Sound off') : say('Sound on');
     note('home');
   });
   const point = (event) => {

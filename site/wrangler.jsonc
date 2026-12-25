@@ -1,5 +1,5 @@
 // The website, served as static files by Cloudflare Workers (free plan).
-// Try it:  npx wrangler dev
+// Build it: node build.mjs      Then try it: npx wrangler dev
 // .github/workflows/site.yml publishes it when it changes on main.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
@@ -7,7 +7,7 @@
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   },
   "routes": [

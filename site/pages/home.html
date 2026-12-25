@@ -1,0 +1,234 @@
+
+<section class="room" id="room" aria-label="[[Start]]">
+  <div class="scene" aria-hidden="true">
+    <picture><source media="(max-width: 37.5rem)" srcset="/img/room-day-tall.webp"><img class="day" src="/img/room-day-1800.webp" srcset="/img/room-day-1260.webp 1260w, /img/room-day-1800.webp 1800w, /img/room-day-2520.webp 2520w, /img/room-day-3600.webp 3600w" sizes="(max-width: 72.5rem) calc(196.5vw - 94px), (max-width: 1728px) 125vw, (max-width: 2160px) 2160px, 100vw" width="1800" height="1180" alt="" fetchpriority="high"></picture>
+    <picture><source media="(max-width: 37.5rem)" srcset="/img/room-night-tall.webp"><img class="night" src="/img/room-night-1800.webp" srcset="/img/room-night-1260.webp 1260w, /img/room-night-1800.webp 1800w, /img/room-night-2520.webp 2520w, /img/room-night-3600.webp 3600w" sizes="(max-width: 72.5rem) calc(196.5vw - 94px), (max-width: 1728px) 125vw, (max-width: 2160px) 2160px, 100vw" width="1800" height="1180" alt="" fetchpriority="low"></picture>
+  </div>
+  <div class="pitch">
+    <h1>[[Make real products by talking.]]</h1>
+    <div>
+      <p class="intro">[[Uttermade is a free skill: instructions for your AI agent. You describe an app or a game. The agent asks what you need, gives you an early version to try, and does all the programming. You don’t need to know how, or to know anybody who does.]]</p>
+      <form class="install" id="install">
+        <p class="which"><label for="agent">[[I use]]</label>
+        <select id="agent" name="agent">
+          <option data-line="/plugin install uttermade --marketplace Emulator000/uttermade" data-where="[[Paste it into Claude Code.]]" selected>[[Claude Code, in a terminal]]</option>
+          <option data-line="npx skills add Emulator000/uttermade" data-where="[[Paste it into a terminal, or ask Codex to run it.]]">[[Codex]]</option>
+          <option data-line="npx skills add Emulator000/uttermade" data-where="[[Paste it into a terminal, or ask Cursor to run it.]]">[[Cursor]]</option>
+          <option data-line="npx skills add Emulator000/uttermade" data-where="[[Paste it into a terminal, or ask Gemini CLI to run it.]]">[[Gemini CLI]]</option>
+          <option data-line="[[Please install the Uttermade skill for me. It is in the folder skills/uttermade of https://github.com/Emulator000/uttermade: copy that whole folder to the place where you keep your skills, then read its SKILL.md and help me start.]]" data-where="[[It is a message. Send it to your agent, and it does the rest.]]">[[another agent]]</option>
+        </select></p>
+        <div class="line"><code id="install-line">/plugin install uttermade --marketplace Emulator000/uttermade</code>
+        <button type="submit" class="go">[[Copy]]</button></div>
+        <p id="install-says" role="status">[[Paste it into Claude Code.]] <a href="/start">[[Never done this? Start here]]</a></p>
+      </form>
+    </div>
+  </div>
+  <div class="made">
+    <h2 class="quiet">[[Two examples you can try]]</h2>
+    <div class="said">
+      <fieldset class="pick"><legend class="quiet">[[Which example?]]</legend>
+        <label><input type="radio" name="project" value="app" checked>[[An app]]</label>
+        <label><input type="radio" name="project" value="game">[[A game]]</label>
+      </fieldset>
+      <fieldset class="moments"><legend class="quiet">[[Which moment?]]</legend>
+        <label><input type="radio" name="step" value="0">[[Rough]]</label>
+        <label><input type="radio" name="step" value="1" checked>[[Your look]]</label>
+        <label><input type="radio" name="step" value="2">[[Your ideas]]</label>
+      </fieldset>
+      <ol class="talk" data-project="app" aria-live="polite" aria-label="[[The conversation about the app]]">
+        <li class="agent" data-step="0"><b>[[Agent]]</b><p>[[Tell me about last Saturday at the food bank. How did you decide who went where?]]</p></li>
+        <li class="you" data-step="0"><b>[[You]]</b><p>[[Five people, three places, and a list on my phone.]]</p></li>
+        <li class="agent" data-step="0"><b>[[Agent]]</b><p>[[Here is your Saturday, in plain boxes. What gets in your way?]]</p></li>
+        <li class="you" data-step="1"><b>[[You]]</b><p>[[Lena can’t drive, and it let me put her on the van!]]</p></li>
+        <li class="agent" data-step="1"><b>[[Agent]]</b><p>[[Now only drivers can take the van. And it has the look you chose: is anything hard to read?]]</p></li>
+        <li class="you" data-step="1"><b>[[You]]</b><p>[[No, I can do this standing at the door.]]</p></li>
+        <li class="you" data-step="2"><b>[[You]]</b><p>[[Joe says it is always him on the van. Is it?]]</p></li>
+        <li class="agent" data-step="2"><b>[[Agent]]</b><p>[[It counts everybody’s Saturdays now, and speaks up when somebody drives too many in a row. Try Amina instead.]]</p></li>
+        <li class="you" data-step="2"><b>[[You]]</b><p>[[Poor Joe. I had no idea.]]</p></li>
+      </ol>
+      <ol class="talk" data-project="game" aria-live="polite" aria-label="[[The conversation about the game]]">
+        <li class="agent" data-step="0"><b>[[Agent]]</b><p>[[You are the last lighthouse keeper. It is night. What are you doing with your hands?]]</p></li>
+        <li class="you" data-step="0"><b>[[You]]</b><p>[[Turning the light, so the ships stay off the rocks.]]</p></li>
+        <li class="agent" data-step="0"><b>[[Agent]]</b><p>[[Here it is, in plain shapes. Is turning the light a nice thing to do?]]</p></li>
+        <li class="you" data-step="1"><b>[[You]]</b><p>[[Yes! But I want to feel alone out there.]]</p></li>
+        <li class="agent" data-step="1"><b>[[Agent]]</b><p>[[I made three nights for you to try, and you chose this one: almost black, with one warm light.]]</p></li>
+        <li class="you" data-step="1"><b>[[You]]</b><p>[[That is how it feels out there.]]</p></li>
+        <li class="you" data-step="2"><b>[[You]]</b><p>[[I want it harder. And fog.]]</p></li>
+        <li class="agent" data-step="2"><b>[[Agent]]</b><p>[[Fog is in, and a ferry that takes longer to turn. I played it through to the morning, so it can be won.]]</p></li>
+        <li class="you" data-step="2"><b>[[You]]</b><p>[[The ferry got me. Again!]]</p></li>
+      </ol>
+    </div>
+    <div class="screen">
+      <div data-project="app"><div class="rota" id="rota" data-look="1"><noscript><img src="/img/rota.webp" width="892" height="560" alt="[[The app: four Saturdays in April, who stands at the door, who sorts and who drives the van, and who is still needed.]]"></noscript></div></div>
+      <div class="play" data-project="game">
+        <canvas id="keeper" width="892" height="500" tabindex="0" role="img" aria-label="[[A small game. You turn the beam of a lighthouse. Ships that see the light turn back before they reach the rocks.]]"></canvas>
+        <div class="under">
+          <button type="button" class="go" id="keeper-play">[[Play]]</button>
+          <button type="button" class="plain" id="keeper-sound" hidden>[[Sound on]]</button>
+          <p id="keeper-says" role="status">[[Turn the light with your finger, the mouse, or the left and right arrow keys. Keep it on a ship until it turns back.]]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="made-for">[[Two examples, made for this page]]</p>
+
+<section class="block" id="how">
+  <h2>[[From the first question to the first real Saturday]]</h2>
+  <ol class="path">
+    <li><div><h3>[[You talk]]</h3><p>[[The agent asks about a real day, or about the moment you imagine first. One question at a time, in your language.]]</p></div>
+      <div class="bit said-so"><p><b>[[Agent]]</b>[[What happened the last time a volunteer didn’t turn up?]]</p><p class="you"><b>[[You]]</b>[[I drove the van, and nobody was at the door.]]</p></div></li>
+    <li><div><h3>[[You try something rough]]</h3><p>[[A first version comes before any decoration. You find out what is missing, or whether it is any fun, while changing it is still easy.]]</p></div>
+      <div class="bit" data-look="0" role="img" aria-label="[[The rota in plain boxes. Lena, who cannot drive, has been put on the van.]]"><div class="row heads"><span></span><b>[[The door]]</b><b>[[Sorting]]</b><b>[[The van]]</b></div><div class="row"><b>[[Lena]]</b><i class="seat"></i><i class="seat"></i><i class="seat on"></i></div><div class="row"><b>[[Marco]]</b><i class="seat"></i><i class="seat on"></i><i class="seat"></i></div></div></li>
+    <li><div><h3>[[You choose how it looks]]</h3><p>[[Two or three directions, made with your own content. You try them and pick one, and everything that follows keeps to it.]]</p></div>
+      <div class="bit" role="img" aria-label="[[The same row of the rota in three different looks. The second one is chosen.]]"><div class="row" data-look="ink"><b>[[One]]</b><i class="seat on"></i><i class="seat"></i><i class="seat"></i></div><div class="row chosen" data-look="1"><b>[[Two]]</b><i class="seat on"></i><i class="seat"></i><i class="seat"></i></div><div class="row" data-look="sea"><b>[[Three]]</b><i class="seat on"></i><i class="seat"></i><i class="seat"></i></div></div></li>
+    <li><div><h3>[[It grows, piece by piece]]</h3><p>[[One addition at a time, and you try each one before the next one starts. Every time, the agent checks that the rest still works.]]</p></div>
+      <div class="bit" role="img" aria-label="[[A new column counts the Saturdays of each person in April. It shows that Joe has driven the van three times in a row.]]"><div class="count"><b>[[Amina]]</b><span class="cells"><i class="door"></i><i class="sorting"></i><i></i><i></i></span><small>[[{n} of {total}|n=2,total=4]]</small></div><div class="count"><b>[[Joe]]</b><span class="cells"><i class="van"></i><i class="van"></i><i class="van"></i><i></i></span><small>[[{n} of {total}|n=3,total=4]]</small></div><p>[[Three Saturdays in a row for {name}. {other} can drive too.|name=Joe,other=Amina]]</p></div></li>
+    <li><div><h3>[[You put it to use]]</h3><p>[[On your computer, or online for others when you say so. A game gets a link you can send to friends.]]</p></div>
+      <div class="bit" role="img" aria-label="[[A message on a phone, with the list for Saturday 18 April: who is at the door, who sorts and who drives the van.]]"><div class="message"><b>[[Saturday 18 April]]</b><p>[[The door: Lena, Ines<br>Sorting: Marco, Joe<br>The van: Amina]]</p></div><p class="reply">[[Got it, see you at eight!]]</p></div></li>
+  </ol>
+</section>
+
+<section class="block" id="yours-to-keep">
+  <div class="yours">
+    <div><h2>[[What you get is an ordinary folder, and it is yours.]]</h2>
+    <p>[[Everything is in it: the product, what you agreed, the tests that check it, and why it is like that. It lives on your computer and works without Uttermade. You hold the keys.]]</p></div>
+    <img src="/img/keys.webp" width="1320" height="968" alt="[[Two keys on a ring, with an orange tag that says Van, on a table in the morning light.]]" loading="lazy">
+  </div>
+  <div class="folder">
+    <fieldset><legend class="quiet">[[Which file?]]</legend>
+        <label><input type="radio" name="file" value="status" checked><span>[[Where things stand]]</span><code>docs/status.md</code></label>
+        <label><input type="radio" name="file" value="spec"><span>[[What you agreed]]</span><code>docs/product/features/003-fair-turns.md</code></label>
+        <label><input type="radio" name="file" value="proof"><span>[[How it is tested]]</span><code>app/features/rota/rota.domain.test.ts</code></label>
+        <label><input type="radio" name="file" value="why"><span>[[Why it is like that]]</span><code>docs/decisions/0004-names-only.md</code></label>
+    </fieldset>
+    <div class="file" lang="en" dir="ltr">
+      <pre data-file="status"><code><b>## Current phase</b>
+
+Phase 4, Feature delivery
+
+<b>## Next step</b>
+
+Use the rota for one real Saturday, then ask what got in the way.
+
+<b>## Recently done</b>
+
+- Everybody’s Saturdays are counted, so that turns are fair.
+- Only people who can drive are offered for the van.
+
+<b>## Open questions for the Product Owner</b>
+
+- Should volunteers see the rota, or only the list you send them?</code></pre>
+      <pre data-file="spec"><code><b>## 2. Acceptance criteria</b>
+
+1. When somebody is given the van for the third Saturday in a row,
+   the app says so, and names who else can drive.
+2. When nobody else can drive, it says that instead.
+3. It never blocks: the coordinator has the last word.
+
+<b>## 5. Out of scope</b>
+
+Swapping turns between volunteers. To be decided by the Product
+Owner after a month of real use.</code></pre>
+      <pre data-file="proof"><code>it(<b>'says when somebody drives three Saturdays in a row'</b>, () =&gt; {
+  const rota = april({ 4: 'Joe', 11: 'Joe', 18: 'Joe' });
+  expect(tiredDrivers(rota, 18)).toEqual(['Joe']);
+});
+
+it(<b>'starts counting again after a Saturday off'</b>, () =&gt; {
+  const rota = april({ 4: 'Joe', 11: 'Amina', 18: 'Joe' });
+  expect(tiredDrivers(rota, 18)).toEqual([]);
+});</code></pre>
+      <pre data-file="why"><code>| Status     | Accepted      |
+| Decided by | Product Owner |
+
+<b>## Options considered</b>
+
+- Keep everybody’s phone number, and show it to all.
+- Keep the numbers, and show them to the coordinators only.
+- Keep names only.
+
+<b>## Decision</b>
+
+The third one. The numbers stay in the coordinator’s own phone,
+so there is nothing here that can leak.</code></pre>
+    </div>
+  </div>
+  <p class="note">[[Excerpts from the food bank example, which was made for this page. The Product Owner is you.]]</p>
+</section>
+
+<section class="block" id="limits">
+  <h2><span>[[You decide.]]</span> <span>[[It does the rest.]]</span></h2>
+  <div class="who">
+    <div class="asks"><h3>[[It asks you before]]</h3><ul><li>[[Spending money]]</li><li>[[Putting anything online]]</li><li>[[Touching people’s private information]]</li><li>[[Anything that concerns the law]]</li><li>[[Anything that cannot be undone]]</li></ul></div>
+    <div class="cares"><h3>[[It takes care of]]</h3><ul><li>[[Choosing the technology]]</li><li>[[Writing the code and its tests]]</li><li>[[Trying it from start to finish, as a person would]]</li><li>[[Having a second agent review the work]]</li><li>[[Passwords and sign-in, with extra care]]</li><li>[[Finding another way when the first one fails]]</li><li>[[Putting it online, guiding you one step at a time]]</li><li>[[Writing down what was decided, and why]]</li></ul></div>
+  </div>
+  <p class="alone">[[<b>You and the agent are enough.</b> In a few cases, when everything is ready and before people use it, the agent suggests a check by a security professional: when your app is on the internet with sensitive information about other people, moves money, or could hurt somebody. You decide, unless the law requires that check.]]</p>
+</section>
+
+<section class="block" id="makes">
+  <h2>[[Apps and games, for computers and phones]]</h2>
+  <div class="shown">
+    <img src="/img/on-a-phone.webp" width="1320" height="946" alt="[[The food bank rota on a phone that leans against two tins, with an apple and the keys of the van beside it.]]" loading="lazy">
+    <img src="/img/at-night.webp" width="1320" height="946" alt="[[The lighthouse game on a phone at night, in the light of a lamp, with a tin of sardines, a mug and a paper boat.]]" loading="lazy">
+  </div>
+  <div class="scroll">
+  <table role="table">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">[[Apps]]</th><th role="columnheader" scope="col">[[Games]]</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">[[For]]</th><td role="cell">[[Work, a club, a shop, a family: bookings, orders, plans, records, documents to print]]</td><td role="cell">[[Any genre, in 2D or 3D, from a five-minute puzzle to a world you walk through]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Used on]]</th><td role="cell">[[A browser, on computers and phones]]</td><td role="cell">[[A browser, a computer or a phone]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Made with]]</th><td role="cell">[[React, TypeScript and SQLite, with <a href="https://driftengine.dev">DriftEngine</a> for 3D and 2D scenes]]</td><td role="cell">[[<a href="https://driftengine.dev">DriftEngine</a> and TypeScript, with custom code wherever your idea needs it]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Kept safe by]]</th><td role="cell">[[Automatic backups, restored once in a rehearsal before you rely on them]]</td><td role="cell">[[Progress saved on the player’s own device, with no account needed]]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" id="commands">
+  <div class="side"><h2>[[Ten shortcuts, if you like them]]</h2>
+  <p>[[You never need them: say what you want in plain words, and the agent knows what to do. To use one, write it after the name of the skill, for example <code>uttermade status</code>.]]</p></div>
+  <dl class="commands">
+      <div><dt><code>start</code></dt><dd>[[Begin something new]]</dd></div>
+      <div><dt><code>continue</code></dt><dd>[[Go on from where you were]]</dd></div>
+      <div><dt><code>status</code></dt><dd>[[Hear where things stand]]</dd></div>
+      <div><dt><code>wish</code></dt><dd>[[Add something, or change your mind]]</dd></div>
+      <div><dt><code>problem</code></dt><dd>[[Say that something is wrong]]</dd></div>
+      <div><dt><code>try</code></dt><dd>[[Open it, or play it]]</dd></div>
+      <div><dt><code>check</code></dt><dd>[[Make sure everything works]]</dd></div>
+      <div><dt><code>review</code></dt><dd>[[Have it looked at with fresh eyes]]</dd></div>
+      <div><dt><code>release</code></dt><dd>[[Put it in the hands of others]]</dd></div>
+      <div><dt><code>upgrade</code></dt><dd>[[Get the newest Uttermade]]</dd></div>
+  </dl>
+</section>
+
+<section class="block" id="questions">
+  <div class="side"><h2>[[Fair questions]]</h2></div>
+  <div class="answers">
+    <details open><summary>[[Does it cost anything?]]</summary><div><p>[[Uttermade is free. You also need an AI coding agent, and most of them are paid, with a subscription or by use. If you pay by use, a big project costs more than a small one.]]</p><p>[[The agent asks you before it uses any service that costs money.]]</p></div></details>
+    <details><summary>[[Do I need to know how to program?]]</summary><div><p>[[No, and you do not need to know a programmer either. You need to know what you want, or to be curious enough to find out, and to try what gets made.]]</p><p>[[When something can only be done by you, such as opening an account, the agent takes you through it one step at a time.]]</p></div></details>
+    <details><summary>[[What can it make, and what can’t it?]]</summary><div><p>[[There is a tested recipe for applications that people use in a browser, on computers and phones: a team, a club, an office, a shop. There is another for games. For anything else, the agent chooses the tools with the same method and writes down why, and you should expect it to take longer.]]</p><p>[[It is not the right way to build a bank, or a service for millions of people. When what you ask for is too big or too risky, it says so, and proposes a smaller first version that is complete.]]</p></div></details>
+    <details><summary>[[Can it really make any game?]]</summary><div><p>[[Any kind, yes: adventures, puzzles, races, stories, things that have no name yet. When a ready-made part does not exist, the agent writes it. The games are made with <a href="https://driftengine.dev">DriftEngine</a>, which is open source.]]</p><p>[[The honest limit is size. You start with a small game that is complete, and make it grow. A world built by two hundred people is not an evening’s work for anybody.]]</p></div></details>
+    <details><summary>[[What can go wrong?]]</summary><div><p>[[Agents make mistakes, and sometimes they misunderstand you. That is why you see something early and why everything is tested, but some mistakes will still get through. Tell the agent what you see, in plain words.]]</p><p>[[If it gets stuck, it says so, tries another way, or offers you a simpler version that does the job. And no agent can tell you whether a game is fun. You will have to play it.]]</p></div></details>
+    <details><summary>[[Where do my ideas go?]]</summary><div><p>[[Uttermade has no server, no account and no tracking. Your project stays on your computer, unless you ask for a copy online.]]</p><p>[[What you write does reach the company behind the AI agent you use, under its own terms.]]</p></div></details>
+    <details><summary>[[I’m the friend who programs. Is it any good?]]</summary><div><p>[[See for yourself: it is Markdown and small POSIX scripts, with no dependencies. It gives the agent phases with exits, tests before code, an independent review, decision records, and a stricter routine for delicate work such as sign-in and data changes. It never waits for you, but you are welcome in any project: everything is written down.]]</p><p>[[Start from <a href="https://github.com/Emulator000/uttermade/blob/main/docs/rationale.md">why it is made this way</a>, and tell us what you would change.]]</p></div></details>
+  </div>
+</section>
+
+<section class="room wish" id="yours">
+  <div class="scene" aria-hidden="true">
+    <picture><source media="(max-width: 37.5rem)" srcset="/img/room-wish-tall.webp"><img src="/img/room-wish-1800.webp" srcset="/img/room-wish-1260.webp 1260w, /img/room-wish-1800.webp 1800w, /img/room-wish-2520.webp 2520w, /img/room-wish-3600.webp 3600w" sizes="(max-width: 72.5rem) calc(196.5vw - 94px), (max-width: 1728px) 125vw, (max-width: 2160px) 2160px, 100vw" width="1800" height="1180" alt="" loading="lazy"></picture>
+  </div>
+  <h2><label for="wish">[[What do you wish existed?]]</label></h2>
+  <div class="made">
+    <div class="said"><p>[[This screen is still empty. Write it as you would tell a friend: it does not have to be clear yet.]]</p><p>[[What you write is not sent anywhere. You copy it, and you decide where to paste it.]]</p></div>
+    <div class="screen">
+      <form id="card">
+        <textarea id="wish" maxlength="1200" placeholder="[[Something for our choir, so that I stop chasing forty people by email]]"></textarea>
+        <div class="do"><button type="submit" class="go">[[Copy it for my agent]]</button>
+        <output id="card-says" for="wish"></output></div>
+      </form>
+    </div>
+  </div>
+</section>
+

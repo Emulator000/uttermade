@@ -1,5 +1,6 @@
 // The small behaviours of the pages. Everything can be read without them.
 // Only the two examples need them.
+import { say } from './words.js';
 
 async function copyText(text) {
   try {
@@ -33,7 +34,7 @@ if (install) {
     event.preventDefault();
     const copied = await copyText(line.textContent);
     if (!copied) getSelection().selectAllChildren(line);
-    tell(copied ? 'Copied. ' : 'Selected, so copy it by hand. ');
+    tell(`${copied ? say('Copied.') : say('Selected, so copy it by hand.')} `);
   });
 }
 
@@ -42,8 +43,8 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     const code = button.parentElement.querySelector('code');
     const copied = await copyText(code.textContent);
     if (!copied) getSelection().selectAllChildren(code);
-    button.textContent = copied ? 'Copied' : 'Selected';
-    setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+    button.textContent = copied ? say('Copied') : say('Selected');
+    setTimeout(() => { button.textContent = say('Copy'); }, 2500);
   });
 }
 
@@ -54,18 +55,57 @@ card?.addEventListener('submit', async (event) => {
   const says = card.querySelector('#card-says');
   const wish = field.value.trim();
   if (wish === '') {
-    says.textContent = 'It is still empty. One sentence is enough.';
+    says.textContent = say('It is still empty. One sentence is enough.');
     field.focus();
     return;
   }
-  const copied = await copyText(`Start a new project with Uttermade. This is what I wish existed: ${wish}`);
+  const copied = await copyText(say('Start a new project with Uttermade. This is what I wish existed: {wish}', { wish }));
   if (copied) {
-    says.textContent = 'Copied. Open an empty folder with your agent, and paste it there.';
+    says.textContent = say('Copied. Open an empty folder with your agent, and paste it into the chat.');
   } else {
     field.select();
-    says.textContent = 'Your browser did not let us copy it. It is selected, so copy it by hand.';
+    says.textContent = say('Your browser did not let us copy it. It is selected, so copy it by hand.');
   }
 });
+
+// The languages: the menu closes when you press elsewhere, and a page in a
+// language your browser does not ask for offers the one it does, once.
+const menu = document.querySelector('.langs');
+addEventListener('click', (event) => { if (!menu.contains(event.target)) menu.open = false; });
+menu.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !menu.open) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
+const remember = {
+  get() { try { return localStorage.getItem('uttermade-language'); } catch { return null; } },
+  set() { try { localStorage.setItem('uttermade-language', 'chosen'); } catch { /* it asks again next time */ } },
+};
+for (const link of menu.querySelectorAll('a')) link.addEventListener('click', () => remember.set());
+const offers = JSON.parse(document.querySelector('#offers')?.textContent ?? '[]');
+const base = (code) => code.toLowerCase().split('-')[0];
+const wanted = navigator.languages.map(base).find((code) => code === base(document.documentElement.lang) || offers.some((one) => base(one.code) === code));
+const offer = offers.find((one) => base(one.code) === wanted);
+if (offer && !remember.get()) {
+  const box = document.createElement('aside');
+  const words = document.createElement('p');
+  const go = document.createElement('a');
+  const stay = document.createElement('button');
+  box.className = 'offer';
+  box.lang = offer.code;
+  box.dir = offer.dir;
+  words.textContent = offer.text;
+  go.className = 'go';
+  go.href = offer.href;
+  go.textContent = offer.go;
+  go.addEventListener('click', () => remember.set());
+  stay.type = 'button';
+  stay.className = 'plain';
+  stay.textContent = offer.stay;
+  stay.addEventListener('click', () => { remember.set(); box.remove(); });
+  box.append(words, go, stay);
+  document.body.append(box);
+}
 
 // The room: what is said and which light is on are up to the stylesheet.
 const room = document.querySelector('#room');
