@@ -30,6 +30,5 @@ jobs:
         run: |
           version=$(cat skills/uttermade/VERSION)
           sh scripts/release-notes.sh "$version" > notes.md
-          cp LICENSE NOTICE skills/uttermade/
           (cd skills && zip -qr "../uttermade-$version.zip" uttermade)
           gh release create "$GITHUB_REF_NAME" "uttermade-$version.zip" --title "$version" --notes-file notes.md

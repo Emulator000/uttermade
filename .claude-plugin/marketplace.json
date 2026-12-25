@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "uttermade",
-      "source": "./",
+      "source": "./skills/uttermade",
       "description": "Make real products by talking to your AI agent, with the discipline of a professional team behind it: apps and work tools, and games too."
     }
   ]

@@ -37,6 +37,10 @@ front_matter() {
 
 [ -f LICENSE ] || broken "LICENSE is missing"
 
+# The skill's folder is also the plugin: it travels alone, so it carries its
+# own copy of the licence and says what it is.
+marketplace=.claude-plugin/marketplace.json
+
 for skill in skills/*/; do
   skill=${skill%/}
   if [ ! -f "$skill/SKILL.md" ]; then
@@ -57,10 +61,16 @@ for skill in skills/*/; do
 
   if [ -f "$skill/VERSION" ]; then
     version=$(tr -d ' \r\n' < "$skill/VERSION")
-    plugin=$(json_text .claude-plugin/plugin.json version)
+    plugin=$(json_text "$skill/.claude-plugin/plugin.json" version)
     [ "$plugin" = "$version" ] || broken "plugin.json says $plugin, but VERSION says $version"
     grep -qE "^## \[?$(printf '%s' "$version" | sed 's/\./\\./g')\]?( |\$)" CHANGELOG.md 2>/dev/null \
       || broken "CHANGELOG.md has no entry for $version"
+    for copy in LICENSE NOTICE; do
+      cmp -s "$copy" "$skill/$copy" || broken "$skill/$copy is not the same as $copy"
+    done
+    [ -f "$skill/README.md" ] || broken "$skill/README.md is missing"
+    source=$(json_text "$marketplace" source)
+    [ "$source" = "./$skill" ] || broken "marketplace.json points to $source, not to ./$skill"
   fi
 done
 

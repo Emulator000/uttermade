@@ -1,15 +1,18 @@
 {
   "name": "uttermade",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make real products by talking to your AI agent, with the discipline of a professional team behind it: apps and work tools, and games too. For people who do not program.",
   "author": { "name": "The Uttermade authors" },
   "homepage": "https://uttermade.design",
   "repository": "https://github.com/Emulator000/uttermade",
   "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://uttermade.design/start",
+  "supportUrl": "https://github.com/Emulator000/uttermade/issues",
   "keywords": ["non-developers", "product", "apps", "games", "process", "playbooks"],
-  "skills": ["./skills/uttermade"],
+  "skills": ["./"],
   "agents": [
-    "./skills/uttermade/core/.claude/agents/independent-reviewer.md",
-    "./skills/uttermade/core/.claude/agents/newcomer.md"
+    "./core/.claude/agents/independent-reviewer.md",
+    "./core/.claude/agents/newcomer.md"
   ]
 }

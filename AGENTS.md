@@ -91,7 +91,7 @@ session with `/add-dir "<path>"`.
 - **Nothing private.** No real names, addresses, companies, projects or paths
   from somebody's computer, in files, tests or commits.
 - **Versioning.** The version is in `skills/uttermade/VERSION` and in
-  `.claude-plugin/plugin.json`. Update both and `CHANGELOG.md` following
+  `skills/uttermade/.claude-plugin/plugin.json`. Update both and `CHANGELOG.md` following
   semantic versioning, as described in `docs/extending.md`.
 - **Commits** follow Conventional Commits, with no AI attribution, and are
   pushed right after they are made.
@@ -107,9 +107,9 @@ session with `/add-dir "<path>"`.
 | `skills/uttermade/new-project.sh` | Creates a project folder from the core and vendors the packs. |
 | `skills/uttermade/core/` | Copied into every new project: rules, process, phases, templates, scripts, helper agents. |
 | `skills/uttermade/packs/` | Presets, one for each kind of product, and tracker adapters. |
-| `.claude-plugin/` | Makes the repository installable as a Claude Code plugin. |
+| `.claude-plugin/` | Lets Claude Code install the plugin from this repository. The plugin is the skill's folder. |
 | `docs/` | Rationale and extension guide, for maintainers. |
-| `site/` | The website. |
+| `site/` | The website, in nine languages: `pages/`, `words/` and `build.mjs`. `node --test site/check.mjs` checks it. |
 | `scripts/check.sh` | The self-check, run before every commit. |
 | `tests/` | Tests of the scripts, run together by `tests/run.sh`. |
 | `CHANGELOG.md` | The history of the releases. |

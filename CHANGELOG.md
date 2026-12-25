@@ -3,6 +3,34 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
+## 0.3.0 — unreleased
+
+### Games
+
+- A game is not tied to a version of DriftEngine: the newest release is always
+  welcome, when a game begins and during its whole life. The preset now says
+  how a game moves to a newer engine, how to compare it before and after, and
+  how to go back when something breaks. Last tried with 4.29.0.
+- The engine now brings a skill of its own that makes a whole game from one
+  request. In a project made with Uttermade, the agent uses what it teaches,
+  and the project's own way of working wins: you are still asked, and you still
+  try and approve every piece.
+
+### Installing
+
+- The skill's folder is now also the plugin, with its own README and licence.
+  Nothing changes in how you install it. With `npx skills add`, Claude Code now
+  finds the two helper agents as well.
+
+### The website
+
+- [uttermade.design](https://uttermade.design) is in nine languages: English,
+  Italian, Spanish, Brazilian Portuguese, French, German, Chinese, Japanese and
+  Arabic, with the two examples you can try.
+- Clearer words in many places: when the agent asks before acting, what a test
+  can and cannot promise, and who can read what you write to us.
+- `llms.txt`, `llms-full.txt` and every page as plain text, for assistants.
+
 ## 0.2.0 — 2026-12-25
 
 The first public version. Uttermade is now a skill you can install, and it

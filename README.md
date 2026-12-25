@@ -34,7 +34,9 @@ make:
 
 > I have an idea for a game where you are the last lighthouse keeper.
 
-That is all. The agent asks the rest.
+That is all. The agent asks the rest. Another day, open the same folder and say:
+
+> Hello! Where were we?
 
 ## What happens then
 

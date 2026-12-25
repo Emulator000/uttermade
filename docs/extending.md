@@ -72,13 +72,17 @@ and nothing else. `SKILL.md` is the front door: it decides what to do and
 points to `reference/` for the procedures. It never repeats a rule that lives
 in the core, because two copies drift apart. The two helper agents live in
 `core/.claude/agents/`, so that every project receives them, and
-`.claude-plugin/plugin.json` points to the same files.
+`.claude-plugin/plugin.json`, inside the skill's folder, points to the same
+files. That folder is also the plugin, and it travels alone: `LICENSE` and
+`NOTICE` in it are copies of the ones of the repository, and the self-check
+fails when they differ.
 
 ## Versioning
 
 Uttermade follows semantic versioning. The version is in
-`skills/uttermade/VERSION`, is repeated in `.claude-plugin/plugin.json`, and is
-described in `CHANGELOG.md`:
+`skills/uttermade/VERSION`, is repeated in
+`skills/uttermade/.claude-plugin/plugin.json`, and is described in
+`CHANGELOG.md`:
 
 - **major** when a contract changes incompatibly: the settings keys, the
   placeholders, the phase names, the preset or tracker contract;
@@ -98,8 +102,8 @@ documents by hand, because the project may have adapted them.
 ## Making a release
 
 1. On a branch, set the new version in `skills/uttermade/VERSION` and in
-   `.claude-plugin/plugin.json`, and write its entry in `CHANGELOG.md`, in the
-   words of the people who will use it.
+   `skills/uttermade/.claude-plugin/plugin.json`, and write its entry in
+   `CHANGELOG.md`, in the words of the people who will use it.
 2. `sh scripts/check.sh` must end with `Uttermade is consistent.` It fails when
    the two versions differ or the changelog has no entry.
 3. Merge, then tag the merge commit: `git tag -a v<version> -m "v<version>"`,
