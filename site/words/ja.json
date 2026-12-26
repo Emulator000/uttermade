@@ -267,7 +267,7 @@
  "What you write in the box on the first page stays in your browser: you copy it, and it is not sent to us.": "最初のページの入力欄に書いた内容は、あなたのブラウザーの中にとどまります。コピーするのはあなた自身で、私たちには送信されません。",
  "The site is hosted by Cloudflare, which handles technical data about each visit, such as your internet address, to deliver the pages and protect them. We see only totals, such as how many pages were opened, and the address behind an attack that Cloudflare has stopped.": "このサイトはCloudflareに置かれています。Cloudflareは、ページを表示し保護するために、インターネット上のアドレスなど、アクセスごとの技術的なデータを処理します。私たちに見えるのは、開かれたページの数などの合計と、Cloudflareが止めた攻撃の発信元のアドレスだけです。",
  "Uttermade itself": "Uttermadeそのもの",
- "It collects nothing and sends nothing to us. What you write to your AI goes to the company that makes it, under that company’s own terms.": "何も収集せず、私たちに何も送信しません。あなたがAIに書いた内容は、そのAIを提供する会社に届き、その会社の規約が適用されます。",
+ "It collects nothing and sends nothing to us. The same is true of its plugin for Claude. What you write to your AI goes to the company that makes it, under that company’s own terms.": "何も収集せず、私たちに何も送信しません。Claude用のプラグインも同じです。あなたがAIに書いた内容は、そのAIを提供する会社に届き、その会社の規約が適用されます。",
  "If you write to us": "ご連絡いただく場合",
  "Questions go to <a href=\"https://github.com/Emulator000/uttermade/issues\">our page on GitHub</a>. What you write there is public, and GitHub’s own rules apply.": "ご質問は<a href=\"https://github.com/Emulator000/uttermade/issues\">GitHubのページ</a>へお願いします。そこに書いた内容は公開され、GitHubの規則が適用されます。",
  "Who is behind it": "作っている人",
