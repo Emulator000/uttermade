@@ -22,6 +22,7 @@ Pick the line for your agent, and run it once.
 |-------|-----|
 | Claude Code, in a terminal | `/plugin install uttermade --marketplace Emulator000/uttermade` |
 | Codex, Cursor, Gemini CLI and many others | `npx skills add Emulator000/uttermade` |
+| The Claude apps, for a first conversation | Add it from [Claude's directory](https://claude.ai/customize/plugins/id/d160a854-5182-42b3-b1b1-ce87f4ee93aa%40anthropic-plugin-directory?via=directory) |
 | By hand | Download the archive from the latest release, and put its `uttermade` folder where your agent keeps its skills |
 
 Not used to terminals? [uttermade.design/start](https://uttermade.design/start)

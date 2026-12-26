@@ -21,6 +21,7 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
 - A second, small plugin for Claude's own directory: the first conversation of
   the method, in plain words. The complete Uttermade stays as it is.
+  [It is listed there](https://claude.ai/customize/plugins/id/d160a854-5182-42b3-b1b1-ce87f4ee93aa%40anthropic-plugin-directory?via=directory) since 26 December 2026.
 
 ## 0.3.0 — 2026-12-25
 
