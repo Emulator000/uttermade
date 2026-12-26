@@ -146,6 +146,7 @@ function facts(page, language, { title, description, url, main, say }) {
   return [site, web,
     {
       '@type': 'SoftwareApplication', '@id': `${SITE}/#uttermade`, name: 'Uttermade', url: `${SITE}/`, description,
+      author: { '@type': 'Person', name: 'Emulator000', url: 'https://github.com/Emulator000' },
       applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, license: 'https://www.apache.org/licenses/LICENSE-2.0',
       image: `${SITE}${share(language)}`, downloadUrl: `${REPOSITORY}/releases/latest`, sameAs: [REPOSITORY],
@@ -191,6 +192,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 - Apps: used in a browser, on computers and phones, made with React, TypeScript and SQLite.
 - Games: any genre, in 2D or 3D, made with DriftEngine and TypeScript.
 - Not for: a bank, or a service for millions of people. The AI agent it runs on has its own price.
+- Made by Emulator000 (https://github.com/Emulator000), an independent developer.
 
 ## Install
 

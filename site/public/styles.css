@@ -87,7 +87,7 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 .programmers .top .go, .start .top .go { background: #fff; color: var(--ink); }
 .foot { padding: 2.6rem var(--side) 3rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: center; }
 .foot nav { grid-area: 1 / 2; justify-content: end; }
-.foot p { grid-column: 1 / -1; max-width: 46rem; font-size: 1rem; color: var(--soft); }
+.foot p { grid-column: 1 / -1; max-width: 46rem; font-size: 1rem; color: var(--soft); } .foot .by { margin-bottom: -.7rem; color: var(--ink); }
 
 .langs { position: relative; }
 .langs summary { display: flex; align-items: center; gap: .4rem; padding: .35rem 0; cursor: pointer; list-style: none; white-space: nowrap; }
