@@ -80,7 +80,8 @@ session with `/add-dir "<path>"`.
 - **Tests first** for every script change, in `tests/<part>.test.sh`: write
   the failing case, watch it fail, then fix. Tests never use the network.
 - **`sh scripts/check.sh` must end with `Uttermade is consistent.`** before
-  every commit. Continuous integration runs it on Linux, macOS and Windows.
+  every commit. Continuous integration runs it on Linux, macOS and Windows;
+  the Mac rests when only `site/` changed.
 - **Short core.** `skills/uttermade/core/AGENTS.md` is read at every session of every
   project: keep it short, and put detail in the linked documents.
 - **Try it like a newcomer.** After changing the core, have a fresh agent

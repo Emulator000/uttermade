@@ -9,12 +9,31 @@ permissions:
   contents: read
 
 jobs:
+  systems:
+    name: choose the systems
+    runs-on: ubuntu-latest
+    outputs:
+      os: ${{ steps.choose.outputs.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: The Mac rests when only the website changed
+        id: choose
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Without a commit to compare with, the list is empty, and that means every system.
+          os=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null | sh scripts/ci-systems.sh)
+          echo "$os"
+          echo "os=$os" >> "$GITHUB_OUTPUT"
   check:
+    needs: systems
     name: check (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(needs.systems.outputs.os) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
