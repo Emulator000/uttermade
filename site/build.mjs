@@ -13,6 +13,7 @@ import { toMarkdown } from './markdown.mjs';
 export const here = dirname(fileURLToPath(import.meta.url));
 export const SITE = 'https://uttermade.design';
 const REPOSITORY = 'https://github.com/Emulator000/uttermade';
+const LISTING = 'https://claude.ai/customize/plugins/id/d160a854-5182-42b3-b1b1-ce87f4ee93aa%40anthropic-plugin-directory?via=directory';
 const RAW = 'https://raw.githubusercontent.com/Emulator000/uttermade/main';
 
 const PAGES = [
@@ -204,6 +205,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 
 - Claude Code: \`/plugin install uttermade --marketplace Emulator000/uttermade\`
 - Codex, Cursor, Gemini CLI and others: \`npx skills add Emulator000/uttermade\`
+- In Claude's directory: ${LISTING} (a small plugin that begins the conversation, for people who do not program)
 - By hand: copy the folder \`skills/uttermade\` of ${REPOSITORY} to the place where the agent keeps its skills.
 `;
   write('llms.txt', `${about}

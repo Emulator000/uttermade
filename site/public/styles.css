@@ -274,6 +274,7 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 .keys { background: #262b33; color: #fff; }
 .padlock { background: #6fcaa0; }
 .jigsaw { background: #f4b32f; }
+.shortcut { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2.4rem; margin: clamp(1.4rem, 3cqw, 2.6rem) var(--side) 0; padding: clamp(1.3rem, 2.2cqw, 2rem) clamp(1.3rem, 2.4cqw, 2.2rem); border-radius: 26px; background: #7fd4ac; } .shortcut h2 { font-size: clamp(1.4rem, 1.2rem + .8cqw, 1.9rem); line-height: 1.15; } .shortcut p { margin-top: .5rem; max-width: 46rem; font-size: 1.12rem; }
 .guide { list-style: none; counter-reset: step; padding: clamp(1.5rem, 4cqw, 3.5rem) var(--side) 0; }
 .guide > li { counter-increment: step; display: grid; grid-template-columns: 4.4rem minmax(0, 5fr) minmax(0, 8fr); gap: .8rem clamp(1rem, 2.4cqw, 2.4rem); padding: 2.6rem 0 2.8rem; border-top: 1.5px solid var(--rule); }
 .guide > li:first-child { border: 0; }
@@ -384,7 +385,7 @@ tbody th, tbody td { padding-block: 1.1rem; padding-inline: 0 1.5rem; border-top
   .wish form { left: 5.5%; width: 89%; top: 8%; height: 76.5%; padding: 6cqw 3cqw 5cqw; gap: 1rem; } .wish .do { flex-wrap: wrap; } .wish .go { width: 100%; order: 1; } .wish h2 { font-size: 9.4cqw; }
   .opening > div { max-width: none; } .opening h1 { font-size: min(2.8rem, 10.6cqw); } .opening { min-height: 33rem; align-items: end; }
   .opening .ground { inset: 3.6rem 0 auto; height: 58%; } .opening .ground img { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 82%, transparent); }
-  .keys { min-height: 37rem; }
+  .keys { min-height: 37rem; } .shortcut { grid-template-columns: minmax(0, 1fr); }
   .on-phone { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin: 1.2rem var(--side) 0; padding: 1.1rem 1.2rem 1.2rem; border-radius: 20px; background: var(--sun); line-height: 1.45; } .on-phone span { flex: 1 1 14rem; } .on-phone b { font-weight: 600; overflow-wrap: anywhere; } .on-phone + .guide { padding-top: .6rem; }
   .line { grid-template-columns: minmax(0, 1fr); } .line .go { width: 100%; } .agents { grid-template-columns: minmax(0, 1fr); }
   .guide > li { grid-template-columns: minmax(0, 1fr); padding: 2rem 0 2.2rem; } .guide > li > div { grid-column: 1; }
