@@ -1,5 +1,4 @@
-// The lighthouse example: one small game, shown at three moments of its making.
-// The rules are the same in all three. The last one adds fog and a ferry.
+// The lighthouse example: one small game, played inside the phone.
 import { say } from './words.js';
 
 const HOME = 8;
@@ -8,16 +7,15 @@ const TAU = Math.PI * 2;
 const wrap = (angle) => Math.atan2(Math.sin(angle), Math.cos(angle));
 
 /** The rules, with no drawing in them. */
-function newNight(stage, random) {
-  return { stage, random, time: 0, next: 0.4, beam: -Math.PI / 2, aim: -Math.PI / 2, ships: [], home: 0, lost: 0, over: '', made: 0 };
+function newNight(random) {
+  return { random, time: 0, next: 0.4, beam: -Math.PI / 2, aim: -Math.PI / 2, ships: [], home: 0, lost: 0, over: '', made: 0 };
 }
 
 function addShip(night) {
-  const ferry = night.stage === 2 && night.made % 4 === 3;
   // Ships arrive from every side, a little spread out.
   const angle = night.made * 2.4 + night.random() * 1.1;
   night.made += 1;
-  night.ships.push({ angle, far: 1.12, speed: ferry ? 0.062 : 0.078 + night.random() * 0.02, ferry, seen: 0, away: false, sunk: 0, bob: night.random() * TAU });
+  night.ships.push({ angle, far: 1.12, speed: 0.078 + night.random() * 0.02, seen: 0, away: false, sunk: 0, bob: night.random() * TAU });
 }
 
 function step(night, dt) {
@@ -37,7 +35,7 @@ function step(night, dt) {
     const lit = isLit(night, ship);
     if (!ship.away) {
       ship.seen = Math.max(0, ship.seen + (lit ? dt : -dt * 0.25));
-      if (ship.seen > (ship.ferry ? 1.7 : 0.8)) {
+      if (ship.seen > 0.8) {
         ship.away = true;
         night.home += 1;
         events.push('home');
@@ -57,7 +55,7 @@ function step(night, dt) {
 }
 
 const isLit = (night, ship) =>
-  Math.abs(wrap(ship.angle - night.beam)) < 0.21 && ship.far < (night.stage === 2 ? 0.86 : 1.02);
+  Math.abs(wrap(ship.angle - night.beam)) < 0.21 && ship.far < 1.02;
 
 /** What a careful player does: light the unseen ship that is closest. */
 function careful(night) {
@@ -65,18 +63,12 @@ function careful(night) {
   if (next) night.aim = next.angle;
 }
 
-export { newNight, step, careful };
-
-export function startKeeper() {
+export function startKeeper(chosen) {
   const canvas = document.querySelector('#keeper');
   const play = document.querySelector('#keeper-play');
-  const sound = document.querySelector('#keeper-sound');
   const says = document.querySelector('#keeper-says');
   const paint = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let stage = 1;
-  const before = document.createElement('canvas'); // a picture of the look that is being replaced
-  let wipe = 1; // how much of the new look can be seen
   const ray = document.createElement('canvas'); // the light of the lamp, before it is added to the night
   const SOFT = 4; // it has no sharp edges, so it is drawn this many times smaller
   let night;
@@ -85,15 +77,14 @@ export function startKeeper() {
   let last = 0;
   let running = 0;
   let keys = 0;
-  const stills = new Map(); // the parts that do not move, drawn once for each look
-  let audio = null;
-  let W = 960;
-  let H = 540;
+  let still = null; // the parts that do not move, drawn once
+  let W = 600;
+  let H = 900;
 
   // ---- places: ships move on an ellipse that fits the picture
   const centre = () => ({ x: W / 2, y: H * 0.56 });
   const at = (angle, far) => ({ x: W / 2 + Math.cos(angle) * far * W * 0.5, y: H * 0.56 + Math.sin(angle) * far * H * 0.56 });
-  const unit = () => Math.min(W, H * 1.5) / 800;
+  const unit = () => Math.min(W, H * 1.5) / 560;
 
   function fit() {
     const box = canvas.getBoundingClientRect();
@@ -103,7 +94,7 @@ export function startKeeper() {
     canvas.height = Math.round(box.height * ratio);
     W = canvas.width;
     H = canvas.height;
-    stills.clear();
+    still = null;
     draw();
   }
 
@@ -119,18 +110,12 @@ export function startKeeper() {
   }
 
   function drawStill() {
-    const still = document.createElement('canvas');
-    stills.set(stage, still);
+    still = document.createElement('canvas');
     still.width = W;
     still.height = H;
     const g = still.getContext('2d');
     const u = unit();
     const c = centre();
-    if (stage === 0) {
-      g.fillStyle = '#cfd4d8';
-      g.fillRect(0, 0, W, H);
-      return;
-    }
     const sea = g.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.hypot(W, H) * 0.58);
     sea.addColorStop(0, '#1d3d4f');
     sea.addColorStop(0.35, '#11293a');
@@ -176,7 +161,7 @@ export function startKeeper() {
     g.stroke();
   }
 
-  const lamp = () => { const c = centre(); return { x: c.x, y: c.y - (stage === 0 ? 0 : 112 * unit()) }; };
+  const lamp = () => { const c = centre(); return { x: c.x, y: c.y - 112 * unit() }; };
 
   function beamPath(half, reach) {
     const from = lamp();
@@ -190,15 +175,9 @@ export function startKeeper() {
   }
 
   function drawBeam() {
-    if (stage === 0) {
-      beamPath(0.21, 1.6);
-      paint.fillStyle = 'rgba(255, 255, 255, .62)';
-      paint.fill();
-      return;
-    }
     // One light with soft edges: bright along its middle, and lost with distance.
     const from = lamp();
-    const reach = stage === 2 ? 0.95 : 1.5;
+    const reach = 1.5;
     const towards = (turn) => { const p = at(night.beam + turn, reach); return Math.atan2(p.y - from.y, p.x - from.x); };
     const wide = 0.3;
     const first = towards(-wide);
@@ -216,7 +195,7 @@ export function startKeeper() {
     light.fillStyle = across;
     light.fillRect(0, 0, W, H);
     light.globalCompositeOperation = 'destination-in';
-    const far = light.createRadialGradient(from.x, from.y, 0, from.x, from.y, W * (stage === 2 ? 0.44 : 0.62));
+    const far = light.createRadialGradient(from.x, from.y, 0, from.x, from.y, Math.hypot(W, H) * 0.5);
     far.addColorStop(0, 'rgba(0, 0, 0, .95)');
     far.addColorStop(0.45, 'rgba(0, 0, 0, .42)');
     far.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -232,7 +211,7 @@ export function startKeeper() {
   }
 
   function drawShip(ship, lit) {
-    const u = unit() * (ship.ferry && stage > 0 ? 1.15 : 1);
+    const u = unit();
     const p = at(ship.angle, ship.far);
     const left = (Math.cos(ship.angle) > 0) !== ship.away;
     paint.save();
@@ -245,18 +224,10 @@ export function startKeeper() {
     } else {
       paint.rotate(Math.sin(night.time * 1.3 + ship.bob) * 0.035);
     }
-    if (stage === 0) {
-      paint.fillStyle = ship.away ? '#4f8f68' : lit ? '#ffffff' : '#59636b';
-      paint.beginPath();
-      paint.moveTo(20, 0); paint.lineTo(-14, -12); paint.lineTo(-14, 12);
-      paint.fill();
-      paint.restore();
-      return;
-    }
     const hull = lit ? '#e8dcc3' : '#02060b';
     const house = lit ? '#fbf3e0' : '#070e17';
     const edge = lit ? 'rgba(255, 246, 224, .9)' : 'rgba(150, 185, 205, .42)';
-    const long = ship.ferry ? 52 : 30;
+    const long = 30;
     // Wake.
     paint.strokeStyle = lit ? 'rgba(255, 235, 195, .5)' : 'rgba(150, 185, 205, .22)';
     paint.lineWidth = 1.2;
@@ -272,32 +243,17 @@ export function startKeeper() {
     paint.fillStyle = hull; paint.fill();
     paint.strokeStyle = edge; paint.lineWidth = 1; paint.stroke();
     paint.fillStyle = house;
-    if (ship.ferry) {
-      paint.fillRect(-40, -13, 70, 11); paint.fillRect(-32, -22, 52, 10); paint.fillRect(-20, -34, 10, 13);
-      paint.strokeRect(-40, -13, 70, 11); paint.strokeRect(-32, -22, 52, 10);
-      paint.fillStyle = '#ffcf7a';
-      for (let x = -35; x < 27; x += 8) paint.fillRect(x, -9, 3.4, 3);
-      for (let x = -27; x < 17; x += 8) paint.fillRect(x, -18.5, 3.4, 3);
-    } else {
-      paint.fillRect(-17, -17, 16, 15); paint.strokeRect(-17, -17, 16, 15);
-      paint.strokeStyle = edge;
-      paint.beginPath(); paint.moveTo(5, -4); paint.lineTo(5, -33); paint.moveTo(5, -30); paint.lineTo(24, -9); paint.moveTo(5, -30); paint.lineTo(-9, -17); paint.stroke();
-      paint.fillStyle = '#ffcf7a';
-      paint.fillRect(-13, -13, 4, 4); paint.fillRect(-7, -13, 4, 4);
-    }
+    paint.fillRect(-17, -17, 16, 15); paint.strokeRect(-17, -17, 16, 15);
+    paint.strokeStyle = edge;
+    paint.beginPath(); paint.moveTo(5, -4); paint.lineTo(5, -33); paint.moveTo(5, -30); paint.lineTo(24, -9); paint.moveTo(5, -30); paint.lineTo(-9, -17); paint.stroke();
+    paint.fillStyle = '#ffcf7a';
+    paint.fillRect(-13, -13, 4, 4); paint.fillRect(-7, -13, 4, 4);
     paint.restore();
   }
 
   function drawHouse() {
     const c = centre();
     const u = unit();
-    if (stage === 0) {
-      paint.fillStyle = '#8d979e';
-      paint.beginPath(); paint.ellipse(c.x, c.y, W * 0.085, H * 0.1, 0, 0, TAU); paint.fill();
-      paint.fillStyle = '#ffffff';
-      paint.beginPath(); paint.arc(c.x, c.y, 13 * u, 0, TAU); paint.fill();
-      return;
-    }
     paint.save();
     paint.translate(c.x, c.y - 6 * u);
     paint.scale(u, u);
@@ -323,47 +279,14 @@ export function startKeeper() {
     paint.restore();
   }
 
-  function drawFog() {
-    const u = unit();
-    for (let i = 0; i < 15; i += 1) {
-      const p = at(Math.floor(i / 3) * 1.32 + (i % 3) * 0.17 + night.time * 0.03, 0.66 + 0.16 * Math.sin(i * 2.1));
-      const r = (105 + (i % 4) * 26) * u;
-      paint.save();
-      paint.translate(p.x, p.y);
-      paint.scale(1.6, 0.62);
-      const bank = paint.createRadialGradient(0, 0, 0, 0, 0, r);
-      bank.addColorStop(0, 'rgba(132, 154, 172, .62)'); bank.addColorStop(0.55, 'rgba(112, 136, 156, .34)'); bank.addColorStop(1, 'rgba(100, 125, 146, 0)');
-      paint.fillStyle = bank;
-      paint.fillRect(-r, -r, r * 2, r * 2);
-      paint.restore();
-    }
-  }
-
   function draw() {
-    drawLook();
-    if (wipe >= 1) return;
-    // The old look fades out over the new one.
-    paint.save();
-    paint.globalAlpha = 1 - wipe;
-    paint.drawImage(before, 0, 0, W, H);
-    paint.restore();
-  }
-
-  function drawLook() {
-    if (!stills.has(stage)) drawStill();
-    paint.drawImage(stills.get(stage), 0, 0);
+    if (!still) drawStill();
+    paint.drawImage(still, 0, 0);
     const lit = (ship) => isLit(night, ship) || ship.away;
     const near = (a, b) => Math.sin(a.angle) * a.far - Math.sin(b.angle) * b.far;
     const ships = [...night.ships].sort(near);
-    if (stage === 0) {
-      drawBeam();
-      drawHouse();
-      for (const ship of ships) drawShip(ship, lit(ship));
-      return;
-    }
-    // In the dark first, then the fog, then the light and what it shows.
+    // In the dark first, then the light and what it shows.
     for (const ship of ships) if (!lit(ship)) drawShip(ship, false);
-    if (stage === 2) drawFog();
     drawBeam();
     const behind = (ship) => Math.sin(ship.angle) < 0;
     for (const ship of ships) if (lit(ship) && behind(ship)) drawShip(ship, true);
@@ -377,27 +300,6 @@ export function startKeeper() {
     }
   }
 
-  // ---- sound, only in the last version and only when asked
-  function note(kind) {
-    if (!audio || stage !== 2) return;
-    const start = audio.currentTime;
-    const tones = kind === 'home' ? [523, 784] : [98, 92];
-    tones.forEach((frequency, i) => {
-      const tone = audio.createOscillator();
-      const volume = audio.createGain();
-      tone.type = kind === 'home' ? 'triangle' : 'sawtooth';
-      tone.frequency.value = frequency;
-      const from = start + (kind === 'home' ? i * 0.11 : 0);
-      const long = kind === 'home' ? 0.55 : 1.1;
-      volume.gain.setValueAtTime(0, from);
-      volume.gain.linearRampToValueAtTime(kind === 'home' ? 0.14 : 0.06, from + 0.03);
-      volume.gain.exponentialRampToValueAtTime(0.0001, from + long);
-      tone.connect(volume).connect(audio.destination);
-      tone.start(from);
-      tone.stop(from + long);
-    });
-  }
-
   const count = () => say('Safe: {safe} of {home}. Lost: {lost} of {most}.', { safe: night.home, home: HOME, lost: night.lost, most: LOST });
 
   function frame(now) {
@@ -406,7 +308,6 @@ export function startKeeper() {
     last = now;
     if (playing) night.aim += keys * dt * 3.1;
     else careful(night);
-    if (wipe < 1) wipe = Math.min(1, wipe + dt * 1.6);
     for (const event of step(night, dt)) {
       if (!playing) continue;
       if (event === 'over') {
@@ -417,7 +318,6 @@ export function startKeeper() {
           ? say('It is morning, and eight ships are safe. You did it.')
           : say('Three ships on the rocks. The sea was faster this time.');
       } else {
-        note(event);
         says.textContent = count();
       }
     }
@@ -432,13 +332,13 @@ export function startKeeper() {
   }
 
   function run() {
-    if (running || !visible || document.hidden) return;
+    if (running || !visible || document.hidden || !chosen()) return;
     if (!playing && calm.matches && !night.over) return;
     running = requestAnimationFrame(frame);
   }
 
   function reset() {
-    night = newNight(stage, Math.random);
+    night = newNight(Math.random);
     // Something is already going on when you first look.
     for (let i = 0; i < 260; i += 1) { careful(night); step(night, 1 / 40); }
     night.home = 0;
@@ -446,15 +346,14 @@ export function startKeeper() {
     playing = false;
     play.textContent = say('Play');
     says.setAttribute('role', 'status');
-    says.textContent = say('Turn the light with your finger, the mouse, or the left and right arrow keys. Keep it on a ship until it turns back.');
+    says.textContent = say('Keep the light on each ship until it turns back. Use your finger, the mouse or the left and right arrow keys.');
     draw();
     run();
   }
 
   play.addEventListener('click', () => {
-    night = newNight(stage, Math.random);
+    night = newNight(Math.random);
     playing = true;
-    wipe = 1;
     last = performance.now();
     play.textContent = say('Start again');
     // The count changes often: a screen reader hears the end, not every ship.
@@ -462,11 +361,6 @@ export function startKeeper() {
     says.textContent = count();
     canvas.focus({ preventScroll: true });
     run();
-  });
-  sound.addEventListener('click', () => {
-    if (audio) { void audio.close(); audio = null; } else { audio = new AudioContext(); }
-    sound.textContent = audio ? say('Sound off') : say('Sound on');
-    note('home');
   });
   const point = (event) => {
     if (!playing) return;
@@ -488,7 +382,7 @@ export function startKeeper() {
   canvas.addEventListener('keyup', release);
   canvas.addEventListener('blur', release);
 
-  night = newNight(stage, Math.random);
+  night = newNight(Math.random);
   reset();
   new ResizeObserver(fit).observe(canvas);
   new IntersectionObserver(([entry]) => {
@@ -498,13 +392,5 @@ export function startKeeper() {
   }).observe(canvas);
   document.addEventListener('visibilitychange', () => { last = performance.now(); run(); });
 
-  return function show(value) {
-    before.width = W;
-    before.height = H;
-    before.getContext('2d').drawImage(canvas, 0, 0);
-    stage = value;
-    wipe = calm.matches ? 1 : 0;
-    sound.hidden = stage !== 2;
-    reset();
-  };
+  return () => { last = performance.now(); run(); };
 }

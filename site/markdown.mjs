@@ -3,6 +3,22 @@
 const decode = (text) => text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const flat = (html) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
+/** Takes out a <div> with everything in it, and puts `instead` in its place. */
+function without(html, start, instead = () => '') {
+  for (let found = start.exec(html); found; found = start.exec(html)) {
+    const tag = /<(\/?)div\b/g;
+    let depth = 0;
+    let end = html.length;
+    tag.lastIndex = found.index;
+    for (let one = tag.exec(html); one; one = tag.exec(html)) {
+      depth += one[1] ? -1 : 1;
+      if (depth === 0) { end = html.indexOf('>', one.index) + 1; break; }
+    }
+    html = `${html.slice(0, found.index)}${instead(html.slice(found.index, end))}${html.slice(end)}`;
+  }
+  return html;
+}
+
 export function toMarkdown(html, link) {
   const kept = [];
   const keep = (text) => `\u0000${kept.push(text) - 1}\u0000`;
@@ -12,17 +28,17 @@ export function toMarkdown(html, link) {
     .replace(/<a [^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (_, href, text) => `[${flat(text)}](${link(href)})`)
     .replace(/<br>/g, ', ');
   const files = Object.fromEntries([...html.matchAll(/name="file" value="(\w+)"[^>]*><span>([^<]*)<\/span><code>([^<]*)/g)].map(([, id, title, path]) => [id, `**${title}** (\`${path}\`)`]));
-  const text = html
+  const text = without(without(html, /<div class="phone"/), /<div class="bit/, (piece) => { const [, drawn] = /aria-label="([^"]*)"/.exec(piece); return `\n\n(${drawn})\n\n`; })
+    .replace(/<label[^>]*><input[^>]*><img[^>]*><span>([\s\S]*?)<\/span><\/label>/g, '\n- $1')
+    .replace(/<legend>([\s\S]*?)<\/legend>/g, '\n\n$1\n\n')
+    .replace(/<b class="quiet">([\s\S]*?)<\/b>/g, '<b>$1:</b>')
     .replace(/<(svg|button|picture|noscript|canvas|form|output)[\s\S]*?<\/\1>/g, '')
-    .replace(/<div class="screen"[\s\S]*?(?=<\/section>)/g, '')
-    .replace(/<div class="bit"[\s\S]*?(?=<\/li>)/g, '')
     .replace(/<legend[\s\S]*?<\/legend>|<label[^>]*><input[\s\S]*?<\/label>/g, '')
     .replace(/<img[^>]*?alt="([^"]+)"[^>]*>/g, '\n\n$1\n\n')
     .replace(/<pre data-file="(\w+)">([\s\S]*?)<\/pre>/g, (_, id, code) => `\n\n${keep(files[id])}\n\n${keep(`\`\`\`\n${code.replace(/<[^>]*>/g, '')}\n\`\`\``)}\n\n`)
     .replace(/<h1[\s\S]*?<\/h1>/, (h1) => `\n\n${flat(h1)}\n\n`)
     .replace(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/g, (_, level, title) => `\n\n${'#'.repeat(Number(level))} ${flat(title)}\n\n`)
     .replace(/<summary>([\s\S]*?)<\/summary>/g, (_, question) => `\n\n### ${flat(question)}\n\n`)
-    .replace(/<li class="(?:agent|you)"[^>]*><b>([\s\S]*?)<\/b><p>([\s\S]*?)<\/p><\/li>/g, (_, who, words) => `\n- **${flat(who)}**: ${flat(words)}`)
     .replace(/<div><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd><\/div>/g, (_, term, meaning) => `\n- ${small(term)}: ${flat(meaning)}`)
     .replace(/<table[\s\S]*?<\/table>/g, (whole) => {
       const rows = [...whole.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) => [...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(([, cell]) => flat(small(cell))));

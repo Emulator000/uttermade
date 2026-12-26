@@ -1,67 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T17:36:57Z",
+  "generatedAt": "2026-12-26T02:16:45Z",
   "title": "Design System: Uttermade",
   "extensions": {
     "colorMeta": {
-      "tomato": {
+      "ink": {
         "role": "primary",
-        "displayName": "Tomato",
-        "canonical": "#d23b12",
+        "displayName": "Ink",
+        "canonical": "#14181c",
         "tonalRamp": [
-          "oklch(15% 0.0775 34.6)",
-          "oklch(27% 0.1259 34.6)",
-          "oklch(38% 0.1647 34.6)",
-          "oklch(50% 0.1938 34.6)",
-          "oklch(61% 0.1938 34.6)",
-          "oklch(73% 0.1453 34.6)",
-          "oklch(84% 0.0969 34.6)",
-          "oklch(95% 0.0388 34.6)"
+          "#0a0b0d",
+          "#21262a",
+          "#3e4347",
+          "#5d6267",
+          "#7e8388",
+          "#a0a6ab",
+          "#c4cacf",
+          "#eceff1"
         ]
       },
-      "tomato-mark": {
+      "ink-hover": {
         "role": "primary",
-        "displayName": "Tomato Mark",
-        "canonical": "#e2461b",
+        "displayName": "Ink Hover",
+        "canonical": "#38414a",
         "tonalRamp": [
-          "oklch(15% 0.0798 35.2)",
-          "oklch(27% 0.1296 35.2)",
-          "oklch(38% 0.1695 35.2)",
-          "oklch(50% 0.1994 35.2)",
-          "oklch(61% 0.1994 35.2)",
-          "oklch(73% 0.1496 35.2)",
-          "oklch(84% 0.0997 35.2)",
-          "oklch(95% 0.0399 35.2)"
+          "#080c0f",
+          "#1e262e",
+          "#3a434c",
+          "#59626c",
+          "#7a848e",
+          "#9ca6b1",
+          "#c0cbd6",
+          "#eaeff4"
         ]
       },
-      "ground": {
+      "soft": {
         "role": "neutral",
-        "displayName": "Ground",
-        "canonical": "#eff0ef",
+        "displayName": "Soft",
+        "canonical": "#4b535b",
         "tonalRamp": [
-          "oklch(15% 0.0007 145.6)",
-          "oklch(27% 0.0011 145.6)",
-          "oklch(38% 0.0014 145.6)",
-          "oklch(50% 0.0017 145.6)",
-          "oklch(61% 0.0017 145.6)",
-          "oklch(73% 0.0013 145.6)",
-          "oklch(84% 0.0008 145.6)",
-          "oklch(95% 0.0003 145.6)"
+          "#090b0e",
+          "#1f262d",
+          "#3b434b",
+          "#5a626b",
+          "#7b838c",
+          "#9da6af",
+          "#c1cad4",
+          "#ebeff3"
         ]
       },
-      "wall": {
+      "edge": {
         "role": "neutral",
-        "displayName": "Wall",
-        "canonical": "#e7e9e9",
+        "displayName": "Edge",
+        "canonical": "#7d868e",
         "tonalRamp": [
-          "oklch(15% 0.0009 197.1)",
-          "oklch(27% 0.0014 197.1)",
-          "oklch(38% 0.0018 197.1)",
-          "oklch(50% 0.0022 197.1)",
-          "oklch(61% 0.0022 197.1)",
-          "oklch(73% 0.0016 197.1)",
-          "oklch(84% 0.0011 197.1)",
-          "oklch(95% 0.0004 197.1)"
+          "#090c0e",
+          "#1f262c",
+          "#3b434a",
+          "#5a626a",
+          "#7b848c",
+          "#9da6af",
+          "#c1cbd3",
+          "#ebeff3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#dcdfe2",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232527",
+          "#404245",
+          "#5f6164",
+          "#808385",
+          "#a2a5a8",
+          "#c6c9cc",
+          "#edeff0"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#f3f4f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
         ]
       },
       "sheet": {
@@ -69,104 +99,14 @@
         "displayName": "Sheet",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0000 89.9)",
-          "oklch(27% 0.0000 89.9)",
-          "oklch(38% 0.0000 89.9)",
-          "oklch(50% 0.0000 89.9)",
-          "oklch(61% 0.0000 89.9)",
-          "oklch(73% 0.0000 89.9)",
-          "oklch(84% 0.0000 89.9)",
-          "oklch(95% 0.0000 89.9)"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#14181c",
-        "tonalRamp": [
-          "oklch(15% 0.0040 248.3)",
-          "oklch(27% 0.0065 248.3)",
-          "oklch(38% 0.0086 248.3)",
-          "oklch(50% 0.0101 248.3)",
-          "oklch(61% 0.0101 248.3)",
-          "oklch(73% 0.0075 248.3)",
-          "oklch(84% 0.0050 248.3)",
-          "oklch(95% 0.0020 248.3)"
-        ]
-      },
-      "ink-hover": {
-        "role": "neutral",
-        "displayName": "Ink Hover",
-        "canonical": "#343c43",
-        "tonalRamp": [
-          "oklch(15% 0.0065 244.7)",
-          "oklch(27% 0.0106 244.7)",
-          "oklch(38% 0.0138 244.7)",
-          "oklch(50% 0.0163 244.7)",
-          "oklch(61% 0.0163 244.7)",
-          "oklch(73% 0.0122 244.7)",
-          "oklch(84% 0.0081 244.7)",
-          "oklch(95% 0.0033 244.7)"
-        ]
-      },
-      "soft": {
-        "role": "neutral",
-        "displayName": "Soft",
-        "canonical": "#50585f",
-        "tonalRamp": [
-          "oklch(15% 0.0061 244.5)",
-          "oklch(27% 0.0099 244.5)",
-          "oklch(38% 0.0130 244.5)",
-          "oklch(50% 0.0153 244.5)",
-          "oklch(61% 0.0153 244.5)",
-          "oklch(73% 0.0115 244.5)",
-          "oklch(84% 0.0076 244.5)",
-          "oklch(95% 0.0031 244.5)"
-        ]
-      },
-      "soft-on-wall": {
-        "role": "neutral",
-        "displayName": "Soft On Wall",
-        "canonical": "#373e45",
-        "tonalRamp": [
-          "oklch(15% 0.0061 248.3)",
-          "oklch(27% 0.0100 248.3)",
-          "oklch(38% 0.0130 248.3)",
-          "oklch(50% 0.0153 248.3)",
-          "oklch(61% 0.0153 248.3)",
-          "oklch(73% 0.0115 248.3)",
-          "oklch(84% 0.0077 248.3)",
-          "oklch(95% 0.0031 248.3)"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "#d3d6d6",
-        "tonalRamp": [
-          "oklch(15% 0.0013 197.1)",
-          "oklch(27% 0.0021 197.1)",
-          "oklch(38% 0.0028 197.1)",
-          "oklch(50% 0.0033 197.1)",
-          "oklch(61% 0.0033 197.1)",
-          "oklch(73% 0.0025 197.1)",
-          "oklch(84% 0.0016 197.1)",
-          "oklch(95% 0.0007 197.1)"
-        ]
-      },
-      "edge": {
-        "role": "neutral",
-        "displayName": "Edge",
-        "canonical": "#858d93",
-        "tonalRamp": [
-          "oklch(15% 0.0052 240.0)",
-          "oklch(27% 0.0084 240.0)",
-          "oklch(38% 0.0110 240.0)",
-          "oklch(50% 0.0130 240.0)",
-          "oklch(61% 0.0130 240.0)",
-          "oklch(73% 0.0097 240.0)",
-          "oklch(84% 0.0065 240.0)",
-          "oklch(95% 0.0026 240.0)"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
       "scroll-handle": {
@@ -174,158 +114,300 @@
         "displayName": "Scroll Handle",
         "canonical": "#a4abaf",
         "tonalRamp": [
-          "oklch(15% 0.0039 232.4)",
-          "oklch(27% 0.0064 232.4)",
-          "oklch(38% 0.0084 232.4)",
-          "oklch(50% 0.0098 232.4)",
-          "oklch(61% 0.0098 232.4)",
-          "oklch(73% 0.0074 232.4)",
-          "oklch(84% 0.0049 232.4)",
-          "oklch(95% 0.0020 232.4)"
+          "#090b0d",
+          "#202629",
+          "#3d4346",
+          "#5c6266",
+          "#7d8387",
+          "#9fa6aa",
+          "#c3cace",
+          "#eceff1"
         ]
       },
-      "night-wall": {
-        "role": "neutral",
-        "displayName": "Night Wall",
-        "canonical": "#3b3d41",
+      "sun": {
+        "role": "primary",
+        "displayName": "Sun",
+        "canonical": "#ffbf26",
         "tonalRamp": [
-          "oklch(15% 0.0030 264.5)",
-          "oklch(27% 0.0048 264.5)",
-          "oklch(38% 0.0063 264.5)",
-          "oklch(50% 0.0074 264.5)",
-          "oklch(61% 0.0074 264.5)",
-          "oklch(73% 0.0055 264.5)",
-          "oklch(84% 0.0037 264.5)",
-          "oklch(95% 0.0015 264.5)"
+          "#140900",
+          "#322200",
+          "#563d02",
+          "#7c5b07",
+          "#a67a0e",
+          "#d09b1d",
+          "#fdbd22",
+          "#ffecca"
         ]
       },
-      "night-ink": {
-        "role": "neutral",
-        "displayName": "Night Ink",
-        "canonical": "#f5f2ec",
+      "tomato": {
+        "role": "secondary",
+        "displayName": "Tomato",
+        "canonical": "#e8401c",
         "tonalRamp": [
-          "oklch(15% 0.0034 84.6)",
-          "oklch(27% 0.0056 84.6)",
-          "oklch(38% 0.0073 84.6)",
-          "oklch(50% 0.0086 84.6)",
-          "oklch(61% 0.0086 84.6)",
-          "oklch(73% 0.0065 84.6)",
-          "oklch(84% 0.0043 84.6)",
-          "oklch(95% 0.0017 84.6)"
+          "#230000",
+          "#4b0500",
+          "#7b1500",
+          "#b02401",
+          "#e43c17",
+          "#fd765a",
+          "#fdb5a4",
+          "#ffe9e4"
         ]
       },
-      "night-soft": {
-        "role": "neutral",
-        "displayName": "Night Soft",
-        "canonical": "#dcdcda",
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky",
+        "canonical": "#9fd6f7",
         "tonalRamp": [
-          "oklch(15% 0.0011 106.5)",
-          "oklch(27% 0.0018 106.5)",
-          "oklch(38% 0.0023 106.5)",
-          "oklch(50% 0.0027 106.5)",
-          "oklch(61% 0.0027 106.5)",
-          "oklch(73% 0.0020 106.5)",
-          "oklch(84% 0.0014 106.5)",
-          "oklch(95% 0.0005 106.5)"
+          "#000d17",
+          "#00293e",
+          "#0e4863",
+          "#336885",
+          "#558aa8",
+          "#77adcd",
+          "#9bd1f2",
+          "#ddf2ff"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "#ffb0c0",
+        "tonalRamp": [
+          "#190408",
+          "#47071e",
+          "#6a293a",
+          "#8d4959",
+          "#b26a7a",
+          "#d88c9c",
+          "#ffb0c0",
+          "#ffe8ec"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#d3c4ff",
+        "tonalRamp": [
+          "#0d0719",
+          "#2a1a48",
+          "#463868",
+          "#66578b",
+          "#8778ae",
+          "#a99bd3",
+          "#cebff9",
+          "#f0ebfe"
+        ]
+      },
+      "leaf-pale": {
+        "role": "secondary",
+        "displayName": "Leaf Pale",
+        "canonical": "#7fd4ac",
+        "tonalRamp": [
+          "#001006",
+          "#002e1c",
+          "#004f35",
+          "#127350",
+          "#3f9570",
+          "#64b992",
+          "#89deb6",
+          "#d4f9e6"
+        ]
+      },
+      "table-ground": {
+        "role": "tertiary",
+        "displayName": "Table Ground",
+        "canonical": "#f4b32f",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#583c00",
+          "#805900",
+          "#aa7800",
+          "#d5990e",
+          "#febc3c",
+          "#feecce"
+        ]
+      },
+      "asks-ground": {
+        "role": "tertiary",
+        "displayName": "Asks Ground",
+        "canonical": "#0a6347",
+        "tonalRamp": [
+          "#001007",
+          "#002d1e",
+          "#054f38",
+          "#217154",
+          "#479375",
+          "#6bb797",
+          "#8fdcbb",
+          "#d6f8e8"
+        ]
+      },
+      "need-ground": {
+        "role": "tertiary",
+        "displayName": "Need Ground",
+        "canonical": "#97d0f6",
+        "tonalRamp": [
+          "#000d18",
+          "#00283f",
+          "#094767",
+          "#306789",
+          "#5289ad",
+          "#75add1",
+          "#98d1f7",
+          "#dff2fe"
+        ]
+      },
+      "wish-ground": {
+        "role": "tertiary",
+        "displayName": "Wish Ground",
+        "canonical": "#ee4c28",
+        "tonalRamp": [
+          "#220000",
+          "#4a0700",
+          "#7a1801",
+          "#ae2804",
+          "#e2401a",
+          "#ff7556",
+          "#feb4a3",
+          "#fee9e4"
+        ]
+      },
+      "start-ground": {
+        "role": "tertiary",
+        "displayName": "Start Ground",
+        "canonical": "#1c46b8",
+        "tonalRamp": [
+          "#00042d",
+          "#01007d",
+          "#0c31a2",
+          "#2956c9",
+          "#487af0",
+          "#77a2ff",
+          "#b0c9fd",
+          "#e7efff"
+        ]
+      },
+      "programmers-ground": {
+        "role": "tertiary",
+        "displayName": "Programmers Ground",
+        "canonical": "#262b33",
+        "tonalRamp": [
+          "#090b0e",
+          "#20252d",
+          "#3d424b",
+          "#5c626b",
+          "#7d838c",
+          "#9fa5b0",
+          "#c3cad4",
+          "#eceff3"
+        ]
+      },
+      "mark-screen": {
+        "role": "neutral",
+        "displayName": "Mark Screen",
+        "canonical": "#e2461b",
+        "tonalRamp": [
+          "#230000",
+          "#490900",
+          "#791b00",
+          "#ad2c02",
+          "#e04418",
+          "#fd7756",
+          "#ffb4a0",
+          "#ffe9e3"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The first headline of a page."
+        "purpose": "The headline of the first screen."
+      },
+      "opening": {
+        "displayName": "Opening",
+        "purpose": "The headline at the top of the other pages."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings."
+        "purpose": "The heading of each part of a page."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Steps, table heads and guide steps."
+        "purpose": "Steps, and headings inside a part."
       },
-      "subtitle": {
-        "displayName": "Subtitle",
-        "purpose": "Small lists."
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The sentence under a headline."
+      },
+      "bubble": {
+        "displayName": "Bubble",
+        "purpose": "Everything that somebody says."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "All running text."
+        "purpose": "All other text."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Only what is typed, or read in files."
+        "purpose": "Commands and files, on the programmers' page only."
       }
     },
     "shadows": [
       {
-        "name": "line",
-        "value": "0 0 0 1px rgb(20 24 28 / .1), 0 1px 1px rgb(20 24 28 / .05), 0 8px 18px -10px rgb(20 24 28 / .22)",
-        "purpose": "a line to copy."
+        "name": "menu",
+        "value": "0 18px 40px -14px rgb(20 24 28 / .45)",
+        "purpose": "The open list of languages."
       },
       {
-        "name": "panel",
-        "value": "0 0 0 1px rgb(20 24 28 / .07), 0 24px 48px -36px rgb(20 24 28 / .35)",
-        "purpose": "the file reader."
-      },
-      {
-        "name": "message",
-        "value": "0 10px 24px -16px rgb(20 24 28 / .4)",
-        "purpose": "the message in the last step."
-      },
-      {
-        "name": "table-shade",
-        "value": "linear-gradient(rgb(20 24 28 / .26), rgb(20 24 28 / .13) .45rem, rgb(20 24 28 / .045) 1.1rem, transparent 1.9rem)",
-        "purpose": "A background, not a box-shadow, on the element right below a room."
+        "name": "offer",
+        "value": "0 22px 50px -16px rgb(20 24 28 / .5)",
+        "purpose": "The box that offers another language."
       }
     ],
     "motion": [
       {
         "name": "out",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Movement of controls and words (--out)."
-      },
-      {
-        "name": "answer",
-        "value": ".2s",
-        "purpose": "Buttons, links and hover."
-      },
-      {
-        "name": "control",
-        "value": ".5s",
-        "purpose": "The switch and the underline of the moments."
-      },
-      {
-        "name": "nightfall",
-        "value": ".9s ease-in-out",
-        "purpose": "The room fades to night."
+        "purpose": "Everything that moves."
       },
       {
         "name": "said",
-        "value": ".7s",
-        "purpose": "New words of the conversation rise."
+        "value": ".8s",
+        "purpose": "The five sentences appear once after loading, .1s apart."
       },
       {
-        "name": "breeze",
-        "value": "4.8s ease-in-out 1",
-        "purpose": "The leaves move once after loading."
+        "name": "change",
+        "value": ".2s",
+        "purpose": "Colours under the pointer."
+      },
+      {
+        "name": "app",
+        "value": ".35s",
+        "purpose": "The app on the phone changes."
       }
     ],
     "breakpoints": [
       {
-        "name": "small-laptop",
-        "value": "82rem"
+        "name": "one-picture-table",
+        "value": "77.91rem"
       },
       {
-        "name": "narrow",
-        "value": "72.5rem"
+        "name": "tablet",
+        "value": "77.9rem"
+      },
+      {
+        "name": "one-column",
+        "value": "56rem"
       },
       {
         "name": "phone",
-        "value": "37.5rem"
+        "value": "43.7rem"
       },
       {
-        "name": "very-small-phone",
-        "value": "22.4rem"
+        "name": "small-phone",
+        "value": "24rem"
       }
     ]
   },
@@ -335,113 +417,131 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The one clear action.",
-      "html": "<button type=\"button\" class=\"ds-go\">Copy</button>",
-      "css": ".ds-go { border: 0; border-radius: 9px; background: var(--ink); color: #fff; font: 560 1.0625rem/1 var(--text); padding: .9rem 1.35rem; cursor: pointer; transition: background-color .2s, scale .2s var(--out); } .ds-go:hover { background: #343c43; } .ds-go:active { scale: .97; } .ds-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
+      "html": "<button type=\"button\" class=\"ds-go\">Start here</button>",
+      "css": ".ds-go { border: 0; border-radius: 12px; background: #14181c; color: #fff; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.1; padding: .95rem 1.5rem 1rem; cursor: pointer; transition: background-color .2s, scale .2s cubic-bezier(.16, 1, .3, 1); } .ds-go:hover { background: #38414a; } .ds-go:active { scale: .97; } .ds-go:focus-visible { outline: 3px solid #14181c; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }"
+    },
+    {
+      "name": "Main button on dark",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "The same action at the top of a dark picture.",
+      "html": "<div class=\"ds-dark\"><button type=\"button\" class=\"ds-go-light\">Start here</button></div>",
+      "css": ".ds-dark { padding: 1.5rem; background: #1c46b8; } .ds-go-light { border: 0; border-radius: 12px; background: #fff; color: #14181c; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.1; padding: .75rem 1.15rem .8rem; cursor: pointer; transition: scale .2s cubic-bezier(.16, 1, .3, 1); } .ds-go-light:active { scale: .97; } .ds-go-light:focus-visible { outline: 3px solid #14181c; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }"
     },
     {
       "name": "Plain button",
       "kind": "button",
       "refersTo": "button-plain",
-      "description": "A second action beside the main one. The site uses it at night, under the game.",
-      "html": "<button type=\"button\" class=\"ds-plain\">Sound on</button>",
-      "css": ".ds-plain { border: 1px solid var(--edge); border-radius: 9px; background: transparent; color: var(--ink); font: 560 1.0625rem/1 var(--text); padding: .8rem 1.15rem; cursor: pointer; transition: border-color .2s; } .ds-plain:hover, .ds-plain:active { border-color: currentColor; } .ds-plain:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
+      "description": "A second choice, such as staying in this language.",
+      "html": "<button type=\"button\" class=\"ds-plain\">Stay here</button>",
+      "css": ".ds-plain { border: 1px solid #7d868e; border-radius: 12px; background: transparent; color: #14181c; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.1; padding: .85rem 1.2rem; cursor: pointer; transition: border-color .2s; } .ds-plain:hover { border-color: currentColor; } .ds-plain:focus-visible { outline: 3px solid #14181c; outline-offset: 3px; }"
+    },
+    {
+      "name": "Conversation",
+      "kind": "custom",
+      "refersTo": "bubble-ai",
+      "description": "White for the AI, black for you, one sharp corner.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-ai\">What went wrong last time?</p><p class=\"ds-you\">Nobody was at the door.</p></div>",
+      "css": ".ds-panel { display: flex; flex-direction: column; gap: .9rem; padding: 1.8rem; border-radius: 26px; background: #ffb0c0; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; } .ds-panel p { width: fit-content; max-width: min(86%, 19em); margin: 0; padding: .7em 1.05em .78em; border-radius: 1.2em; font-size: 1.15rem; line-height: 1.32; font-weight: 500; } .ds-ai { background: #fff; color: #14181c; border-end-start-radius: .25em; } .ds-panel .ds-you { margin-inline-start: auto; background: #14181c; color: #fff; border-end-end-radius: .25em; }"
+    },
+    {
+      "name": "Thing with a sentence",
+      "kind": "input",
+      "description": "A radio button that looks like something said. The chosen one is black.",
+      "html": "<fieldset class=\"ds-things\"><label><input type=\"radio\" name=\"ds-thing\" checked><span>“Which bikes are ready?”</span></label><label><input type=\"radio\" name=\"ds-thing\"><span>“Who’s singing on Thursday?”</span></label></fieldset>",
+      "css": ".ds-things { display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 0; border: 0; padding: 1.5rem 1.5rem 2.4rem; background: #f4b32f; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; } .ds-things label { position: relative; cursor: pointer; } .ds-things input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .ds-things span { position: relative; display: block; padding: .62em .95em .68em; border-radius: 1.05em; background: #fff; color: #14181c; font-size: 1.1rem; font-weight: 500; line-height: 1.22; transition: background-color .25s, color .25s, translate .35s cubic-bezier(.16, 1, .3, 1); } .ds-things span::after { content: \"\"; position: absolute; inset-inline-start: 1.2em; top: calc(100% - 1px); width: 1.15em; height: .8em; background: inherit; clip-path: polygon(0 0, 100% 0, 12% 100%); } .ds-things label:hover span { translate: 0 -.2em; } .ds-things :checked ~ span { background: #14181c; color: #fff; } .ds-things :focus-visible ~ span { outline: 3px solid #14181c; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }"
     },
     {
       "name": "Line to copy",
       "kind": "custom",
       "refersTo": "copy-line",
-      "description": "A command or a message, with its button.",
-      "html": "<div class=\"ds-line\"><code class=\"ds-line-code\">uttermade status</code><button type=\"button\" class=\"ds-line-go\">Copy</button></div>",
-      "css": ".ds-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: .3rem; border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px rgb(20 24 28 / .1), 0 1px 1px rgb(20 24 28 / .05), 0 8px 18px -10px rgb(20 24 28 / .22); } .ds-line-code { font: 450 .98rem/1.55 var(--code); padding: .55rem .5rem .55rem .85rem; overflow-wrap: anywhere; user-select: all; } .ds-line-go { border: 0; border-radius: 9px; background: var(--ink); color: #fff; font: 560 1.0625rem/1 var(--text); padding: .9rem 1.35rem; cursor: pointer; transition: background-color .2s, scale .2s var(--out); } .ds-line-go:hover { background: #343c43; } .ds-line-go:active { scale: .97; } .ds-line-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
-    },
-    {
-      "name": "Two-part switch",
-      "kind": "chip",
-      "description": "Chooses between two examples. Radio buttons, with an ink block that slides.",
-      "html": "<div class=\"ds-pick\" role=\"radiogroup\" aria-label=\"Which example?\"><label><input type=\"radio\" name=\"ds-pick\" checked>An app</label><label><input class=\"ds-second\" type=\"radio\" name=\"ds-pick\">A game</label></div>",
-      "css": ".ds-pick { display: grid; grid-template-columns: 1fr 1fr; width: 344px; max-width: 100%; box-sizing: border-box; padding: 3px; border-radius: 12px; background: var(--lift); color: var(--ink); box-shadow: inset 0 0 0 1px rgb(20 24 28 / .09); position: relative; font: 560 1.0625rem/1.2 var(--text); } .ds-pick::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 9px; background: var(--ink); transition: translate .5s var(--out); } .ds-pick:has(.ds-second:checked)::before { translate: 100% 0; } .ds-pick label { position: relative; padding: .6rem .5rem .62rem; text-align: center; cursor: pointer; transition: color .3s; } .ds-pick label:has(:checked) { color: #fff; } .ds-pick label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 9px; } .ds-pick input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
-    },
-    {
-      "name": "Moments",
-      "kind": "nav",
-      "description": "Three moments of one example, with an underline on the chosen one. No line connects them.",
-      "html": "<div class=\"ds-moments\" role=\"radiogroup\" aria-label=\"Which moment?\"><label><input type=\"radio\" name=\"ds-step\">Rough</label><label><input type=\"radio\" name=\"ds-step\" checked>Your look</label><label><input type=\"radio\" name=\"ds-step\">Your ideas</label></div>",
-      "css": ".ds-moments { display: flex; gap: 1.5rem; font: 560 1.0625rem/1.55 var(--text); color: var(--ink); } .ds-moments label { position: relative; padding: .2rem 0 .35rem; color: #373e45; cursor: pointer; transition: color .3s; } .ds-moments label::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale .5s var(--out); } .ds-moments label:hover, .ds-moments label:has(:checked) { color: inherit; } .ds-moments label:has(:checked)::after { scale: 1 1; } .ds-moments label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 9px; } .ds-moments input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
-    },
-    {
-      "name": "File option",
-      "kind": "nav",
-      "refersTo": "file-option-chosen",
-      "description": "One row of the file list.",
-      "html": "<label class=\"ds-file\"><input type=\"radio\" name=\"ds-file\" checked><span>Where things stand</span><code>docs/status.md</code></label>",
-      "css": ".ds-file { position: relative; display: block; padding: .95rem 1.1rem 1rem; border-radius: 10px; color: var(--ink); cursor: pointer; transition: background-color .2s; } .ds-file:hover { background: #f6f6f5; } .ds-file:has(:checked) { background: var(--ground); } .ds-file:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; } .ds-file span { display: block; font: 600 1.1rem/1.3 var(--text); } .ds-file code { display: block; margin-top: .15rem; font: 450 .87rem/1.55 var(--code); color: var(--soft); } .ds-file input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
+      "description": "A command, on the programmers' page only.",
+      "html": "<div class=\"ds-line\"><code>npx skills add …</code><button type=\"button\">Copy</button></div>",
+      "css": ".ds-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: .4rem; border-radius: 16px; background: #f3f4f5; color: #14181c; } .ds-line code { padding: .6rem .8rem .6rem 1rem; font: 450 .98rem/1.55 'Site Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace; overflow-wrap: anywhere; } .ds-line button { border: 0; border-radius: 12px; background: #14181c; color: #fff; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; padding: .95rem 1.5rem 1rem; cursor: pointer; transition: background-color .2s; } .ds-line button:hover { background: #38414a; } .ds-line button:active { scale: .97; } .ds-line button:focus-visible { outline: 3px solid #14181c; outline-offset: 3px; }"
     },
     {
       "name": "Question",
       "kind": "custom",
-      "description": "A native disclosure between thin rules.",
-      "html": "<details class=\"ds-question\" open><summary>Does it cost anything?</summary><p>Uttermade is free. You also need an AI coding agent, and most of them are paid.</p></details>",
-      "css": ".ds-question { border-block: 1px solid var(--rule); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); } .ds-question summary { list-style: none; cursor: pointer; position: relative; padding: 1.2rem 2.5rem 1.2rem 0; font-size: 1.22rem; font-weight: 600; line-height: 1.3; letter-spacing: -.014em; } .ds-question summary::-webkit-details-marker { display: none; } .ds-question summary::before, .ds-question summary::after { content: ''; position: absolute; right: .3rem; top: 1.95rem; width: .9rem; height: 1.5px; background: currentColor; transition: rotate .4s var(--out); } .ds-question summary::after { rotate: 90deg; } .ds-question[open] summary::after { rotate: 0deg; } .ds-question summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; } .ds-question p { margin: 0; padding: 0 2.5rem 1.6rem 0; max-width: 44rem; color: var(--soft); } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
+      "description": "A native details element, with a plus that becomes a minus.",
+      "html": "<details class=\"ds-question\"><summary>Does it cost anything?</summary><p>Uttermade is free.</p></details>",
+      "css": ".ds-question { border-block: 1.5px solid #dcdfe2; color: #14181c; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; } .ds-question summary { position: relative; list-style: none; cursor: pointer; padding-block: 1.25rem; padding-inline: 0 2.8rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -.016em; line-height: 1.28; } .ds-question summary::-webkit-details-marker { display: none; } .ds-question summary::before, .ds-question summary::after { content: \"\"; position: absolute; inset-inline-end: .3rem; top: 2.05rem; width: 1.1rem; height: 2.5px; border-radius: 2px; background: currentColor; transition: rotate .4s cubic-bezier(.16, 1, .3, 1); } .ds-question summary::after { rotate: 90deg; } .ds-question[open] summary::after { rotate: 0deg; } .ds-question p { margin: 0; padding-bottom: 1.7rem; font-size: 1.0625rem; line-height: 1.55; color: #4b535b; } .ds-question summary:focus-visible { outline: 3px solid #14181c; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }"
     },
     {
-      "name": "Agent select",
+      "name": "Wish",
       "kind": "input",
-      "description": "A native select inside a sentence.",
-      "html": "<label class=\"ds-agent\">I use <select><option>Claude Code</option><option>Codex</option></select></label>",
-      "css": ".ds-agent { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); font: 560 1.0625rem/1.55 var(--text); } .ds-agent select { appearance: none; font: inherit; color: inherit; cursor: pointer; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: .1rem 1.15rem .12rem .05rem; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2314181c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.2 6 8l4-3.8'/%3E%3C/svg%3E\") right .1rem center / .7rem no-repeat; } .ds-agent select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { [class^='ds-'], [class^='ds-'] *, [class^='ds-']::before, [class^='ds-'] *::before, [class^='ds-'] *::after { transition: none !important; } }"
+      "description": "The text box on the empty bubble.",
+      "html": "<textarea class=\"ds-wish\" aria-label=\"What do you wish existed?\" placeholder=\"For example: something for our choir\"></textarea>",
+      "css": ".ds-wish { display: block; box-sizing: border-box; width: 100%; min-height: 9rem; resize: none; border: 2px solid #b9b4a8; border-radius: 18px; padding: .8em 1em; background: #fff; color: #14181c; font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.015em; caret-color: #e8401c; } .ds-wish::placeholder { color: #545b62; opacity: 1; } .ds-wish:focus { outline: 0; border-color: #14181c; box-shadow: 0 0 0 1px #14181c; }"
+    },
+    {
+      "name": "Language menu",
+      "kind": "nav",
+      "refersTo": "language-current",
+      "description": "The current language is on sun yellow.",
+      "html": "<nav class=\"ds-langs\"><a href=\"#\" aria-current=\"page\">English</a><a href=\"#\">Italiano</a></nav>",
+      "css": ".ds-langs { width: 13rem; padding: .4rem; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px -14px rgb(20 24 28 / .45); font-family: 'Rubik', 'Segoe UI', system-ui, sans-serif; font-size: 1.0625rem; } .ds-langs a { display: block; padding: .5rem .75rem; border-radius: 11px; color: #14181c; text-decoration: none; transition: background-color .2s; } .ds-langs a:hover { background: #f3f4f5; } .ds-langs a[aria-current] { background: #ffbf26; font-weight: 600; } .ds-langs a:focus-visible { outline: 3px solid #14181c; outline-offset: -2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Lit Room",
-    "overview": "The first screen is a wall and a table in real light, with a screen standing on it. The room is one 3D scene. What is on its screen is alive: a small app or game that the visitor can use. The things around it belong to the people who would use it: tins, apples and van keys for the food bank; a mug, a paper boat and sardines for the lighthouse.\n\nThe rest of the page stays quiet: a pale neutral ground, near-black ink, thin rules and black buttons. It shows pieces of the thing being made instead of describing it. The pictures and the live things carry the character, so the page needs no decoration.\n\nThe example app (`public/js/rota.js`) and game (`public/js/keeper.js`) have looks of their own. They are content: do not take site styles from them.",
+    "northStar": "Things on a Table",
+    "overview": "A key, a tin, a bell, a tuning fork and a toy lighthouse lie on a table. Each has the sentence its owner would say. Choose one, and the phone beside them shows what that sentence became. This explains Uttermade without explaining any technology.\n\nThe things look real, lie in strong light, and have one flat colour under them. Between the coloured parts there is white paper. Large, heavy, tight headlines and speech bubbles do the rest. The last bubble on the first page is empty: it is the visitor's turn.\n\nThe site has two readers. The first page and \"Start here\" are for people who do not program. Commands, file names and technologies are on the programmers' page, which the foot of every page leads to.",
     "keyCharacteristics": [
-      "One room, one table, one light; the night is the same room.",
-      "Live elements fitted exactly into rendered pictures.",
-      "One tomato orange, found on things.",
-      "Large, slightly wide headlines; plain, readable text.",
-      "Quiet at rest: one large change, small answers to touch."
+      "Ordinary things, each with a sentence, before any explanation.",
+      "One colour for each part of the page, on white paper.",
+      "White and black speech bubbles, the same shape as the mark.",
+      "Small apps that really answer, lying exactly over the pictures.",
+      "Nine languages, with a layout that turns round for Arabic."
     ],
     "rules": [
       {
-        "name": "The Tomato Rule",
-        "body": "Orange belongs to things. A new use needs an object or a taken place behind it, not a wish for emphasis. As text on the ground it is only safe at 24px or more.",
+        "name": "The One Colour Rule",
+        "body": "Each part of a page has one colour, and its picture has the same one. Two neighbours never share a colour. White paper needs no picture.",
         "section": "colors"
       },
       {
-        "name": "The Quiet Ground Rule",
-        "body": "Sections share one ground. Separate them with space and thin rules, not coloured bands.",
+        "name": "The No Twins Rule",
+        "body": "No two pictures on a page show the same things, the same colour or the same angle. If a new picture could be swapped with an old one, it is not needed. The small tiles are the exception: they are the five things of the table, one by one, for narrow screens.",
         "section": "colors"
       },
       {
-        "name": "The Same Rectangle Rule",
-        "body": "The body values are `PX, PY, PW, PH` in `room/room.py`; the live ones are in `.made` and `.screen`. Change both or neither. Inside a room, do not place an element that has its own `container-type`, do not register `--u` with `@property`, and do not position live things in percentages or rem.",
+        "name": "The Good Break Rule",
+        "body": "Headlines are balanced and text avoids lone last words. A bubble is as wide as its longest line, not wider; `page.js` measures it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Exact Place Rule",
+        "body": "Live elements lie exactly over the picture: the app over the phone's screen, the text box over the empty bubble. Blender prints the place as `PLACE …`, in shares of the picture, and `styles.css` holds the same numbers. Change both or neither.",
         "section": "layout"
       },
       {
-        "name": "The Real Light Rule",
-        "body": "A gradient is allowed only as light, shade, or a picture fading into the page.",
-        "section": "elevation"
+        "name": "The Turn Round Rule",
+        "body": "Use `inset-inline`, `margin-inline` and `start`/`end`, so that Arabic turns the layout round. The wide table and the pictures of the coloured parts, the keys and the jigsaw are mirrored, because nothing on them is written. The numbered blocks have their own Arabic picture (`blocks-rtl`), because a mirrored number is wrong. The tall table and the mosaic stay as they are.",
+        "section": "layout"
       },
       {
-        "name": "The Ready Rule",
-        "body": "No transition runs before `page.js` adds `ready` to `html`, two frames after the first drawing. Without this, a restored choice would make the room fade at load. The rule covers transitions only: the words of the conversation are a CSS animation and do play at load.",
-        "section": "components"
+        "name": "The Only Floating Rule",
+        "body": "Only what lies over the page for a moment has a shadow. Bubbles, panels and buttons have none.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "Do begin a new page with `.opening`: the wall in its light, fading into the ground.",
-      "Do make new pictures from the same room, and record how in `room/README.md`.",
-      "Do show a real piece of the thing being made, and say that examples are examples.",
-      "Do keep pages readable without JavaScript, by keyboard and with reduced motion.",
-      "Do serve everything from the site: no inline styles, inline scripts or outside requests. `public/_headers` blocks them."
+      "Do begin with a thing people know and the sentence its owner would say.",
+      "Do make every picture with `things/things.py` and list it in `things/make.py`.",
+      "Do give a new picture other things, another colour, light and angle.",
+      "Do keep words out of pictures, so that no picture needs a translation.",
+      "Do check all nine languages, small phones and Arabic after every change of layout.",
+      "Do say that the examples are made up."
     ],
     "donts": [
-      "Don't use marker lettering, pins, or tilted and paper-like pages.",
-      "Don't mark words with colour, or give the person and the agent a colour each.",
-      "Don't make a dark page. Night happens in the room, when the game is chosen.",
-      "Don't use a floating browser window, purple gradients, glowing shapes, or a dark page with a prompt box.",
       "Don't use stock photographs or pictures from an AI model.",
-      "Don't let anything on the page repeat by itself. The game, before it is played, is the one exception."
+      "Don't put a terminal line, a command or a programmer's word on the first page. `check.mjs` looks for them.",
+      "Don't move a phone or a bubble in Blender without changing its numbers in `styles.css`.",
+      "Don't make the five apps look alike.",
+      "Don't mirror a picture that has numbers or letters.",
+      "Don't put text straight on a busy part of a picture: use a bubble or an empty part.",
+      "Don't use tomato for small text.",
+      "Don't add anything that moves by itself, or load anything from another site.",
+      "Don't use purple gradients, glowing shapes or a dark page with a prompt box: the usual signs of a page about AI."
     ]
   }
 }

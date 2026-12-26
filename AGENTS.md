@@ -109,7 +109,7 @@ session with `/add-dir "<path>"`.
 | `skills/uttermade/packs/` | Presets, one for each kind of product, and tracker adapters. |
 | `.claude-plugin/` | Lets Claude Code install the plugin from this repository. The plugin is the skill's folder. |
 | `docs/` | Rationale and extension guide, for maintainers. |
-| `site/` | The website, in nine languages: `pages/`, `words/` and `build.mjs`. `node --test site/check.mjs` checks it. |
+| `site/` | The website, in nine languages: `pages/`, `words/`, `things/` (its pictures) and `build.mjs`. `node --test site/check.mjs` checks it. |
 | `scripts/check.sh` | The self-check, run before every commit. |
 | `tests/` | Tests of the scripts, run together by `tests/run.sh`. |
 | `CHANGELOG.md` | The history of the releases. |

@@ -27,7 +27,8 @@ skill. The voice is warm, plain and exact, like a friend who is good at this.
   `du` in German, polite and simple (です・ます) in Japanese, `你` in Chinese.
 - **Nobody is left out.** Do not assume whether the reader, the volunteers or
   the agent are men or women. Choose words that avoid the question instead of
-  adding symbols. The people in the example are Amina, Joe, Lena, Marco and Ines.
+  adding symbols. The people in the examples are Amina, Joe, Lena, Marco and Ines, then
+  Rosa, Theo and Nina, and Ada, Tom, Paul and Mia.
 - **No jargon, no advertising**, no exclamation marks that are not in the
   English, no long dashes (—).
 - **Say no more and no less than the English.** What it cannot do, what it
@@ -55,23 +56,23 @@ Latin letters, by sound in Arabic, Chinese and Japanese.
 
 | Sentence | Room for |
 |---|---|
-| `Make real products by talking.` | 34 letters, no word longer than 12: it is the big headline, on three lines |
-| `Uttermade: make real apps and games by talking to an AI agent` | 70 letters, half in Chinese and Japanese |
+| `Say what you need.`, `Get an app.` | 20 letters each: they are the big headline, on two lines |
+| The titles of the pages | 70 letters, half in Chinese and Japanese |
 | The descriptions of the pages | 180 letters, 95 in Chinese and Japanese |
-| `How it works`, `Commands`, `Questions`, `First time here?` | 65 letters together |
-| `An app`, `A game` | 14 letters |
-| `Rough`, `Your look`, `Your ideas` | 34 letters together |
-| `The door`, `Sorting`, `The van` | 12 letters |
-| `{day} April` | the name of the month, short if it is longer than 7 letters |
-| `Ready`, `{n} missing` | 9 letters with the number: on a phone four of them stand side by side |
-| `Food bank rota` | 24 letters |
-| `Copy`, `Copied`, `Selected` | 12 letters |
-| `Copy the list`, `April so far` | 20 letters |
-| `Play`, `Play again`, `Start again`, `Sound on`, `Sound off` | 16 letters |
-| The two conversations | about as long as the English, a fifth longer at most |
+| `How it goes`, `Examples`, `Questions`, `Start here` | 50 letters together |
+| The five sentences on the table | 34 letters |
+| The sentences on the five pictures | 56 letters |
+| `Food bank rota`, `The house in August`, `Repairs`, `Thursday’s rehearsal` | 24 letters: they are titles in the phone |
+| `The door`, `Sorting`, `The van` | 11 letters |
+| `Ready`, `{n} missing` | 10 letters with the number: four of them stand side by side |
+| `I’d like it`, `Not any more` | 13 letters |
+| `In repair`, `Part ordered` | 18 letters |
+| `Copy`, `Copied`, `Selected`, `Play`, `Play again`, `Start again` | 16 letters |
+| `Copy the list`, `Copy it for my AI` | 24 letters |
+| What is said in “It starts like a chat” | about as long as the English, a fifth longer at most |
 
 In Chinese a headline breaks only after its punctuation. In a part longer than
-six characters, put a zero-width space (U+200B) between two words where it may
+eight characters, put a zero-width space (U+200B) between two words where it may
 break too.
 
 The numbers in `{n} missing` and `{n} of {total}` change, so write them in a way

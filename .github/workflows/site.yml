@@ -59,7 +59,7 @@ jobs:
         run: |
           same() { curl -fsS -m 10 "https://uttermade.design$1" | cmp -s - "site/dist/$2"; }
           for try in 1 2 3 4 5 6; do
-            same / index.html && same /start start.html && same /ja/ ja/index.html && same /llms.txt llms.txt &&
+            same / index.html && same /start start.html && same /programmers programmers.html && same /ja/ ja/index.html && same /llms.txt llms.txt &&
               echo "Online." && exit 0
             sleep 5
           done

@@ -46,7 +46,7 @@ if (only) {
   test.after(() => rmSync(out, { recursive: true, force: true }));
 
   test('every page is there in every language, and nothing is left to fill in', () => {
-    assert.equal(pages.length, 3 * LANGUAGES.length);
+    assert.equal(pages.length, 4 * LANGUAGES.length);
     // The data for search engines ends with real brackets.
     for (const page of pages) assert.doesNotMatch(read(page).replace(/<script type="application[\s\S]*?<\/script>/g, ''), /\[\[|\]\]|\{\{|\}\}|undefined/, page);
   });
@@ -80,7 +80,7 @@ if (only) {
       assert.ok(map.includes(`<loc>${own}</loc>`), `${own} is not in the site map`);
       assert.ok(existsSync(join(out, /property="og:image" content="[^"]*?(\/img\/[^"]*)"/.exec(html)[1])), `${page} has no picture to share`);
       for (const [, data] of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(data);
-      assert.match(html, /"@type":"(?:FAQPage|HowTo)"/, page);
+      assert.match(html, /"@type":"(?:FAQPage|HowTo|BreadcrumbList)"/, page);
     }
     for (const page of pages.filter((path) => path.endsWith('404.html'))) assert.match(read(page), /name="robots" content="noindex"/);
   });
@@ -94,10 +94,21 @@ if (only) {
       assert.ok(description.length <= 185 * wide, `${page}: the description has ${description.length} characters`);
     }
   });
+  test('the first page is for people who do not program', () => {
+    const words = read('index.html').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(words, /\b(?:terminal|command|repository|npx|CLI|POSIX|Markdown|TypeScript|React|SQLite|commit|deploy|framework|plugin|skill)s?\b/i);
+  });
+  test('the pictures that things/make.py makes are there, and no other is left over', () => {
+    const made = [...readFileSync(join(here, 'things/make.py'), 'utf8').matchAll(/'([\w-]+)': \(\d+, \(([\d, ]+)\)\)/g)].flatMap(([, scene, widths]) => widths.split(',').filter((one) => one.trim()).map((width) => `${scene}-${width.trim()}.webp`));
+    const pictures = readdirSync(join(here, 'public/img')).filter((name) => name.endsWith('.webp'));
+    const used = [...pages.map(read), read('styles.css')].join(' ');
+    for (const name of made) assert.ok(pictures.includes(name), `${name} is missing`);
+    for (const name of pictures) assert.ok(used.includes(name), `${name} is not used`);
+  });
   test('assistants find the pages as text', () => {
-    for (const { dir } of LANGUAGES) for (const name of ['index.md', 'start.md']) assert.ok(read(join(dir, name)).length > 1000);
+    for (const { dir } of LANGUAGES) for (const name of ['index.md', 'start.md', 'programmers.md']) assert.ok(read(join(dir, name)).length > 1000);
     for (const [, path] of `${read('llms.txt')}${read('llms-full.txt')}`.matchAll(/https:\/\/uttermade\.design(\/[^)\s]*)/g)) assert.ok(serves(path.split('#')[0]), path);
-    assert.ok(read('llms-full.txt').includes('Make real products by talking.'));
+    assert.ok(read('llms-full.txt').includes('Say what you need.'));
     assert.doesNotMatch(read('llms-full.txt'), /<\/?(?:div|p|li|span)\b/);
   });
 }

@@ -36,8 +36,13 @@ the pages do not say.
 
 People who do not program and have something they want to exist: an application
 for work they know well, or a game they have been imagining. Many have never
-used a coding agent. *(assumed)* A second reader is the friend, relative or
-colleague who does program, and is asked "is this any good?".
+used a coding agent, and do not know the words *agent*, *skill* or *terminal*.
+A second reader is the friend, relative or colleague who does program, and is
+asked "is this any good?".
+
+The two readers have separate pages. The first page and “Start here” are for
+whoever does not program: no command, no name of a technology, no file. All of
+that is on `/programmers`, which the foot of every page leads to.
 
 ## Product Purpose
 
@@ -80,8 +85,9 @@ becomes something made. The voice is warm, plain and exact, with no jargon.
 
 The look is professional, light and modern, with an identity of its own: nothing handmade, playful or paper-like, nothing that looks
 like a stock template, and none of the usual signs of a page about AI (purple
-gradients, glowing shapes, a dark page with a prompt box). Details count, down
-to the scrollbars.
+gradients, glowing shapes, a dark page with a prompt box). Pictures vary: no two
+show the same things, colour or angle. Details count, down to the scrollbars and
+to where a line of text breaks on a small phone.
 
 ## Evidence on Hand
 

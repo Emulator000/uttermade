@@ -3,6 +3,19 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
+## Unreleased
+
+### The website
+
+- [uttermade.design](https://uttermade.design) is new from top to bottom, and
+  made for people who have never programmed. Everyday things lie on a table,
+  each with the sentence its owner would say; pick one, and a phone shows the
+  app or the game it became. All five can be used.
+- “Start here” explains the four steps without a terminal.
+- What only programmers need, such as the commands, the files of a project and
+  the ways to install, has a page of its own.
+- New pictures, all different, and text that fits small phones.
+
 ## 0.3.0 — 2026-12-25
 
 ### Games

@@ -1,6 +1,8 @@
 // Takes the picture that is shown when somebody shares the site: the first
 // screen of the page, once for each language, into public/img/. Run it after
 // changing the first screen or its words:  node site/share.mjs [code…]
+// With `apps` it takes the two pictures that stand in the phone when a browser
+// runs no scripts:  node site/share.mjs apps
 // It needs Chrome, Chromium or Edge; CHROME_PATH names one in an unusual place.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -75,9 +77,9 @@ export async function browser() {
           await loaded;
           await evaluate(`document.fonts.ready.then(() => new Promise((done) => { const look = () => document.documentElement.classList.contains('ready') ? setTimeout(done, 120) : setTimeout(look, 30); look(); }))`);
         },
-        async picture(file, { whole = false } = {}) {
-          const clip = whole ? await evaluate('({ x: 0, y: 0, width: innerWidth, height: document.documentElement.scrollHeight, scale: 1 })') : undefined;
-          const format = file.endsWith('.jpg') ? { format: 'jpeg', quality: 88 } : { format: 'png' };
+        async picture(file, { whole = false, of } = {}) {
+          const clip = of ? { ...(await evaluate(`(({ x, y, width, height }) => ({ x: x + scrollX, y: y + scrollY, width, height }))(document.querySelector('${of}').getBoundingClientRect())`)), scale: 1 } : whole ? await evaluate('({ x: 0, y: 0, width: innerWidth, height: document.documentElement.scrollHeight, scale: 1 })') : undefined;
+          const format = { jpg: { format: 'jpeg', quality: 88 }, webp: { format: 'webp', quality: 88 } }[file.split('.').at(-1)] ?? { format: 'png' };
           const { data } = await call('Page.captureScreenshot', { ...format, ...(clip ? { clip, captureBeyondViewport: true } : {}) });
           writeFileSync(file, Buffer.from(data, 'base64'));
         },
@@ -95,12 +97,21 @@ export async function browser() {
 }
 
 if (process.argv[1]?.endsWith('share.mjs')) {
-  const chosen = LANGUAGES.filter(({ code }) => process.argv.length < 3 || process.argv.slice(2).includes(code));
+  const apps = process.argv[2] === 'apps';
+  const chosen = apps ? [] : LANGUAGES.filter(({ code }) => process.argv.length < 3 || process.argv.slice(2).includes(code));
   const dir = mkdtempSync(join(tmpdir(), 'uttermade-site-'));
   build(dir);
   const site = await serve(dir);
   const chrome = await browser();
   try {
+    if (apps) {
+      const page = await chrome.page({ width: 1440, height: 900, scale: 2, language: 'en' });
+      await page.open(`${site.url}/`);
+      await page.picture(join(here, 'public/img/rota.webp'), { of: '.app.rota' });
+      await page.evaluate(`document.querySelector('[value="game"]').click()`);
+      await page.picture(join(here, 'public/img/keeper.webp'), { of: '#keeper' });
+      await page.close();
+    }
     for (const language of chosen) {
       const page = await chrome.page({ width: 1440, height: 756, scale: 1200 / 1440, language: language.code });
       await page.open(`${site.url}${address(language, '/')}`);

@@ -1,4 +1,4 @@
-// The food bank example: a small rota that learns something at each step.
+// The food bank example: a small rota that can be used.
 // Everything it says is worked out from who stands where, on which Saturday.
 import { list, say } from './words.js';
 
@@ -14,7 +14,7 @@ const NAMES = { Amina: say('Amina'), Joe: say('Joe'), Lena: say('Lena'), Marco: 
 const saturdays = () => [
   { day: '4', place: new Map([['Joe', 'van'], ['Amina', 'door'], ['Ines', 'door'], ['Marco', 'sorting'], ['Lena', 'sorting']]) },
   { day: '11', place: new Map([['Joe', 'van'], ['Lena', 'door'], ['Ines', 'door'], ['Marco', 'sorting'], ['Amina', 'sorting']]) },
-  { day: '18', place: new Map([['Lena', 'door'], ['Marco', 'sorting']]) },
+  { day: '18', place: new Map([['Joe', 'van'], ['Lena', 'door'], ['Marco', 'sorting']]) },
   { day: '25', place: new Map() },
 ];
 const canStand = (person, post) => post !== 'van' || DRIVERS.includes(person);
@@ -38,11 +38,9 @@ function make(tag, className, text) {
   return element;
 }
 
-export function startRota() {
-  const root = document.querySelector('#rota');
+export function startRota(root) {
   const all = saturdays();
   let open = 2;
-  let look = 1;
 
   const top = make('div', 'rota-top');
   const days = make('div', 'rota-days');
@@ -64,7 +62,7 @@ export function startRota() {
     days.append(tab);
     return { tab, state };
   });
-  top.append(make('h3', '', say('Food bank rota')), days);
+  top.append(make('h3', '', say('Food bank rota')), make('p', 'when', say('Saturdays in April')), days);
 
   // One row for each person, one column for each place.
   const board = make('div', 'board');
@@ -77,18 +75,14 @@ export function startRota() {
     heads.append(head);
     return { post, head, count };
   });
-  heads.append(make('span', 'turns-head', say('April so far')));
   board.append(heads);
 
   const buttons = [];
-  const turns = [];
   for (const person of PEOPLE) {
     const row = make('div', 'board-row');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', NAMES[person]);
     const name = make('b', 'who-is', NAMES[person]);
-    const soFar = make('small');
-    name.append(soFar);
     row.append(name);
     for (const post of POSTS) {
       const button = make('button', 'seat');
@@ -105,14 +99,6 @@ export function startRota() {
       buttons.push({ button, person, post });
       row.append(button);
     }
-    const turn = make('div', 'turns');
-    const cells = make('span', 'cells');
-    cells.setAttribute('aria-hidden', 'true');
-    cells.append(...all.map(() => make('i')));
-    const total = make('small');
-    turn.append(cells, total);
-    row.append(turn);
-    turns.push({ person, cells: [...cells.children], total, soFar });
     board.append(row);
   }
 
@@ -145,10 +131,6 @@ export function startRota() {
   });
 
   function draw() {
-    root.dataset.look = String(look);
-    if (look > 0) { // from here on, only drivers take the van
-      for (const { place } of all) for (const [person, post] of place) if (!canStand(person, post)) place.delete(person);
-    }
     const { place, day } = all[open];
     board.setAttribute('aria-label', say('Saturday {day} April', { day }));
     tabs.forEach(({ tab, state }, index) => {
@@ -163,13 +145,7 @@ export function startRota() {
     }
     for (const { button, person, post } of buttons) {
       button.setAttribute('aria-pressed', String(place.get(person) === post.id));
-      button.disabled = look > 0 && !canStand(person, post.id);
-    }
-    for (const { person, cells, total, soFar } of turns) {
-      cells.forEach((cell, index) => { cell.className = all[index].place.get(person) ?? ''; });
-      const n = all.filter((saturday) => saturday.place.has(person)).length;
-      total.textContent = say('{n} of {total}', { n, total: all.length });
-      soFar.textContent = total.textContent;
+      button.disabled = !canStand(person, post.id); // only drivers take the van
     }
     const wanted = missing(place);
     says.classList.toggle('done', wanted.length === 0);
@@ -178,25 +154,10 @@ export function startRota() {
       : say('Still needed: {list}.', { list: list(wanted) });
     const tired = DRIVERS.find((person) => drives(all, open, person) >= 3);
     const names = tired && { name: NAMES[tired], other: NAMES[DRIVERS.find((person) => person !== tired)] };
-    if (look !== 2 || !tired) extra.textContent = '';
+    if (!tired) extra.textContent = '';
     else if (drives(all, open, tired) === 3) extra.textContent = say('Three Saturdays in a row for {name}. {other} can drive too.', names);
     else extra.textContent = say('Four Saturdays in a row for {name}. {other} can drive too.', names);
   }
 
   draw();
-  // The last moment opens on what it is about: Joe, on the van once more.
-  let lent = false;
-  return function show(value) {
-    const { place } = all[2];
-    if (value === 2 && at(place, 'van').length === 0) {
-      place.set('Joe', 'van');
-      open = 2;
-      lent = true;
-    } else if (lent && value !== 2) {
-      if (place.get('Joe') === 'van') place.delete('Joe');
-      lent = false;
-    }
-    look = value;
-    draw();
-  };
 }

@@ -18,21 +18,30 @@ const RAW = 'https://raw.githubusercontent.com/Emulator000/uttermade/main';
 const PAGES = [
   {
     source: 'home', path: '/', file: 'index',
-    title: 'Uttermade: make real apps and games by talking to an AI agent',
-    description: 'A free skill for AI coding agents. Say what you need in your own words, try it early, and watch it grow into a real app or a game. No programming needed.',
+    title: 'Uttermade: make an app or game by talking to an AI',
+    description: 'Describe your app or game in a chat. The AI does the programming. You try an early version and say what to change. Uttermade is free. The AI usually costs money.',
+    colour: '#f8b94c',
   },
   {
     source: 'start', path: '/start', file: 'start',
-    title: 'First time here? How to make an app with an AI agent. Uttermade',
-    description: 'How to go from nothing to your first conversation: choose an AI agent, make a folder, add Uttermade, and say what you wish existed.',
+    title: 'How to start making an app or game with Uttermade',
+    description: 'Set up an AI agent on your computer, make an empty folder, ask the agent to install Uttermade and tell it about your app or game.',
+    colour: '#1c46b8',
+  },
+  {
+    source: 'programmers', path: '/programmers', file: 'programmers',
+    title: 'How Uttermade works: a guide for programmers',
+    description: 'Install Uttermade in Claude Code, Codex, Cursor or another coding agent. See the project layout, the tools used for apps and games and the ten commands.',
+    colour: '#262b33',
   },
   {
     source: 'lost', path: null, file: '404',
     title: 'This page is not here. Uttermade',
     description: 'The page you asked for does not exist.',
+    colour: '#f8b94c',
   },
 ];
-const SHARE_ALT = 'Make real products by talking. Below, a rota for the volunteers of a food bank, on a screen in a sunlit room.';
+const SHARE_ALT = 'Say what you need. Get an app. A phone shows a food bank rota. On the yellow table around it are a key, a tin of tomatoes, a bell, a tuning fork and a toy lighthouse.';
 const OFFER = ['This page is also in English.', 'Read it in English', 'No, thank you'];
 
 const read = (...path) => readFileSync(join(here, ...path), 'utf8');
@@ -62,7 +71,12 @@ function render(page, language, words, asked = new Set()) {
   const description = say(page.description);
   const url = page.path && `${SITE}${address(language, page.path)}`;
   const to = (other) => address(other, page.path ?? '/');
-  const main = fill(read('pages', `${page.source}.html`));
+  const main = fill(read('pages', `${page.source}.html`))
+    .replaceAll('{{here}}', (url ?? '').replace('https://', ''))
+    // A long address may break after a slash, and nowhere else.
+    .replace(/(<div class="line message"><code>)([\s\S]*?)(<\/code>)/g, (_, before, text, after) => before + text.replace(/(?<=\w)\/(?=\w)/g, '/<wbr>') + after)
+    // The blocks are read in the direction of the page. The other pictures are turned round by the stylesheet.
+    .replaceAll('/img/blocks-', language.rtl ? '/img/blocks-rtl-' : '/img/blocks-');
 
   const head = page.path === null ? ['<meta name="robots" content="noindex">'] : [
     `<link rel="canonical" href="${url}">`,
@@ -100,14 +114,15 @@ function render(page, language, words, asked = new Set()) {
   const values = {
     lang: language.code, dir: language.rtl ? ' dir="rtl"' : '', title: escape(title), description: escape(description),
     head: head.join('\n'), data: data.join('\n'), name: language.name, short: language.short,
-    onStart: page.source === 'start' ? ' aria-current="page"' : '',
+    page: page.source, colour: page.colour,
+    onStart: page.source === 'start' ? ' aria-current="page"' : '', onProgrammers: page.source === 'programmers' ? ' aria-current="page"' : '',
     languages: LANGUAGES.map((other) => `<li><a href="${to(other)}" hreflang="${other.code}" lang="${other.code}"${other === language ? ' aria-current="true"' : ''}>${other.name}</a></li>`).join(''),
     main,
   };
   const html = fill(read('pages', 'frame.html'))
     .replace(/\{\{(\w+)\}\}/g, (_, name) => values[name])
     // The pages link to one another as in English; here they stay in their language.
-    .replace(/(<a (?:class="name" )?href=")(\/(?:start)?(?:#[\w-]+)?)(")(?! hreflang)/g, (_, before, path, after) => `${before}${address(language, path)}${after}`);
+    .replace(/(<a (?:class="[\w ]+" )?href=")(\/(?:start|programmers)?(?:#[\w-]+)?)(")(?! hreflang)/g, (_, before, path, after) => `${before}${address(language, path)}${after}`);
   return { html, main, title, description, url };
 }
 
@@ -121,8 +136,11 @@ function facts(page, language, { title, description, url, main, say }) {
   if (page.source === 'start') {
     const steps = [...main.matchAll(/<li><h2>([\s\S]*?)<\/h2><div>([\s\S]*?)<\/div><\/li>/g)];
     return [site, web,
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say('First time here?'), item: url }] },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say('Start here'), item: url }] },
       { '@type': 'HowTo', name: title, description, inLanguage: language.code, step: steps.map(([, name, text], index) => ({ '@type': 'HowToStep', position: index + 1, name: plain(name), text: plain(text.replace(/<button[\s\S]*?<\/button>/g, ' ')) })) }];
+  }
+  if (page.source === 'programmers') {
+    return [site, web, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say('For people who program'), item: url }] }];
   }
   const questions = [...main.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><div>([\s\S]*?)<\/div><\/details>/g)];
   return [site, web,
@@ -154,7 +172,7 @@ export function build(out = join(here, 'dist')) {
       const made = render(page, language, words);
       write(address(language, `/${page.file}.html`), made.html);
       if (page.path === null) continue;
-      const text = `# ${made.title}\n\n> ${made.description}\n\n${toMarkdown(made.main, (path) => (path.startsWith('/') ? `${SITE}${/^\/(start)?(#|$)/.test(path) ? address(language, path) : path}` : path))}\n`;
+      const text = `# ${made.title}\n\n> ${made.description}\n\n${toMarkdown(made.main, (path) => (path.startsWith('/') ? `${SITE}${/^\/(start|programmers)?(#|$)/.test(path) ? address(language, path) : path}` : path))}\n`;
       write(address(language, `/${page.file}.md`), text);
       if (language.dir === '') english[page.source] = { ...made, text };
       addresses.push(`<url><loc>${made.url}</loc>${LANGUAGES.map((other) => `<xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE}${address(other, page.path)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${page.path}"/></url>`);
@@ -184,8 +202,9 @@ The agent asks one plain question at a time, shows something early, and grows it
 ## Pages
 
 - [What it is](${SITE}/index.md): ${english.home.description}
-- [First time here?](${SITE}/start.md): ${english.start.description}
-- [Everything in one file](${SITE}/llms-full.txt): both pages, and why Uttermade is made this way.
+- [Start here](${SITE}/start.md): ${english.start.description}
+- [For people who program](${SITE}/programmers.md): ${english.programmers.description}
+- [Everything in one file](${SITE}/llms-full.txt): all the pages, and why Uttermade is made this way.
 
 ## Source
 
@@ -201,7 +220,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 - The same pages in other languages: ${LANGUAGES.slice(1).map(({ name, dir }) => `[${name}](${SITE}/${dir}/index.md)`).join(', ')}.
 `);
   const rationale = readFileSync(join(here, '../docs/rationale.md'), 'utf8').replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, path) => `](${new URL(path, `${REPOSITORY}/blob/main/docs/`).href})`);
-  write('llms-full.txt', [about, `${english.home.text}\nSource: ${SITE}/\n`, `${english.start.text}\nSource: ${SITE}/start\n`, `${rationale}\nSource: ${REPOSITORY}/blob/main/docs/rationale.md\n`].join('\n---\n\n'));
+  write('llms-full.txt', [about, `${english.home.text}\nSource: ${SITE}/\n`, `${english.start.text}\nSource: ${SITE}/start\n`, `${english.programmers.text}\nSource: ${SITE}/programmers\n`, `${rationale}\nSource: ${REPOSITORY}/blob/main/docs/rationale.md\n`].join('\n---\n\n'));
   return { out, pages: addresses.length };
 }
 

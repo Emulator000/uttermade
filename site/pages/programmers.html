@@ -1,0 +1,113 @@
+  <section class="opening keys">
+    <picture class="ground"><img src="/img/keys-1280.webp" srcset="/img/keys-1280.webp 1280w, /img/keys-2560.webp 2560w" sizes="(max-width: 43.7rem) 200vw, 100vw" width="2560" height="1113" alt="" fetchpriority="high"></picture>
+    <div><h1>[[For people who program]]</h1>
+    <p class="intro">[[If someone’s asked for your opinion of Uttermade, here’s how it works.]]</p></div>
+  </section>
+<section class="block" id="inside">
+  <div class="side"><h2>[[What it is]]</h2></div>
+  <div class="text"><p>[[Uttermade is a skill for coding agents, written in Markdown and small POSIX shell scripts with no dependencies. It sets exit criteria for each of six phases. The agent writes tests before code, records decisions and gets an independent review. Sign-in and data changes follow a stricter process.]]</p>
+  <p>[[The project can go ahead without a programmer. The agent records progress and decisions so you can join in at any point.]]</p>
+  <p>[[Start from <a href="https://github.com/Emulator000/uttermade/blob/main/docs/rationale.md">why it is made this way</a>, and tell us what you would change.]]</p></div>
+</section>
+<section class="block" id="install">
+  <div class="side"><h2>[[Install Uttermade]]</h2></div>
+  <div class="text">
+    <p>[[In Claude Code:]]</p>
+    <div class="line"><code>/plugin install uttermade <span class="word">--marketplace</span> <span class="word">Emulator000/uttermade</span></code><button type="button" class="go" data-copy aria-label="[[Copy the line for Claude Code]]">[[Copy]]</button></div>
+    <p>[[For Codex, Cursor, Gemini CLI and many other agents, run this in a terminal.]]</p>
+    <div class="line"><code>npx skills add Emulator000/uttermade</code><button type="button" class="go" data-copy aria-label="[[Copy the line for the terminal]]">[[Copy]]</button></div>
+  </div>
+</section>
+<section class="block" id="project">
+  <h2>[[A project is an ordinary folder]]</h2>
+  <div class="folder">
+    <fieldset><legend class="quiet">[[Which file?]]</legend>
+        <label><input type="radio" name="file" value="status" checked><span>[[Where things stand]]</span><code>docs/status.md</code></label>
+        <label><input type="radio" name="file" value="spec"><span>[[What you agreed]]</span><code>docs/product/features/003-fair-turns.md</code></label>
+        <label><input type="radio" name="file" value="proof"><span>[[How it is tested]]</span><code>app/features/rota/rota.domain.test.ts</code></label>
+        <label><input type="radio" name="file" value="why"><span>[[Why it is like that]]</span><code>docs/decisions/0004-names-only.md</code></label>
+    </fieldset>
+    <div class="file" lang="en" dir="ltr">
+      <pre data-file="status"><code><b>## Current phase</b>
+
+Phase 4, Feature delivery
+
+<b>## Next step</b>
+
+Use the rota for one real Saturday, then ask what got in the way.
+
+<b>## Recently done</b>
+
+- Everybody’s Saturdays are counted, so that turns are fair.
+- Only people who can drive are offered for the van.
+
+<b>## Open questions for the Product Owner</b>
+
+- Should volunteers see the rota, or only the list you send them?</code></pre>
+      <pre data-file="spec"><code><b>## 2. Acceptance criteria</b>
+
+1. When somebody is given the van for the third Saturday in a row,
+   the app says so, and names who else can drive.
+2. When nobody else can drive, it says that instead.
+3. It never blocks: the coordinator has the last word.
+
+<b>## 5. Out of scope</b>
+
+Swapping turns between volunteers. To be decided by the Product
+Owner after a month of real use.</code></pre>
+      <pre data-file="proof"><code>it(<b>'says when somebody drives three Saturdays in a row'</b>, () =&gt; {
+  const rota = april({ 4: 'Joe', 11: 'Joe', 18: 'Joe' });
+  expect(tiredDrivers(rota, 18)).toEqual(['Joe']);
+});
+
+it(<b>'starts counting again after a Saturday off'</b>, () =&gt; {
+  const rota = april({ 4: 'Joe', 11: 'Amina', 18: 'Joe' });
+  expect(tiredDrivers(rota, 18)).toEqual([]);
+});</code></pre>
+      <pre data-file="why"><code>| Status     | Accepted      |
+| Decided by | Product Owner |
+
+<b>## Options considered</b>
+
+- Keep everybody’s phone number, and show it to all.
+- Keep the numbers, and show them to the coordinators only.
+- Keep names only.
+
+<b>## Decision</b>
+
+The third one. The numbers stay in the coordinator’s own phone,
+so there is nothing here that can leak.</code></pre>
+    </div>
+  </div>
+  <p class="note">[[Excerpts from the food bank example, which was made for this page. The Product Owner is you.]]</p>
+</section>
+<section class="block" id="made-with">
+  <h2>[[Apps and games, for computers and phones]]</h2>
+  <div class="scroll">
+  <table role="table">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">[[Apps]]</th><th role="columnheader" scope="col">[[Games]]</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">[[For]]</th><td role="cell">[[Work, a club, a shop, a family: bookings, orders, plans, records, documents to print]]</td><td role="cell">[[Any genre, in 2D or 3D, from a five-minute puzzle to a world you walk through]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Used on]]</th><td role="cell">[[A browser, on computers and phones]]</td><td role="cell">[[A browser, a computer or a phone]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Made with]]</th><td role="cell">[[React, TypeScript and SQLite, with <a href="https://driftengine.dev">DriftEngine</a> for 3D and 2D scenes]]</td><td role="cell">[[<a href="https://driftengine.dev">DriftEngine</a> and TypeScript, with custom code wherever your idea needs it]]</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">[[Kept safe by]]</th><td role="cell">[[Automatic backups, restored once in a rehearsal before you rely on them]]</td><td role="cell">[[Progress saved on the player’s own device, with no account needed]]</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<section class="block" id="commands">
+  <div class="side"><h2>[[Ten shortcuts, if you like them]]</h2>
+  <p>[[You never need them: say what you want in plain words, and the agent knows what to do. To use one, write it after the name of the skill, for example <code>uttermade status</code>.]]</p></div>
+  <dl class="commands">
+      <div><dt><code>start</code></dt><dd>[[Begin something new]]</dd></div>
+      <div><dt><code>continue</code></dt><dd>[[Go on from where you were]]</dd></div>
+      <div><dt><code>status</code></dt><dd>[[Hear where things stand]]</dd></div>
+      <div><dt><code>wish</code></dt><dd>[[Add something, or change your mind]]</dd></div>
+      <div><dt><code>problem</code></dt><dd>[[Say that something is wrong]]</dd></div>
+      <div><dt><code>try</code></dt><dd>[[Open it, or play it]]</dd></div>
+      <div><dt><code>check</code></dt><dd>[[Make sure everything works]]</dd></div>
+      <div><dt><code>review</code></dt><dd>[[Have it looked at with fresh eyes]]</dd></div>
+      <div><dt><code>release</code></dt><dd>[[Put it in the hands of others]]</dd></div>
+      <div><dt><code>upgrade</code></dt><dd>[[Get the newest Uttermade]]</dd></div>
+  </dl>
+</section>
