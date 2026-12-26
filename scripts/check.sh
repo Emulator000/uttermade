@@ -7,7 +7,8 @@
 #      for links, markers and names in its real context;
 #   4. every preset and tracker adapter against its contract;
 #   5. the packaging of the skill, for the tools that install it;
-#   6. relative links in the documents of this repository.
+#   6. the small plugin for the Claude Directory;
+#   7. relative links in the documents of this repository.
 #
 # The steps are independent, so they run at the same time and are reported in
 # order. POSIX sh: runs unchanged on macOS, Linux and Windows (Git Bash).
@@ -50,8 +51,12 @@ packaging() {
   sh scripts/check-packaging.sh .
 }
 
+directory_plugin() {
+  sh scripts/check-directory.sh claude-plugin
+}
+
 repository_links() {
-  for file in *.md docs/*.md "$SKILL"/*.md "$SKILL"/reference/*.md .github/*.md site/*.md; do
+  for file in *.md docs/*.md claude-plugin/*.md claude-plugin/*/*.md "$SKILL"/*.md "$SKILL"/reference/*.md .github/*.md site/*.md; do
     [ -f "$file" ] && printf '%s\n' "$file"
   done | awk '
     {
@@ -78,7 +83,7 @@ repository_links() {
   printf 'links ok\n'
 }
 
-steps='test_suite core_documents generated_project pack_contracts packaging repository_links'
+steps='test_suite core_documents generated_project pack_contracts packaging directory_plugin repository_links'
 for step in $steps; do
   (
     "$step" > "$TMP/$step.log" 2>&1

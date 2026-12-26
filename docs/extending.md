@@ -89,6 +89,19 @@ Uttermade follows semantic versioning. The version is in
 - **minor** when something is added: a preset, an adapter, a new section;
 - **patch** for corrections that change no contract.
 
+### The plugin in the Claude Directory
+
+`claude-plugin/` is a second, small plugin, for people who look for Uttermade in
+Claude's own directory. Without the "Verified" status, the directory takes only
+text: no scripts, and not even words that belong to commands, set-up files or
+programs. So it holds the first conversation of the method in plain words, and
+leads to the page where the complete Uttermade is added. `scripts/check-directory.sh`
+knows the refused words, and runs with every self-check.
+
+It has a version of its own, in its `plugin.json`. Every new version is read
+again by the directory, so change it only when its text changes. The folder and
+the repository of a listing cannot be changed later.
+
 ## How a project upgrades
 
 A project records its Uttermade version in `uttermade/VERSION` and in the

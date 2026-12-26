@@ -109,6 +109,7 @@ session with `/add-dir "<path>"`.
 | `skills/uttermade/core/` | Copied into every new project: rules, process, phases, templates, scripts, helper agents. |
 | `skills/uttermade/packs/` | Presets, one for each kind of product, and tracker adapters. |
 | `.claude-plugin/` | Lets Claude Code install the plugin from this repository. The plugin is the skill's folder. |
+| `claude-plugin/` | The small plugin listed in the Claude Directory: the first conversation, in plain words only. `scripts/check-directory.sh` checks it. |
 | `docs/` | Rationale and extension guide, for maintainers. |
 | `site/` | The website, in nine languages: `pages/`, `words/`, `things/` (its pictures) and `build.mjs`. `node --test site/check.mjs` checks it. |
 | `scripts/check.sh` | The self-check, run before every commit. |

@@ -15,6 +15,12 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 - What only programmers need, such as the commands, the files of a project and
   the ways to install, has a page of its own.
 - New pictures, all different, and text that fits small phones.
+- A privacy page, and a line that says who makes Uttermade.
+
+### Claude Directory
+
+- A second, small plugin for Claude's own directory: the first conversation of
+  the method, in plain words. The complete Uttermade stays as it is.
 
 ## 0.3.0 — 2026-12-25
 
