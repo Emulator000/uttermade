@@ -35,6 +35,12 @@ const PAGES = [
     colour: '#262b33',
   },
   {
+    source: 'privacy', path: '/privacy', file: 'privacy',
+    title: 'Privacy. Uttermade',
+    description: 'What happens to what is yours, on this website and with Uttermade: no cookies, no trackers, and nothing is sent to us.',
+    colour: '#6fcaa0',
+  },
+  {
     source: 'lost', path: null, file: '404',
     title: 'This page is not here. Uttermade',
     description: 'The page you asked for does not exist.',
@@ -115,14 +121,14 @@ function render(page, language, words, asked = new Set()) {
     lang: language.code, dir: language.rtl ? ' dir="rtl"' : '', title: escape(title), description: escape(description),
     head: head.join('\n'), data: data.join('\n'), name: language.name, short: language.short,
     page: page.source, colour: page.colour,
-    onStart: page.source === 'start' ? ' aria-current="page"' : '', onProgrammers: page.source === 'programmers' ? ' aria-current="page"' : '',
+    onStart: page.source === 'start' ? ' aria-current="page"' : '', onProgrammers: page.source === 'programmers' ? ' aria-current="page"' : '', onPrivacy: page.source === 'privacy' ? ' aria-current="page"' : '',
     languages: LANGUAGES.map((other) => `<li><a href="${to(other)}" hreflang="${other.code}" lang="${other.code}"${other === language ? ' aria-current="true"' : ''}>${other.name}</a></li>`).join(''),
     main,
   };
   const html = fill(read('pages', 'frame.html'))
     .replace(/\{\{(\w+)\}\}/g, (_, name) => values[name])
     // The pages link to one another as in English; here they stay in their language.
-    .replace(/(<a (?:class="[\w ]+" )?href=")(\/(?:start|programmers)?(?:#[\w-]+)?)(")(?! hreflang)/g, (_, before, path, after) => `${before}${address(language, path)}${after}`);
+    .replace(/(<a (?:class="[\w ]+" )?href=")(\/(?:start|programmers|privacy)?(?:#[\w-]+)?)(")(?! hreflang)/g, (_, before, path, after) => `${before}${address(language, path)}${after}`);
   return { html, main, title, description, url };
 }
 
@@ -139,8 +145,8 @@ function facts(page, language, { title, description, url, main, say }) {
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say('Start here'), item: url }] },
       { '@type': 'HowTo', name: title, description, inLanguage: language.code, step: steps.map(([, name, text], index) => ({ '@type': 'HowToStep', position: index + 1, name: plain(name), text: plain(text.replace(/<button[\s\S]*?<\/button>/g, ' ')) })) }];
   }
-  if (page.source === 'programmers') {
-    return [site, web, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say('For people who program'), item: url }] }];
+  if (page.source === 'programmers' || page.source === 'privacy') {
+    return [site, web, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Uttermade', item: `${SITE}${address(language, '/')}` }, { '@type': 'ListItem', position: 2, name: say(page.source === 'privacy' ? 'Privacy' : 'For people who program'), item: url }] }];
   }
   const questions = [...main.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><div>([\s\S]*?)<\/div><\/details>/g)];
   return [site, web,
@@ -173,7 +179,7 @@ export function build(out = join(here, 'dist')) {
       const made = render(page, language, words);
       write(address(language, `/${page.file}.html`), made.html);
       if (page.path === null) continue;
-      const text = `# ${made.title}\n\n> ${made.description}\n\n${toMarkdown(made.main, (path) => (path.startsWith('/') ? `${SITE}${/^\/(start|programmers)?(#|$)/.test(path) ? address(language, path) : path}` : path))}\n`;
+      const text = `# ${made.title}\n\n> ${made.description}\n\n${toMarkdown(made.main, (path) => (path.startsWith('/') ? `${SITE}${/^\/(start|programmers|privacy)?(#|$)/.test(path) ? address(language, path) : path}` : path))}\n`;
       write(address(language, `/${page.file}.md`), text);
       if (language.dir === '') english[page.source] = { ...made, text };
       addresses.push(`<url><loc>${made.url}</loc>${LANGUAGES.map((other) => `<xhtml:link rel="alternate" hreflang="${other.code}" href="${SITE}${address(other, page.path)}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${page.path}"/></url>`);
@@ -206,6 +212,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 - [What it is](${SITE}/index.md): ${english.home.description}
 - [Start here](${SITE}/start.md): ${english.start.description}
 - [For people who program](${SITE}/programmers.md): ${english.programmers.description}
+- [Privacy](${SITE}/privacy.md): ${english.privacy.description}
 - [Everything in one file](${SITE}/llms-full.txt): all the pages, and why Uttermade is made this way.
 
 ## Source
@@ -222,7 +229,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 - The same pages in other languages: ${LANGUAGES.slice(1).map(({ name, dir }) => `[${name}](${SITE}/${dir}/index.md)`).join(', ')}.
 `);
   const rationale = readFileSync(join(here, '../docs/rationale.md'), 'utf8').replace(/\]\((?!https?:|#)([^)]+)\)/g, (_, path) => `](${new URL(path, `${REPOSITORY}/blob/main/docs/`).href})`);
-  write('llms-full.txt', [about, `${english.home.text}\nSource: ${SITE}/\n`, `${english.start.text}\nSource: ${SITE}/start\n`, `${english.programmers.text}\nSource: ${SITE}/programmers\n`, `${rationale}\nSource: ${REPOSITORY}/blob/main/docs/rationale.md\n`].join('\n---\n\n'));
+  write('llms-full.txt', [about, `${english.home.text}\nSource: ${SITE}/\n`, `${english.start.text}\nSource: ${SITE}/start\n`, `${english.programmers.text}\nSource: ${SITE}/programmers\n`, `${english.privacy.text}\nSource: ${SITE}/privacy\n`, `${rationale}\nSource: ${REPOSITORY}/blob/main/docs/rationale.md\n`].join('\n---\n\n'));
   return { out, pages: addresses.length };
 }
 

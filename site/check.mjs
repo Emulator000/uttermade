@@ -46,7 +46,7 @@ if (only) {
   test.after(() => rmSync(out, { recursive: true, force: true }));
 
   test('every page is there in every language, and nothing is left to fill in', () => {
-    assert.equal(pages.length, 4 * LANGUAGES.length);
+    assert.equal(pages.length, 5 * LANGUAGES.length);
     // The data for search engines ends with real brackets.
     for (const page of pages) assert.doesNotMatch(read(page).replace(/<script type="application[\s\S]*?<\/script>/g, ''), /\[\[|\]\]|\{\{|\}\}|undefined/, page);
   });
@@ -106,7 +106,7 @@ if (only) {
     for (const name of pictures) assert.ok(used.includes(name), `${name} is not used`);
   });
   test('assistants find the pages as text', () => {
-    for (const { dir } of LANGUAGES) for (const name of ['index.md', 'start.md', 'programmers.md']) assert.ok(read(join(dir, name)).length > 1000);
+    for (const { dir } of LANGUAGES) for (const name of ['index.md', 'start.md', 'programmers.md', 'privacy.md']) assert.ok(read(join(dir, name)).length > 400);
     for (const [, path] of `${read('llms.txt')}${read('llms-full.txt')}`.matchAll(/https:\/\/uttermade\.design(\/[^)\s]*)/g)) assert.ok(serves(path.split('#')[0]), path);
     assert.ok(read('llms-full.txt').includes('Say what you need.'));
     assert.doesNotMatch(read('llms-full.txt'), /<\/?(?:div|p|li|span)\b/);

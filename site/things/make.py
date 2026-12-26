@@ -12,7 +12,7 @@ PICTURES = {
     'table': (3200, (1280, 1920, 2560, 3200)), 'table-tall': (1300, (780, 1300)), 'wish-wide': (3200, (1280, 1920, 2560, 3200)), 'wish-tall': (1300, (780, 1300)),
     **{f'tile-{thing}': (288, (288,)) for thing in ('tin', 'key', 'bell', 'fork', 'lighthouse')},
     'workshop': (1680, (840, 1680)), 'marbles': (1680, (840, 1680)), 'court': (1100, (550, 1100)), 'kitchen': (1400, (700, 1400)), 'dusk': (1680, (840, 1680)),
-    'buttons': (2560, (1280, 2560)), 'desk': (2560, (1280, 2560)), 'blocks': (2560, (1280, 2560)), 'blocks-rtl': (2560, (1280, 2560)), 'jigsaw': (2560, (1280, 2560)), 'keys': (2560, (1280, 2560)),
+    'buttons': (2560, (1280, 2560)), 'desk': (2560, (1280, 2560)), 'blocks': (2560, (1280, 2560)), 'blocks-rtl': (2560, (1280, 2560)), 'jigsaw': (2560, (1280, 2560)), 'keys': (2560, (1280, 2560)), 'padlock': (2560, (1280, 2560)),
 }
 blender = shlex.split(os.environ.get('BLENDER', 'blender'))
 for scene in sys.argv[1:] or PICTURES:

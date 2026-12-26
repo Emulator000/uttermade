@@ -28,7 +28,7 @@ It needs Pillow and NumPy, and Blender as `blender` or as the command in `BLENDE
 | `workshop`, `court`, `kitchen`, `dusk`, `marbles` | “What would you ask for?” |
 | `buttons`, `desk` | “It asks before anything big”, “What you need” |
 | `wish-wide`, `wish-tall` | The empty speech bubble at the end |
-| `blocks` (and `blocks-rtl`, for Arabic), `keys`, `jigsaw` | “Start here”, “For people who program”, the page for wrong addresses |
+| `blocks` (and `blocks-rtl`, for Arabic), `keys`, `padlock`, `jigsaw` | “Start here”, “For people who program”, “Privacy”, the page for wrong addresses |
 
 **A new picture** shows other things, in another colour, from another side.
 If it could be swapped with one that is already there, it is not needed.

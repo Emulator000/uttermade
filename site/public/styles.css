@@ -245,7 +245,7 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 .blue dl { margin-top: 1.9rem; } .blue dl div { padding: 1rem 0 1.1rem; border-top: 1.5px solid rgb(20 24 28 / .28); display: grid; grid-template-columns: minmax(0, 10.6rem) minmax(0, 1fr); gap: .3rem 1.2rem; max-width: min(36rem, 40cqw); }
 .blue dt { font-weight: 600; font-size: 1.12rem; line-height: 1.4; } .blue .do { margin-top: 1.4rem; } .blue .go { font-size: 1.15rem; }
 
-#questions, #commands, #inside, #install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.8rem clamp(2rem, 6cqw, 6rem); align-items: start; }
+.pair, #questions, #commands, #inside, #install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.8rem clamp(2rem, 6cqw, 6rem); align-items: start; }
 .answers details { border-top: 1.5px solid var(--rule); }
 .answers details:last-child { border-bottom: 1.5px solid var(--rule); }
 .answers summary { list-style: none; cursor: pointer; padding-block: 1.25rem; padding-inline: 0 2.8rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -.016em; line-height: 1.28; position: relative; }
@@ -272,6 +272,7 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 .opening .intro { margin-top: 1.2rem; max-width: 28em; }
 .blocks { background: #1c46b8; color: #fff; }
 .keys { background: #262b33; color: #fff; }
+.padlock { background: #6fcaa0; }
 .jigsaw { background: #f4b32f; }
 .guide { list-style: none; counter-reset: step; padding: clamp(1.5rem, 4cqw, 3.5rem) var(--side) 0; }
 .guide > li { counter-increment: step; display: grid; grid-template-columns: 4.4rem minmax(0, 5fr) minmax(0, 8fr); gap: .8rem clamp(1rem, 2.4cqw, 2.4rem); padding: 2.6rem 0 2.8rem; border-top: 1.5px solid var(--rule); }
@@ -289,8 +290,8 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 main:not(:has(.wish, .jigsaw)) + .foot { margin-top: var(--gap); }
 
 /* ---- For people who program ---- */
-.programmers .block { --gap: clamp(3.6rem, 6.5cqw, 6.5rem); }
-.programmers h2 { font-size: clamp(1.8rem, 1.3rem + 1.7cqw, 2.8rem); }
+:is(.programmers, .privacy) .block { --gap: clamp(3.6rem, 6.5cqw, 6.5rem); }
+:is(.programmers, .privacy) h2 { font-size: clamp(1.8rem, 1.3rem + 1.7cqw, 2.8rem); }
 .text { max-width: 46rem; font-size: 1.12rem; } .text > * + * { margin-top: 1rem; } .text .line { margin-top: .5rem; } .text .line + p { margin-top: 1.6rem; }
 .folder { margin-top: 2.2rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); background: var(--mist); border-radius: 22px; overflow: clip; }
 .folder fieldset { padding: .7rem; display: grid; align-content: start; gap: .15rem; }
@@ -355,7 +356,7 @@ tbody th, tbody td { padding-block: 1.1rem; padding-inline: 0 1.5rem; border-top
   .story li, .story li:nth-child(-n + 2) { grid-column: span 3; } .story li:nth-child(1) { grid-column: 1 / -1; }
   .field { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; } .field > img { position: static; order: 1; width: calc(100% + 2 * var(--side)); max-width: none; height: auto; margin-inline: calc(-1 * var(--side)); aspect-ratio: 1.3; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
   .alone { grid-column: auto; } .blue dl div { max-width: 36rem; }
-  #questions, #commands, #inside, #install { grid-template-columns: minmax(0, 1fr); }
+  .pair, #questions, #commands, #inside, #install { grid-template-columns: minmax(0, 1fr); }
   .guide > li { grid-template-columns: 4.4rem minmax(0, 1fr); } .guide > li > div { grid-column: 2; }
   .tips { grid-template-columns: minmax(0, 1fr); }
   .foot { grid-template-columns: minmax(0, 1fr); } .foot nav { grid-area: auto; justify-content: start; }
@@ -414,5 +415,5 @@ tbody th, tbody td { padding-block: 1.1rem; padding-inline: 0 1.5rem; border-top
 [dir='rtl'] .line code { unicode-bidi: plaintext; }
 [dir='rtl'] .folder label code { direction: ltr; text-align: right; }
 @media (min-width: 77.91rem) { [dir='rtl'] .table .ground { scale: -1 1; } [dir='rtl'] .things span::after { clip-path: polygon(0 0, 100% 0, 88% 100%); } [dir='rtl'] .things .fork span::after { clip-path: polygon(0 100%, 100% 100%, 88% 0); } [dir='rtl'] .pitch { top: 11%; } [dir='rtl'] .pitch h1 { font-size: 4.9cqw; line-height: 1.12; } }
-[dir='rtl'] :is(.field > img, .keys .ground img, .jigsaw .ground img) { scale: -1 1; } [dir='rtl'] .blocks .ground img { object-position: 0 50%; }
+[dir='rtl'] :is(.field > img, .keys .ground img, .padlock .ground img, .jigsaw .ground img) { scale: -1 1; } [dir='rtl'] .blocks .ground img { object-position: 0 50%; }
 @media (min-width: 43.71rem) and (max-width: 77.9rem) { [dir='rtl'] .table .ground { -webkit-mask-image: linear-gradient(270deg, transparent, #000 9%), linear-gradient(transparent, #000 6%); mask-image: linear-gradient(270deg, transparent, #000 9%), linear-gradient(transparent, #000 6%); } }

@@ -368,6 +368,13 @@ def scene_blocks(way=1):
     for n, colour, x, y, z, turn in (('1', '#ffbf26', -3.3, -1.7, 1.05, 12), ('2', '#ff9db1', -.9, -.3, 1.05, -9), ('3', '#8fcdf5', 1.5, .7, 1.05, 7), ('4', '#c9b6ff', 3.85, 2.1, 1.05, -13)): put(block(n, colour), (x * way, y, z), (0, 0, turn * way))
 def scene_blocks_rtl(): scene_blocks(-1)
 
+def scene_padlock():
+    table('#6fcaa0', .85); lamp((13, 10, 12), 2.6, 4600, '#fff3e2'); lamp((-6, -8, 14), 14, 560, '#e8f0ff'); air('#ffffff', .42); eye(2.3, 19, 40, (-4.3, .05, .5), 12)
+    body = slab(rounded(3.6, 3.1, .5), -.62, .62, mat('#e6b658', .3, 1, (160, .05, .008)), .16); face = moved(slab(rounded(2.9, 2.4, .3), 0, .03, mat('#d9a648', .36, 1, (160, .05, .008)), .012), (0, 0, .62))
+    hole = [moved(lathe([(0, .02), (.27, .02), (.31, .05), (.33, .05), (.33, 0)], steel, 64), (0, .12, .645)), moved(lathe([(0, .012), (.17, .012)], ink, 48), (0, .16, .655)), moved(box(.13, .42, .012, ink, .004), (0, -.08, .662))]
+    bow = [(-1.12, 1.3, 0), (-1.12, 2.35, 0)] + [(1.12 * math.cos(rad(a)), 2.35 + 1.12 * math.sin(rad(a)), 0) for a in range(172, 7, -8)] + [(1.12, 2.35, 0), (1.12, 1.3, 0)]
+    put([body, face, curve(bow, .25, steel)] + hole, (.1, -1.0, .64), (0, 0, 14)); put(key(TOMATO), (3.55, .5, .15), (0, 0, -18), .74)
+
 def scene_jigsaw():
     table('#ffbf26', .8); lamp((-17, 13, 17), 4.5, 9000, '#fff3e2'); lamp((9, -6, 14), 14, 600, '#e8f0ff'); air('#ffffff', .42); eye(2.3, 25.5, 30, (-5.9, 1.5, 0), -12)
     tones = [paint(c, .45) for c in ('#2a5be0', '#3f6fee', '#1f4cc6')]
