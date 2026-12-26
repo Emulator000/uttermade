@@ -270,6 +270,7 @@
  "It collects nothing and sends nothing to us. The same is true of its plugin for Claude. What you write to your AI goes to the company that makes it, under that company’s own terms.": "Não coleta nada e não envia nada para nós. O mesmo vale para o plugin dele para o Claude. O que você escreve para a sua IA chega à empresa que a faz, conforme os termos dessa empresa.",
  "If you write to us": "Se você escrever para nós",
  "Questions go to <a href=\"https://github.com/Emulator000/uttermade/issues\">our page on GitHub</a>. What you write there is public, and GitHub’s own rules apply.": "As perguntas vão para a <a href=\"https://github.com/Emulator000/uttermade/issues\">nossa página no GitHub</a>. O que você escreve lá é público, e valem as regras do GitHub.",
+ "For anything private, write to <a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>. Your message reaches our mailbox through Cloudflare and Google, and we use it only to answer you.": "Para assuntos privados, escreva para <a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>. Sua mensagem chega à nossa caixa de entrada passando pela Cloudflare e pelo Google, e só a usamos para responder a você.",
  "Who is behind it": "Quem está por trás",
  "Last changed: {date}": "Última alteração: {date}",
  "This page is not here. Uttermade": "Página não encontrada. Uttermade",

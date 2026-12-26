@@ -270,6 +270,7 @@
  "It collects nothing and sends nothing to us. The same is true of its plugin for Claude. What you write to your AI goes to the company that makes it, under that company’s own terms.": "لا يجمع شيئًا ولا يرسل إلينا شيئًا. وينطبق ذلك أيضًا على إضافته الخاصة بـ Claude. ما تكتبه للذكاء الاصطناعي يصل إلى الشركة التي تقدمه، وفق شروطها الخاصة.",
  "If you write to us": "عند الكتابة إلينا",
  "Questions go to <a href=\"https://github.com/Emulator000/uttermade/issues\">our page on GitHub</a>. What you write there is public, and GitHub’s own rules apply.": "مكان الأسئلة هو <a href=\"https://github.com/Emulator000/uttermade/issues\">صفحتنا على GitHub</a>. ما يُكتب هناك عام، وتسري عليه قواعد GitHub.",
+ "For anything private, write to <a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>. Your message reaches our mailbox through Cloudflare and Google, and we use it only to answer you.": "للأمور الخاصة، يمكن الكتابة إلى <a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>. تصل رسالتك إلى بريدنا عبر Cloudflare وGoogle، ولا نستخدمها إلا للرد عليك.",
  "Who is behind it": "من يقف وراءه",
  "Last changed: {date}": "آخر تعديل: {date}",
  "This page is not here. Uttermade": "هذه الصفحة غير موجودة. Uttermade",

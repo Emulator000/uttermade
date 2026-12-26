@@ -270,6 +270,7 @@
  "It collects nothing and sends nothing to us. The same is true of its plugin for Claude. What you write to your AI goes to the company that makes it, under that company’s own terms.": "何も収集せず、私たちに何も送信しません。Claude用のプラグインも同じです。あなたがAIに書いた内容は、そのAIを提供する会社に届き、その会社の規約が適用されます。",
  "If you write to us": "ご連絡いただく場合",
  "Questions go to <a href=\"https://github.com/Emulator000/uttermade/issues\">our page on GitHub</a>. What you write there is public, and GitHub’s own rules apply.": "ご質問は<a href=\"https://github.com/Emulator000/uttermade/issues\">GitHubのページ</a>へお願いします。そこに書いた内容は公開され、GitHubの規則が適用されます。",
+ "For anything private, write to <a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>. Your message reaches our mailbox through Cloudflare and Google, and we use it only to answer you.": "公開したくない内容は<a href=\"mailto:privacy@uttermade.design\">privacy@uttermade.design</a>へお送りください。メールはCloudflareとGoogleを経由して私たちの受信箱に届き、お返事のためだけに使います。",
  "Who is behind it": "作っている人",
  "Last changed: {date}": "最終更新：{date}",
  "This page is not here. Uttermade": "ページが見つかりません · Uttermade",
