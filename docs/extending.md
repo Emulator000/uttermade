@@ -99,8 +99,11 @@ leads to the page where the complete Uttermade is added. `scripts/check-director
 knows the refused words, and runs with every self-check.
 
 It has a version of its own, in its `plugin.json`. Every new version is read
-again by the directory, so change it only when its text changes. The folder and
-the repository of a listing cannot be changed later.
+again by the directory, and an update has a stricter rule than a first version:
+while the plugin has links, any change of its text is refused, also a harmless
+one. Then only an appeal or a plugin without links gets through. The links lead
+people to the complete Uttermade, so leave its text alone unless it is worth
+that. The folder and the repository of a listing cannot be changed later.
 
 ## How a project upgrades
 

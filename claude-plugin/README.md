@@ -3,9 +3,6 @@
 Say what you need, and Claude helps you turn it into a real app, a tool for your work, or a game. It is made for people
 who have never programmed.
 
-This is the short starter: it helps you find out what you want. The complete version, which sets up your project and
-builds it with you, is free on [the Uttermade website](https://uttermade.design/start).
-
 Claude is quick to build, and often builds before it has understood. With this plugin it listens first: it asks about a
 real day or a real moment, one plain question at a time, writes your idea down in your own words, and cuts it to a small
 first version that you can try.

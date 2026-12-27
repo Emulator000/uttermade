@@ -3,6 +3,14 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
+## Unreleased
+
+### Claude Directory
+
+- The small plugin stays at 1.0.0, with its first text. The directory did not
+  accept the new sentence of 1.0.1: it refuses by itself every change of text in
+  a plugin that has links.
+
 ## 0.4.0 — 2026-12-27
 
 ### Games
