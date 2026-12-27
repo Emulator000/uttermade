@@ -40,7 +40,9 @@ published"), not mechanics.
    they cannot be explained, commit them on a branch named
    `rescue/<YYYY-MM-DD>`, push it, and mention it in the status file.
 5. With a code host, list the open pull requests (`gh pr list`, `glab mr
-   list`) and resume the ones waiting for the agent.
+   list`) and resume the project's own that wait for the agent. One from
+   somebody the project does not know is a proposal: read it, do not run it,
+   and tell the Product Owner that it is there.
 
 ## Saving and publishing
 
@@ -152,7 +154,7 @@ remind the Product Owner, once, that it needs a backup.
 | Detached HEAD | Create a branch at HEAD if it holds new commits; otherwise switch back to `main`. |
 | A work branch diverged from its remote copy | After its own rebase: push with `--force-with-lease`. If someone else pushed to it: rebase onto the remote branch first. |
 | Authentication fails on push | Run `sh scripts/doctor.sh`. Guide the Product Owner through the code host's browser login if needed (with GitHub, `gh auth login`, then `gh auth setup-git`). If it still fails, use the other way to connect (SSH instead of HTTPS, or the reverse), following the code host's current documentation. Meanwhile keep committing: the work is safe on this computer. |
-| A secret was committed | Stop. If it was not pushed, remove it from the commit. If it was pushed, consider it known to others: make it useless first, by replacing it where it was issued (guide the Product Owner when that needs their account). Then remove it from the files, check that the product works with the new one, and look for signs that the old one was used. The history stays as it is: the old value opens nothing. |
+| A secret was committed | Stop. If it was not pushed, remove it from the commit. If it was pushed, consider it known to others: make it useless first, by replacing it where it was issued (guide the Product Owner when that needs their account). Then remove it from the files without showing its value in the conversation or in a log (search for the name of the setting, not for the value, with `git grep -l`, which prints only the names of the files), check that the product works with the new one, and look for signs that the old one was used. The history stays as it is: the old value opens nothing. |
 | Real personal data was committed | Stop. If it was not pushed, remove it from the commit. If it was pushed, make a full copy of the repository, explain what happened to the Product Owner and ask for their yes, because it cannot be undone. Then rewrite the history without it, following the code host's current instructions for removing sensitive data, including the copies it keeps. |
 | The repository is in a state you cannot explain | Copy the whole folder somewhere safe first. Clone again from the code host next to it, compare the two, bring over what is missing, and continue from the healthy one. Without a code host, rebuild from `git reflog` in the copy. |
 | Work seems lost | `git reflog` first, before any other command. |

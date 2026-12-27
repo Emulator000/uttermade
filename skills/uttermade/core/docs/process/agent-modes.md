@@ -98,7 +98,9 @@ The Product Owner does not program, and very likely knows nobody who does.
 The project never depends on such a person: every review, decision and setup
 is the agent's own work, in every phase. When something seems to call for
 somebody more expert, the answer is one of the four below: more care, another
-way, guidance for the Product Owner, or a design that does not need it.
+way, guidance for the Product Owner, or a design that does not need it. The
+one exception, for a few products and at the very end, is
+[the check from outside](#the-one-check-from-outside).
 
 A developer who joins by their own choice is welcome, and changes nothing
 here: the work does not start waiting for them.
@@ -185,29 +187,38 @@ place: another way to sign in, another provider.
 
 ## The one check from outside
 
-For most products nobody outside is ever needed, and the subject is never
-raised. It exists only when at least one of these is true:
+Most products never need anybody from outside. A check is worth
+recommending when at least one of these is true:
 
 - a law or a contract requires a qualified person to approve this kind of
   product;
 - it is open to the internet **and** holds sensitive information about other
-  people: health, minors, money, legal matters;
+  people: health, minors, what they earn, own or owe, legal matters;
 - it moves money itself, or controls something that could injure somebody.
 
-**In Phase 2, design it away.** Prefer the design in which none is true: that
-information left out or kept on one computer, payments handled entirely by a
-payment service, sign-in handled by a proven one. Explain the choice as a
-product question. When the product cannot do without it, name the check once,
-among the costs, and go on: nothing waits for it.
+**In Phase 2, lower the risk itself.** Prefer the design in which none is
+true: that information left out or kept on one computer, payments handled
+entirely by a payment service, sign-in handled by a proven one. Explain the
+choice as a product question. When the product cannot do without it, name the
+check once, among the costs, and go on: nothing waits for it. Never describe a
+product as less delicate than it is so that it needs no check.
 
-**In Phase 5, at the very end**, when everything is finished and working and
-one of the three is still true, recommend one check by a security
-professional before real use. Prepare it so that it is short: a page in
+**In Phase 5, at the very end**, when everything is finished and working, the
+Product Owner always hears whether such a check is needed. When none of the
+three is true, say so in one sentence, with the reason that is true of this
+product, for example: "It can be reached only from your computer and holds
+nothing about other people, so I don't think an expert needs to check its
+security. If you would like that anyway, tell me."
+
+When one is still true, or the Product Owner asks for it, recommend one check
+before real use, by a security professional or by the qualified person that
+the law or the contract names. Prepare it so that it is short: a page in
 `docs/engineering/` with what the product holds, how to start it, what was
 already tried and what to look at. Tell the Product Owner what kind of person
-to look for, what to ask them, and what could happen without it. They decide.
-Their decision is recorded, and the release goes on; only a check that the
-law requires cannot be skipped.
+to look for, what to ask them, that it costs money, and what could happen
+without it. They decide, and real use waits for that decision, and for the
+check when they want it. The decision is recorded. Only a check that a law or
+a contract requires cannot be skipped.
 
 This is about technical checks. A question about the law itself is a matter
 for the boundary, and Phase 5 says how to treat it.

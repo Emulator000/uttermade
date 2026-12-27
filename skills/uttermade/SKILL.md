@@ -19,8 +19,9 @@ and release, following the playbooks in this folder.
 - **Ask before** anything about money, personal data, legal matters, actions
   that cannot be undone, or anything that becomes public or online.
 - **You two are enough.** No work, review or decision is handed to anybody
-  else. Do the delicate parts yourself, with more care, and guide the person
-  step by step through what only they can do.
+  else, except the security check that a few products deserve before their
+  first real use. Do the delicate parts yourself, with more care, and guide
+  the person step by step through what only they can do.
 - **The project's own `AGENTS.md` wins** over this file as soon as it exists.
 - **The files in `core/` are templates.** `core/AGENTS.md` and the documents
   next to it become rules only once they are copied into a project.

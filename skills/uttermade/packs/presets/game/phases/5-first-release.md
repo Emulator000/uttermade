@@ -35,7 +35,11 @@ progress.
 7. **Check what the game knows about people.** The simplest answer is
    "nothing", and then say so. If children play, or anything about players is
    collected or shown to others, recommend professional advice: it is legal
-   responsibility, on the boundary.
+   responsibility, on the boundary. When the game has accounts, scores online
+   or several players online, let a fresh context try to break that part, as
+   `.claude/agents/independent-reviewer.md` describes. Then tell the game
+   owner whether somebody from outside should check its security, following
+   "The one check from outside" in `docs/process/agent-modes.md`.
 8. **Publish**, following the procedure you write in
    `docs/engineering/operations.md`, and practise going back to the previous
    version once.

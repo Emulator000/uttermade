@@ -32,7 +32,7 @@ Labels used, created once with `gh label create`: `feature`, `bug`,
 
 | State | Issues only | With a Project |
 |-------|-------------|----------------|
-| Planned | Open issue, no `in progress` label | Status `Todo` |
+| Planned | Open issue that the Product Owner agreed to, no `in progress` label | Status `Todo` |
 | In progress | Label `in progress` | Status `In Progress` |
 | In review | A linked pull request is open | Status `In Review` (add the option if the board lacks it) |
 | Done | Issue closed by the merged pull request | Status `Done` |

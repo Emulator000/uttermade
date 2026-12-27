@@ -37,8 +37,8 @@ feature is built on a foundation that is already tested.
    are in the preset's `operations.md`. The Product Owner decides with your
    recommendation, and each answer goes in a decision record; how it is set up
    is [delicate work](../process/agent-modes.md#delicate-work), and yours.
-   Among the possible designs, prefer the one that never needs
-   [a check from outside](../process/agent-modes.md#the-one-check-from-outside).
+   Among the possible designs, prefer the one that puts the least at risk
+   (see [The one check from outside](../process/agent-modes.md#the-one-check-from-outside)).
    The skeleton still runs only on this computer: sign-in, when the product
    needs it, is a feature of Phase 4, and the product is opened to other
    devices in Phase 5.

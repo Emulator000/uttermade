@@ -54,7 +54,9 @@ and every new version follows the update procedure set up here.
    `.claude/agents/independent-reviewer.md` describes, and fix what it finds.
    Only then look at the three conditions in
    [The one check from outside](../process/agent-modes.md#the-one-check-from-outside).
-   When none is true, which is the usual case, go on and do not mention it.
+   When none is true, which is the usual case, say so in one sentence with
+   the reason, and go on. When one is true, recommend the check as described
+   there: nobody uses the product for real before the Product Owner decides.
 9. **Go live.** The Product Owner starts using the product for real. In the
    first days, check with them often and fix problems first.
 
