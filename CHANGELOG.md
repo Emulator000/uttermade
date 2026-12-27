@@ -3,6 +3,13 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
+## Unreleased
+
+### Claude Directory
+
+- The small plugin (1.0.1) says that it is the short starter, and where the
+  complete version is. Its version is counted apart from this one.
+
 ## 0.3.1 — 2026-12-27
 
 ### Safety

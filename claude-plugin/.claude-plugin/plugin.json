@@ -1,8 +1,8 @@
 {
   "name": "uttermade",
   "displayName": "Uttermade",
-  "version": "1.0.0",
-  "description": "For people who have never programmed: say what you need, and Claude helps you turn it into a real app, a work tool or a game. It listens first, asks one plain question at a time, and starts with a small version you can try.",
+  "version": "1.0.1",
+  "description": "For people who have never programmed: say what you need, and Claude helps you turn it into a real app, a work tool or a game. It listens first, asks one plain question at a time, and starts with a small version you can try. This is the short starter: the complete version is free on the Uttermade website.",
   "author": { "name": "Emulator000", "url": "https://github.com/Emulator000" },
   "homepage": "https://uttermade.design",
   "repository": "https://github.com/Emulator000/uttermade",
