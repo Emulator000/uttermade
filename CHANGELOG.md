@@ -3,7 +3,7 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
-## Unreleased
+## 0.4.0 — 2026-12-27
 
 ### Games
 
@@ -13,6 +13,17 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
   recommends Blender, which is free, and waits for your yes. You can also bring
   models of your own.
 - A model is a small script kept with the game, so it can be changed by talking.
+- Menus, buttons and scores are now drawn by the game's engine, as part of its
+  picture, and no longer as pieces of a web page over it. They work with keys, a
+  mouse, a finger and a gamepad, and in every language.
+
+### Updating
+
+- Ask "Is there a newer Uttermade?" and the agent now really looks on GitHub,
+  updates Uttermade in the way it was installed, and then your project. Before,
+  it only compared the project with the copy on your computer.
+- About once a month it offers to look. It never does so without your yes.
+- How to update is written in the README and on the website.
 
 ### Claude Directory
 
