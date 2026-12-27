@@ -7,10 +7,10 @@ menus, the pause, the settings, the score, the end.
 ## The rule
 
 **No page elements over the game.** No HTML and no CSS for menus, buttons,
-scores, messages or windows. The engine draws them with the same letters,
-colours and light as the rest, so they belong to the world, look the same in a
-browser and in a program, are in every picture and recording, and work with
-keys, a mouse, a finger and a gamepad.
+scores, messages or windows. The engine draws them with the same letters and
+colours as the rest, so they belong to the world, look the same in a browser
+and in a program, are in every picture and recording, and work with keys, a
+mouse, a finger and a gamepad.
 
 The page keeps only what the engine cannot do:
 
@@ -21,10 +21,9 @@ The page keeps only what the engine cannot do:
 - a hidden field while the player types a name on a phone, because it opens the
   keyboard. What is typed is drawn by the engine.
 
-For a game made of files, look the names up in the manual of the installed
-engine: "Menus and screens" and "Screens of its own". What draws a program's
-interface, `@driftengine/ui2d/interface`, is described in the README and the
-types of `@driftengine/ui2d`: the manual shows an older way.
+Look the names up in the manual of the installed engine: "Menus and screens"
+and "Screens of its own" for a game made of files, and "Round corners and real
+letters", in the chapter "Interfaces", for a program.
 
 ## A game made of files
 
@@ -39,13 +38,16 @@ made of page elements, so replace it:
 | The first screen | `immediate: true` in `GamePlayer.create`, and a rule that shows the screen `start` when the scene starts |
 | The end | A rule that shows the screen `ended`, in the place of the steps `win` and `lose`. The playthroughs then look at the variable that rule waits for. |
 
+When a screen comes up, the first press of Enter only shows which button is
+chosen, and the next one presses it. A script that plays the game presses twice.
+
 A screen that asks for more than files can say is made one level deeper, in the
 game's own code, and still with the engine.
 
 ## A game that is a program
 
-Add `@driftengine/ui2d` to its packages. All the screens are one tree, and one
-pass draws it, once a frame: `src/view/interface.ts`.
+Add `@driftengine/ui2d` to its packages: it and `@driftengine/core` at 4.29.2 or
+newer. All the screens are one tree, in `src/view/interface.ts`.
 
 ```ts
 import { srgbColor } from '@driftengine/core';
@@ -75,7 +77,7 @@ import {
   drawUiText,
 } from '@driftengine/ui2d/interface';
 
-/** Red, green, blue and how solid it is, from 0 to 1. Without the fourth number nothing is seen, and nothing complains. */
+/** Red, green, blue and how solid it is, from 0 to 1. */
 export type Paint = readonly [red: number, green: number, blue: number, solid: number];
 
 /** A colour as the eye picked it, in six figures: `paint('d2382c')`. */
@@ -120,9 +122,8 @@ interface Drawn {
 /**
  * The menus, the words and the numbers of the game, drawn by the engine in the picture of the game.
  *
- * All screens are in one tree, drawn once a frame: a pass is drawn only once a frame, and the pointer followed only once.
- * What always shows, such as the score, is a screen that is not hidden. A menu is opened with `open`, and then the keys
- * and the pointer are its alone.
+ * All screens are in one tree, so one pointer serves them all. What always shows, such as the score, is a screen that is
+ * not hidden. A menu is opened with `open`, and then the keys and the pointer are its alone.
  */
 export function createInterface(renderer: RendererApi, canvas: HTMLCanvasElement, family: string) {
   const atlas = new GlyphAtlas(createPagePainter() ?? createPixelPainter());
@@ -319,7 +320,7 @@ export function createInterface(renderer: RendererApi, canvas: HTMLCanvasElement
       else return routeUiKey(input, front, key, shift);
       return null;
     },
-    /** Once a frame, last of all that is drawn. Answers the button that was pressed. */
+    /** Once a frame, after `renderer.endFrame()`. Answers the button that was pressed. */
     draw(): UiNode | null {
       measure(everything);
       layoutUiTree(everything, 0, 0, renderer.cssWidth, renderer.cssHeight);
@@ -371,7 +372,9 @@ for (const [name, text] of [
 
 `ui.open(pause)` opens a menu and `ui.open(null)` closes it. While one is open,
 give it each key with `ui.key(event.key)`. Set `points.text` when the number
-changes, and call `ui.draw()` last in the frame, before `renderer.endFrame()`.
+changes, and call `ui.draw()` once a frame, **after** `renderer.endFrame()`: there
+the colours are the ones that were picked. Before it, the glow and the light of
+the scene fall on the menus too, and a pale one becomes white and unreadable.
 Both `key` and `draw` answer the button that was pressed, by its `name`.
 
 - **A gamepad** sends no keys: read `input.pad(0)` once a frame, and give the
@@ -387,8 +390,6 @@ Both `key` and `draw` answer the button that was pressed, by its `name`.
   joined and from right to left where the language wants it. For letters of your
   own, load the font file with `FontFace` before the first screen, and list it
   in `docs/design/assets.md`.
-- **Colours have four numbers**, and the fourth says how solid they are. Without
-  it nothing is seen and nothing complains.
 - **Sizes** are in pixels of the page. `fits` makes a title smaller on a small
   screen; try every other row on a phone 320 pixels wide.
 - What is in a piece goes down in a column, unless it says `direction: 'row'`.

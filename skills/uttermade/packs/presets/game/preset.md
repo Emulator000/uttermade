@@ -108,7 +108,7 @@ smallest version that is already fun, and the rest grows from there.
 
 Notes as of December 2026, to be checked again at scaffold time:
 
-- The guide about the interface was tried with DriftEngine 4.29.1, in a game
+- The guide about the interface was tried with DriftEngine 4.29.2, in a game
   made of files and in a program.
 - The guide about 3D models was tried with DriftEngine 4.29.1 and Blender 5.2
   on Linux. Blender's scripts change between major versions: when a call is

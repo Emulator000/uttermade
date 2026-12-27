@@ -5,6 +5,14 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
 ## Unreleased
 
+### Games
+
+- Menus and scores keep their colours in a scene that glows. The guide drew them
+  under the light effects of the scene, where a pale menu became white and could
+  not be read.
+- The guide about the interface follows DriftEngine 4.29.2, which corrected what
+  the guide had to work around.
+
 ### Claude Directory
 
 - The small plugin stays at 1.0.0, with its first text. The directory did not
