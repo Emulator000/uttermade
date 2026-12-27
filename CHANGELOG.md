@@ -3,13 +3,14 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
-## Unreleased
+## 0.4.1 — 2026-12-28
 
 ### Games
 
 - Menus and scores keep their colours in a scene that glows. The guide drew them
   under the light effects of the scene, where a pale menu became white and could
-  not be read.
+  not be read. In a game that already has menus made with 0.4.0, draw them after
+  the end of the frame, as the guide now says.
 - The guide about the interface follows DriftEngine 4.29.2, which corrected what
   the guide had to work around.
 
