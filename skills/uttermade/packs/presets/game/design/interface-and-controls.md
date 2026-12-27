@@ -43,8 +43,9 @@
 | Problem | If the game cannot start, say it in plain words, with what to try. |
 | Credits | People, licences, the engine. |
 
-These screens belong to the world of the game. They are not a web form over
-it.
+These screens belong to the world of the game. The engine draws them, as
+`docs/engineering/interface.md` describes. They are not a web form over it, and
+no page element lies over the game.
 
 ## For everybody
 
@@ -62,8 +63,7 @@ why:
 - **Comfort**: shaking, flashing, blur and fast camera movement can be turned
   off, and are reduced when the device asks for less movement.
 - **Menus** work with the keyboard and with a gamepad, with a clear mark on
-  what is selected. Where the interface is made of page elements, screen
-  readers can read it.
+  what is selected. What is selected is also said to screen readers.
 
 ## Words
 

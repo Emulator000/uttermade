@@ -39,7 +39,8 @@ finished minute of play. Everything made later is measured against it.
    project where every piece can be seen, moved and heard on its own.
 7. **Design everything around the play**: the start, the pause, the settings,
    winning, losing, the words on the screen, with
-   `docs/design/interface-and-controls.md`.
+   `docs/design/interface-and-controls.md`. The engine draws them, as
+   `docs/engineering/interface.md` describes.
 8. **Finish one minute.** Take one minute of the real game to final quality:
    look, sound, feel, start and finish. It shows what "done" means and how
    long the rest will take.

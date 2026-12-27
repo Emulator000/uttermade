@@ -24,6 +24,9 @@
   ask, what to show, who approves, and where files live come from this file
   and the playbooks, which win when the two disagree. Never start the
   engine's own project template here.
+- **The engine draws the interface.** Menus, buttons, words and numbers are
+  made with the engine's own interface, never with page elements (HTML, CSS)
+  over the game. See `docs/engineering/interface.md`.
 - **Editors are optional.** The DriftEngine editor and Studio can be offered
   to a game owner who would enjoy moving things by hand. Nothing in the
   project may depend on them.

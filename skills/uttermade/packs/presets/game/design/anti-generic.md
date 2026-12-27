@@ -18,7 +18,8 @@ belong to any other game?** If so, it is not done.
       like a game.
 - [ ] Glow, bloom, particles and fog are used where they mean something.
 - [ ] Nothing imitates realism and falls short of it.
-- [ ] The interface belongs to the world, and does not look like a web page.
+- [ ] The interface belongs to the world, and does not look like a web page. The
+      engine draws all of it: no page element lies over the game.
 
 ## Movement and feel
 

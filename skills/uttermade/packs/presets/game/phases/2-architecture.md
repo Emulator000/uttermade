@@ -30,8 +30,9 @@ what is fun, and playing is the only way to check it.
 4. **Adopt the preset**, as step 4 of the core playbook
    (`docs/phases/2-architecture.md`) describes: `engineering.md` becomes
    `docs/engineering/stack.md`, the `design/` folder goes to `docs/design/`,
-   `doctor.sh` goes to `scripts/doctor.d/game.sh`, `guides/3d-models.md` goes
-   to `docs/engineering/` when the game is in 3D, the rules go into
+   `doctor.sh` goes to `scripts/doctor.d/game.sh`, `guides/interface.md` goes
+   to `docs/engineering/`, with `guides/3d-models.md` when the game is in 3D,
+   the rules go into
    `AGENTS.md`, and the `Preset` row says "adopted in Phase 2".
 5. **Build the foundation** on a branch, following `scaffold.md`. It ends with
    a tiny game that runs, is tested by a program that plays it, and is
