@@ -251,7 +251,8 @@ solve it.
 
 1. Run the checks that apply: the quality gate for code,
    `sh scripts/check-docs.sh` for documents.
-2. Update `docs/status.md`, and the tracker when one is configured.
+2. Update `docs/status.md`, and the tracker when one is configured. When a month
+   has passed since the last offer to look for a newer Uttermade, make it.
 3. Commit and push.
 4. Tell the Product Owner, in their language, what changed, how to see it
    and what comes next.

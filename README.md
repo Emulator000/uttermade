@@ -64,6 +64,26 @@ When no preset fits, the agent chooses and writes down the right technology for
 your product. A game is never cut down to what an editor or a template can do:
 if the idea needs it, the agent writes that part from scratch.
 
+## Updating
+
+Uttermade does not update by itself. Ask your agent:
+
+> Is there a newer Uttermade on GitHub?
+
+It looks, tells you what is new, and asks before it changes anything. A project
+keeps its own copy of the rules, and the agent brings that up to date too.
+
+If you prefer to do it yourself:
+
+| Installed with | Update with |
+|----------------|-------------|
+| `/plugin install` in Claude Code | `claude plugin marketplace update uttermade`, then `claude plugin update uttermade@uttermade`. Or switch on auto-update once: `/plugin`, Marketplaces, `uttermade`. |
+| `npx skills add` | `npx skills update uttermade` |
+| The message on "Start here", or by hand | Replace the `uttermade` folder with the one in the [latest release](https://github.com/Emulator000/uttermade/releases/latest) |
+
+Then ask the agent to upgrade your project. The plugin in Claude's directory is
+updated by Claude Code.
+
 ## Good to know
 
 - **It is yours.** Your project is an ordinary folder with ordinary files. It

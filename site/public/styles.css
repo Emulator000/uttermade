@@ -246,7 +246,7 @@ label > input[type='radio'] { position: absolute; opacity: 0; inset: 0; margin: 
 .blue dl { margin-top: 1.9rem; } .blue dl div { padding: 1rem 0 1.1rem; border-top: 1.5px solid rgb(20 24 28 / .28); display: grid; grid-template-columns: minmax(0, 10.6rem) minmax(0, 1fr); gap: .3rem 1.2rem; max-width: min(36rem, 40cqw); }
 .blue dt { font-weight: 600; font-size: 1.12rem; line-height: 1.4; } .blue .do { margin-top: 1.4rem; } .blue .go { font-size: 1.15rem; }
 
-.pair, #questions, #commands, #inside, #install { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.8rem clamp(2rem, 6cqw, 6rem); align-items: start; }
+.pair, #questions, #commands, #inside, #install, #update { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.8rem clamp(2rem, 6cqw, 6rem); align-items: start; }
 .answers details { border-top: 1.5px solid var(--rule); }
 .answers details:last-child { border-bottom: 1.5px solid var(--rule); }
 .answers summary { list-style: none; cursor: pointer; padding-block: 1.25rem; padding-inline: 0 2.8rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -.016em; line-height: 1.28; position: relative; }
@@ -358,7 +358,7 @@ tbody th, tbody td { padding-block: 1.1rem; padding-inline: 0 1.5rem; border-top
   .story li, .story li:nth-child(-n + 2) { grid-column: span 3; } .story li:nth-child(1) { grid-column: 1 / -1; }
   .field { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; } .field > img { position: static; order: 1; width: calc(100% + 2 * var(--side)); max-width: none; height: auto; margin-inline: calc(-1 * var(--side)); aspect-ratio: 1.3; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
   .alone { grid-column: auto; } .blue dl div { max-width: 36rem; }
-  .pair, #questions, #commands, #inside, #install { grid-template-columns: minmax(0, 1fr); }
+  .pair, #questions, #commands, #inside, #install, #update { grid-template-columns: minmax(0, 1fr); }
   .guide > li { grid-template-columns: 4.4rem minmax(0, 1fr); } .guide > li > div { grid-column: 2; }
   .tips { grid-template-columns: minmax(0, 1fr); }
   .foot { grid-template-columns: minmax(0, 1fr); } .foot nav { grid-area: auto; justify-content: start; }

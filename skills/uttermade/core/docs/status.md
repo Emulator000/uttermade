@@ -1,6 +1,7 @@
 # Status
 
 Last updated: {{BOOTSTRAP_DATE}}
+Last asked about a newer Uttermade: {{BOOTSTRAP_DATE}}
 
 This file is the project's short-term memory. The agent reads it at the
 start of every session and updates it at the end of every piece of work.

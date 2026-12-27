@@ -207,6 +207,7 @@ The agent asks one plain question at a time, shows something early, and grows it
 - Codex, Cursor, Gemini CLI and others: \`npx skills add Emulator000/uttermade\`
 - In Claude's directory: ${LISTING} (a small plugin that begins the conversation, for people who do not program)
 - By hand: copy the folder \`skills/uttermade\` of ${REPOSITORY} to the place where the agent keeps its skills.
+- It does not update by itself. To update it, follow ${RAW}/skills/uttermade/reference/upgrade.md, after a yes from the person.
 `;
   write('llms.txt', `${about}
 ## Pages

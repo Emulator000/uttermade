@@ -64,12 +64,22 @@ discovery questions, an approved spec, a merged feature, a fixed bug.
 4. Tell the Product Owner, in their language, what changed, how to see it
    and what comes next.
 
+About once a month, step 4 ends with an offer: to look whether there is a newer
+Uttermade. It is due when `Last asked about a newer Uttermade:` in the status
+file is more than a month old. Change that date to today in step 2, and ask in
+one sentence in step 4. Only after a yes, follow the `upgrade` command of the
+Uttermade skill: looking contacts GitHub, so it is never done unasked. When the
+skill is not on this computer, that procedure is at
+<https://github.com/Emulator000/uttermade/blob/main/skills/uttermade/reference/upgrade.md>.
+
 ## The status file
 
 The status file is the agent's memory between sessions, so it must always
 tell the truth and stay quick to read.
 
-- Update the `Last updated:` date, in `YYYY-MM-DD` form, every time.
+- Update the `Last updated:` date, in `YYYY-MM-DD` form, every time. The date
+  under it, `Last asked about a newer Uttermade:`, changes when that was
+  offered, or when they asked by themselves.
 - **Current phase** names the phase and its state, for example "Phase 1,
   Discovery: in progress (vision approved, feature map in progress)".
 - **Next step** is one concrete action that someone could start right now.
