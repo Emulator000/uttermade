@@ -28,20 +28,25 @@ finished minute of play. Everything made later is measured against it.
    colours, light, shapes, the size of things, the camera, lettering, how
    things move, the sounds of the world and the music. They live in one place
    in the code, and everything uses them.
-5. **Make the pieces** the first game needs: the characters, the objects, the
+5. **In a 3D game, choose what makes the models**, as "Which program" in
+   `docs/engineering/3d-models.md` describes: ask the game owner once, then use
+   a 3D program that is already here, Blender after a yes, or shapes made in
+   code. When the guide is not in
+   the project yet, copy it from `uttermade/presets/game/guides/`.
+6. **Make the pieces** the first game needs: the characters, the objects, the
    places, their movements, their sounds. Each passes
    `docs/design/definition-of-done.md`. Keep a **showroom**: one page of the
    project where every piece can be seen, moved and heard on its own.
-6. **Design everything around the play**: the start, the pause, the settings,
+7. **Design everything around the play**: the start, the pause, the settings,
    winning, losing, the words on the screen, with
    `docs/design/interface-and-controls.md`.
-7. **Finish one minute.** Take one minute of the real game to final quality:
+8. **Finish one minute.** Take one minute of the real game to final quality:
    look, sound, feel, start and finish. It shows what "done" means and how
    long the rest will take.
-8. **Check it honestly** with `docs/design/anti-generic.md`, on both backends,
+9. **Check it honestly** with `docs/design/anti-generic.md`, on both backends,
    on a small and a large screen, with the sound off, and on the slowest
    device you can reach. Measure the speed with the engine's tools.
-9. Let the game owner play the finished minute, and ask for approval.
+10. Let the game owner play the finished minute, and ask for approval.
 
 ## Outputs
 
@@ -70,6 +75,8 @@ says when the finished minute feels like the game they imagined.
 
 - Directions that differ only in colour, or shown as words or still pictures.
 - Making every piece of the game before one minute is finished.
+- Leaving the characters of a 3D game as boxes and capsules because nobody
+  looked for a 3D program, or asked.
 - Forgetting sound until the end. It is half of the feeling.
 - Losing the feel of the first playable under the decoration. Play them one
   after the other.

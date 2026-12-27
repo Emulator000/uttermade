@@ -5,6 +5,15 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
 ## Unreleased
 
+### Games
+
+- In a 3D game, characters, creatures and important objects are now made with
+  Blender, or with the 3D program you already use. The agent works in it by
+  itself and you never have to open it. When there is no such program, it
+  recommends Blender, which is free, and waits for your yes. You can also bring
+  models of your own.
+- A model is a small script kept with the game, so it can be changed by talking.
+
 ### Claude Directory
 
 - The small plugin (1.0.1) says that it is the short starter, and where the

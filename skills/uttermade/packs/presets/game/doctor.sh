@@ -92,6 +92,54 @@ else
   fi
 fi
 
+# Blender makes the models of a game in 3D (see the guide about 3D models). It
+# is optional, so nothing is said when it is not here.
+blender_start() {
+  if [ -n "${UTTERMADE_BLENDER_CANDIDATES:-}" ]; then
+    printf '%s\n' "$UTTERMADE_BLENDER_CANDIDATES"
+    return
+  fi
+  command -v blender 2>/dev/null
+  case "$os" in
+    macOS)
+      printf '%s\n' \
+        '/Applications/Blender.app/Contents/MacOS/Blender' \
+        "$HOME/Applications/Blender.app/Contents/MacOS/Blender"
+      ;;
+    Windows)
+      for blender_place in '/c/Program Files/Blender Foundation/'*/blender.exe; do
+        printf '%s\n' "$blender_place"
+      done
+      ;;
+    *)
+      if command -v flatpak >/dev/null 2>&1 && flatpak info org.blender.Blender >/dev/null 2>&1; then
+        printf 'flatpak\n'
+      fi
+      ;;
+  esac
+}
+
+if [ -n "${BLENDER:-}" ]; then
+  if command -v "$BLENDER" >/dev/null 2>&1; then
+    ok "Blender, for 3D models: \"$BLENDER\""
+  else
+    warn "BLENDER names a program that does not exist: $BLENDER" \
+      'set BLENDER to the full path of Blender, or unset it'
+  fi
+else
+  blender_found=$(blender_start | while IFS= read -r blender_place; do
+    if [ "$blender_place" = flatpak ]; then
+      # A Flatpak sees only the folders it is given.
+      printf 'flatpak run --filesystem="$PWD" org.blender.Blender\n'
+      break
+    elif [ -f "$blender_place" ]; then
+      printf '"%s"\n' "$blender_place"
+      break
+    fi
+  done)
+  if [ -n "$blender_found" ]; then ok "Blender, for 3D models: $blender_found"; fi
+fi
+
 if [ -f package.json ]; then
   if [ -d node_modules ]; then
     ok "project dependencies are installed"

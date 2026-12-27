@@ -29,9 +29,12 @@ everywhere. Each one has a reason that comes from the direction in
 
 ## Making things
 
-- Prefer what the engine and your own code can make: shapes, generated people
-  and places, materials, particles, shaders, synthesised sounds and music.
-  They are light, original, and can be changed by talking.
+- Make everything here: it is original, and can be changed by talking. The
+  engine and your own code make places, simple shapes, materials, particles,
+  shaders, synthesised sounds and music.
+- In a 3D game, characters, creatures and the objects people look at are
+  modelled with scripts in a 3D program when there is one, or the game owner
+  agrees to install one, as `docs/engineering/3d-models.md` describes.
 - Limits help. Few shapes and few colours used with care look intended.
   Imitated realism that falls short looks unfinished.
 - Make one of each kind first and put it in the game, before making many.

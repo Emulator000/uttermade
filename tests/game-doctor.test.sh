@@ -58,4 +58,43 @@ else
   pass "v. game hook tests skipped: Node.js is not installed here"
 fi
 
+# Blender is optional: the hook says how to start it, or says nothing.
+blender="$TMP/some 3D program"
+printf '#!/bin/sh\nexit 0\n' > "$blender"
+chmod +x "$blender"
+
+game_doctor game-blender UTTERMADE_BLENDER_CANDIDATES="$TMP/nowhere
+$blender"
+if grep -qF "ok    Blender, for 3D models: \"$blender\"" "$TMP/out"; then
+  pass "v5. game hook says how to start Blender"
+else
+  fail "v5. game hook says how to start Blender" "$(cat "$TMP/out")"
+fi
+
+game_doctor game-blender-none BLENDER= UTTERMADE_BLENDER_CANDIDATES="$TMP/nowhere"
+if grep -qi 'blender' "$TMP/out"; then
+  fail "v6. game hook says nothing when Blender is not here" "$(cat "$TMP/out")"
+else
+  pass "v6. game hook says nothing when Blender is not here"
+fi
+
+game_doctor game-blender-wrong BLENDER="$TMP/no such program"
+if grep -q '^warn  BLENDER names a program that does not exist' "$TMP/out"; then
+  pass "v7. game hook warns when BLENDER names nothing"
+else
+  fail "v7. game hook warns when BLENDER names nothing" "$(cat "$TMP/out")"
+fi
+
+if [ "$(uname -s)" = Linux ] && ! command -v blender >/dev/null 2>&1; then
+  mkdir -p "$TMP/flatpak bin"
+  printf '#!/bin/sh\n[ "$1 $2" = "info org.blender.Blender" ]\n' > "$TMP/flatpak bin/flatpak"
+  chmod +x "$TMP/flatpak bin/flatpak"
+  game_doctor game-blender-flatpak BLENDER= PATH="$TMP/flatpak bin:$PATH"
+  if grep -qF 'ok    Blender, for 3D models: flatpak run --filesystem="$PWD" org.blender.Blender' "$TMP/out"; then
+    pass "v8. game hook finds Blender as a Flatpak"
+  else
+    fail "v8. game hook finds Blender as a Flatpak" "$(cat "$TMP/out")"
+  fi
+fi
+
 exit 0

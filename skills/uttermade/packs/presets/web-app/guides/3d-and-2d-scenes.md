@@ -107,6 +107,8 @@ useEffect(() => {
 - The engine works with a strict content security policy that allows scripts
   only from the application itself. If a package asks for more, find out why
   before loosening it: weakening the policy is delicate work.
+- A model that does not exist yet can be made with a script in Blender, as
+  `uttermade/presets/game/guides/3d-models.md` describes.
 - Models and pictures are files of the application, checked like any upload
   when people can add their own, and listed with their licence when they come
   from outside.

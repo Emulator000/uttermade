@@ -52,6 +52,7 @@ smallest version that is already fun, and the rest grows from there.
 | Development and build | Vite | What the engine's own projects use. |
 | Drawing | WebGPU, with WebGL 2 as the fallback | The engine chooses; every change is checked on both. |
 | Simulation | Fixed steps, seeded randomness, separate from drawing | The same moves always give the same result, so a test can play the game. |
+| 3D models | Made by the agent with scripts in Blender, or in the 3D program the person already has; shapes made in code when there is none and they prefer not to install one | Characters and creatures look better, and can still be changed by talking. See `guides/3d-models.md`. |
 | Art and sound | Made with the engine and by the agent | They cost nothing and belong to the project. Anything taken from elsewhere needs a licence; anything paid needs a yes. |
 | Tests | Vitest, with **playthroughs**: small programs that play the game without a screen | They prove that the game can be won, and that it cannot be won by doing nothing. |
 | Picture check | The engine's `look` | Opens the real game on the real graphics card, on both backends, and fails when it is blank or reports an error. |
@@ -106,6 +107,9 @@ smallest version that is already fun, and the rest grows from there.
 
 Notes as of December 2026, to be checked again at scaffold time:
 
+- The guide about 3D models was tried with DriftEngine 4.29.1 and Blender 5.2
+  on Linux. Blender's scripts change between major versions: when a call is
+  refused, read the documentation of the version that is installed.
 - The preset was last tried with DriftEngine 4.29.0. Its packages do not all
   share one version number, and it needs Node.js 22.12 or later.
 - Since 4.29 the engine brings a second skill, `make-a-game`. It has its own

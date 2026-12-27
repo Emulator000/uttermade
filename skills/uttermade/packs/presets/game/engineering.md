@@ -132,11 +132,12 @@ src/
   view/                   draws what the rules say, and never decides anything
   sound/                  plays what happened
   app/                    start, pause, settings, saves, input, screens
+models/                   what makes the 3D models: scripts, and files from people
 showroom/                 every piece of the game on its own, from Phase 3
 tests/
   playthroughs/           programs that play the game
 scripts/                  look.mjs and other project scripts
-public/                   files served as they are: icon, page picture
+public/                   files served as they are: icon, page picture, 3D models
 .driftengine/             pictures and reports of the checks; ignored by git
 dist/                     the finished build; ignored by git
 .worktrees/               git worktrees for parallel work; ignored by every tool
@@ -230,8 +231,11 @@ quality gate.
 
 ## Pictures, models, sounds
 
-- What can be made by the engine or by code is preferred: it is light, belongs
-  to the project and can be changed by talking.
+- What can be made here is preferred, by the engine, by code or by a script in
+  a 3D program: it belongs to the project and can be changed by talking.
+- 3D models follow `docs/engineering/3d-models.md`. What makes a model, a
+  script or somebody's own file, is in `models/`, and is committed with the
+  file it makes.
 - Every file that comes from outside is listed in `docs/design/assets.md`
   before it is committed: where it comes from, who made it, its licence and
   what the licence asks for.
