@@ -98,6 +98,13 @@ if (only) {
     const words = read('index.html').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, ' ');
     assert.doesNotMatch(words, /\b(?:terminal|command|repository|npx|CLI|POSIX|Markdown|TypeScript|React|SQLite|commit|deploy|framework|plugin|skill)s?\b/i);
   });
+  test('the message of step 3 takes the place of a copied idea, so step 4 has room to give it back', () => {
+    for (const { dir } of LANGUAGES) {
+      const steps = read(join(dir, 'start.html')).split('<li><h2>').slice(1, 5);
+      assert.deepEqual(steps.map((step) => step.includes('data-copy')), [false, false, true, false]);
+      assert.deepEqual(steps.map((step) => step.includes('data-idea')), [false, false, false, true]);
+    }
+  });
   test('the pictures that things/make.py makes are there, and no other is left over', () => {
     const made = [...readFileSync(join(here, 'things/make.py'), 'utf8').matchAll(/'([\w-]+)': \(\d+, \(([\d, ]+)\)\)/g)].flatMap(([, scene, widths]) => widths.split(',').filter((one) => one.trim()).map((width) => `${scene}-${width.trim()}.webp`));
     const pictures = readdirSync(join(here, 'public/img')).filter((name) => name.endsWith('.webp'));

@@ -11,14 +11,51 @@ async function copyText(text) {
   }
 }
 
-for (const button of document.querySelectorAll('[data-copy]')) {
+function copies(button) {
+  const label = button.textContent;
   button.addEventListener('click', async () => {
     const code = button.parentElement.querySelector('code');
     const copied = await copyText(code.textContent);
     if (!copied) getSelection().selectAllChildren(code);
     button.textContent = copied ? say('Copied') : say('Selected');
-    setTimeout(() => { button.textContent = say('Copy'); }, 2500);
+    setTimeout(() => { button.textContent = label; }, 2500);
   });
+}
+for (const button of document.querySelectorAll('[data-copy]')) copies(button);
+
+// The idea from the first page. The message of "Start here" takes its place in
+// the clipboard, so this tab keeps it, and nothing else does, until step 4.
+const idea = {
+  keep(wish) { try { sessionStorage.setItem('uttermade-idea', wish); return true; } catch { return false; } },
+  kept() { try { return sessionStorage.getItem('uttermade-idea'); } catch { return null; } },
+  message: (wish) => say('Start a new project with Uttermade. This is what I wish existed: {wish}', { wish }),
+};
+const step = document.querySelector('[data-idea]');
+function giveBack() {
+  const wish = idea.kept();
+  if (!wish) return;
+  document.querySelector('#idea')?.remove();
+  const box = document.createElement('div');
+  const words = document.createElement('p');
+  const line = document.createElement('div');
+  const code = document.createElement('code');
+  const button = document.createElement('button');
+  box.id = 'idea';
+  words.textContent = say('This is the idea you wrote on the first page. Copy it, paste it into the chat and send it. This tab keeps it until you close it.');
+  line.className = 'line message';
+  code.textContent = idea.message(wish);
+  button.type = 'button';
+  button.className = 'go';
+  button.textContent = say('Copy my idea');
+  copies(button);
+  line.append(code, button);
+  box.append(words, line);
+  step.after(box);
+}
+if (step) {
+  giveBack();
+  // Coming back with the browser's arrows shows the page as it was left.
+  addEventListener('pageshow', ({ persisted }) => { if (persisted) giveBack(); });
 }
 
 // On a phone, the page can be sent to the computer.
@@ -39,9 +76,12 @@ card?.addEventListener('submit', async (event) => {
     field.focus();
     return;
   }
-  const copied = await copyText(say('Start a new project with Uttermade. This is what I wish existed: {wish}', { wish }));
+  const kept = idea.keep(wish);
+  const copied = await copyText(idea.message(wish));
   if (copied) {
-    says.textContent = say('Copied. When your AI agent is ready, paste it into the chat.');
+    says.textContent = kept
+      ? say('Copied. If your AI agent is ready, paste it into the chat. If not, you’ll find it again in step 4 of “Start here”.')
+      : say('Copied. When your AI agent is ready, paste it into the chat.');
   } else {
     field.select();
     says.textContent = say('Your browser did not let us copy it. It is selected, so copy it by hand.');
