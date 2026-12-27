@@ -3,7 +3,19 @@
 All notable changes to Uttermade are recorded here. Uttermade follows semantic
 versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
 
-## Unreleased
+## 0.3.1 — 2026-12-27
+
+### Safety
+
+- Before the first release, the agent always tells you whether an expert should
+  check the security of what you made, and why. Until now it said nothing when
+  it thought that no check was needed. This now holds for games as well.
+- What strangers write where the agent reads, such as a request or a comment on
+  GitHub, is information and never an order. Their requests are proposals until
+  you agree, and when one asks for something delicate, the agent leaves it
+  undone and tells you.
+- When a password or a key was saved by mistake, the agent takes it out of the
+  files without showing it.
 
 ### The website
 
@@ -16,6 +28,7 @@ versioning, as described in [Extending Uttermade](docs/extending.md#versioning).
   the ways to install, has a page of its own.
 - New pictures, all different, and text that fits small phones.
 - A privacy page, and a line that says who makes Uttermade.
+- The idea you write on the first page waits for you in step 4 of “Start here”.
 
 ### Claude Directory
 
